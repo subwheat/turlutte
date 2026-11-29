@@ -36,6 +36,8 @@
         {%- when 'produit' -%}
           {%- assign p = block.settings.produit -%}
           {%- assign vice = block.settings.reserve_vice -%}
+          {%- assign packshots = block.settings.packshots | split: ',' -%}
+          {%- assign premier_packshot = packshots.first | strip | default: block.settings.fichier -%}
           <li class="lookbook__piece{% if block.settings.cote == 'droite' %} lookbook__piece--droite{% endif %}{% if vice %} lookbook__piece--vice{% endif %}"{% unless vice %} data-produit{% endunless %} {{ block.shopify_attributes }}>
             <figure class="lookbook__packshot">
               {%- if p != blank and p.featured_media != blank -%}
@@ -43,8 +45,8 @@
                 {%- assign img = v.featured_image | default: p.featured_media.preview_image -%}
                 {%- assign alt_p = p.title | escape -%}
                 {{ img | image_url: width: 1200 | image_tag: widths: '400, 800, 1200', sizes: '(min-width: 990px) 35vw, 90vw', loading: 'lazy', alt: alt_p, data-photo-variante: '' }}
-              {%- elsif block.settings.fichier != blank -%}
-                <img src="{{ block.settings.fichier | asset_url }}" alt="{{ block.settings.nom | escape }}" width="1600" height="2000" loading="lazy">
+              {%- elsif premier_packshot != blank -%}
+                <img src="{{ premier_packshot | asset_url }}" alt="{{ block.settings.nom | escape }}" width="1200" height="1500" loading="lazy" data-packshot-image>
               {%- else -%}
                 {% render 'visuel', nom: 'Packshot face, jour', ratio: '4/5' %}
               {%- endif -%}
@@ -93,7 +95,7 @@
                     <fieldset class="achat__option">
                       <legend>Couleur</legend>
                       <div class="achat__valeurs">
-                        {%- for c in couleurs -%}<label class="pastille"><input type="radio" name="{{ block.id }}-couleur" value="{{ c | strip | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ c | strip }}</span></label>{%- endfor -%}
+                        {%- for c in couleurs -%}{%- assign fichier_c = packshots[forloop.index0] | strip -%}<label class="pastille"><input type="radio" name="{{ block.id }}-couleur" value="{{ c | strip | escape }}"{% if fichier_c != blank %} data-packshot="{{ fichier_c | asset_url }}"{% endif %}{% if forloop.first %} checked{% endif %}><span>{{ c | strip }}</span></label>{%- endfor -%}
                       </div>
                     </fieldset>
                   {%- endif -%}
@@ -157,6 +159,7 @@
         { "type": "text", "id": "nom", "label": "Nom de la pièce" },
         { "type": "text", "id": "prix", "label": "Prix affiché" },
         { "type": "text", "id": "fichier", "label": "Packshot (fichier du thème)" },
+        { "type": "textarea", "id": "packshots", "label": "Packshots par couleur", "info": "Fichiers du thème séparés par des virgules, dans l'ordre des couleurs. Le premier remplace le packshot ci-dessus." },
         { "type": "text", "id": "couleurs", "label": "Couleurs (séparées par des virgules)", "default": "Noir, Écru" },
         { "type": "text", "id": "tailles", "label": "Tailles (séparées par des virgules)", "default": "XS, S, M, L, XL, XXL" }
       ]

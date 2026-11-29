@@ -269,3 +269,13 @@
     maj();
   });
 })();
+
+/* Lookbook : le packshot suit la couleur choisie (pièces pas encore en vente). */
+document.addEventListener('change', (e) => {
+  const choix = e.target.closest('input[data-packshot]');
+  if (!choix) return;
+  const image = choix.closest('.lookbook__piece')?.querySelector('[data-packshot-image]');
+  if (!image) return;
+  image.src = choix.dataset.packshot;
+  image.alt = image.alt.replace(/ ·.*$/, '') + ' · ' + choix.value;
+});

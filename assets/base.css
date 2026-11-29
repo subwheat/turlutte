@@ -395,6 +395,7 @@ html.no-js .seule-nuit-image { display: none; }
 .lookbook__achat .bouton { width: 100%; max-width: 22rem; }
 .lookbook__mot { margin-top: 1.5rem; font-style: italic; }
 .lookbook__achat--essai .pastille span { cursor: default; }
+.lookbook__achat--essai input[data-packshot] + span { cursor: pointer; }
 .lookbook__vestiaire { font-style: italic; }
 .lookbook__photo--portrait .lookbook__cadre { aspect-ratio: 4/5; }
 @media (min-width: 750px) { .lookbook__photo--portrait.lookbook__photo--gauche { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .lookbook__photo--portrait.lookbook__photo--droite { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } .lookbook__photo--portrait.lookbook__photo--large .lookbook__cadre { max-width: 36rem; } }
