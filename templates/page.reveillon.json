@@ -182,7 +182,7 @@
             "format": "portrait",
             "cadrage": "droite",
             "alt": "Dans une cuisine en fête, un homme en hoodie « Alcoolique reconnu » lève un shot",
-            "heure": "Projet X · 1 h · L’îlot",
+            "heure": "After · 1 h · L’îlot",
             "titre": "À la tienne.",
             "texte": "<p>Les shots sont alignés, les citrons coupés. Personne ne compte.</p>"
           }
@@ -191,7 +191,7 @@
           "type": "produit",
           "settings": {
             "cote": "gauche",
-            "accroche": "Projet X · 1 h",
+            "accroche": "After · 1 h",
             "vestiaire": "",
             "nom": "Alcoolique reconnu.",
             "prix": "",
@@ -268,7 +268,7 @@
             "format": "portrait",
             "cadrage": "gauche",
             "alt": "Aux urgences, un homme en tee « Karma éthylique », pansement au front, montre ses biceps en riant",
-            "heure": "Projet X · Midi · Les urgences",
+            "heure": "After · Midi · Les urgences",
             "titre": "Il fait encore le fier.",
             "texte": "<p>Arcade recousue, bracelet d’hôpital, confettis dans les cheveux. Il fait encore le fier.</p>"
           }
