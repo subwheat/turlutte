@@ -29,10 +29,23 @@
         "tete": false,
         "par_page": 24
       }
+    },
+    "pied_polaroids": {
+      "type": "image-pied",
+      "settings": {
+        "fichier": "la-base-pied-polaroids.jpg",
+        "largeur": 2400,
+        "hauteur": 800,
+        "fichier_mobile": "la-base-pied-polaroids-mobile.jpg",
+        "largeur_mobile": 1200,
+        "hauteur_mobile": 1500,
+        "alt": "Les pièces de La Base portées à Belleville et à Endoume, en polaroïds sur une table"
+      }
     }
   },
   "order": [
     "entree",
-    "main"
+    "main",
+    "pied_polaroids"
   ]
 }

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Image pleine largeur en bas de page (ex. table de polaroïds de La Base).
+  Fichiers du thème : une version ordinateur et une version mobile (sous 750 px).
+{%- endcomment -%}
+{%- if section.settings.fichier != blank -%}
+<section class="image-pied">
+  <picture>
+    {%- if section.settings.fichier_mobile != blank -%}<source media="(max-width: 749px)" srcset="{{ section.settings.fichier_mobile | asset_url }}" width="{{ section.settings.largeur_mobile }}" height="{{ section.settings.hauteur_mobile }}">{%- endif -%}
+    <img src="{{ section.settings.fichier | asset_url }}" alt="{{ section.settings.alt | escape }}" width="{{ section.settings.largeur }}" height="{{ section.settings.hauteur }}" loading="lazy">
+  </picture>
+</section>
+{%- endif -%}
+
+<style>
+  .image-pied { margin: clamp(3rem, 8vw, 6rem) 0 0; }
+  .image-pied img { display: block; width: 100%; height: auto; }
+</style>
+
+{% schema %}
+{
+  "name": "Image en pied de page",
+  "settings": [
+    { "type": "text", "id": "fichier", "label": "Image ordinateur (fichier du thème)" },
+    { "type": "number", "id": "largeur", "label": "Largeur", "default": 2400 },
+    { "type": "number", "id": "hauteur", "label": "Hauteur", "default": 800 },
+    { "type": "text", "id": "fichier_mobile", "label": "Image mobile (fichier du thème)" },
+    { "type": "number", "id": "largeur_mobile", "label": "Largeur mobile", "default": 1200 },
+    { "type": "number", "id": "hauteur_mobile", "label": "Hauteur mobile", "default": 1500 },
+    { "type": "text", "id": "alt", "label": "Texte alternatif" }
+  ],
+  "presets": [{ "name": "Image en pied de page" }]
+}
+{% endschema %}
