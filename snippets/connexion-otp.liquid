@@ -1,0 +1,46 @@
+{%- comment -%}
+  Habille la fenêtre de connexion de l'appli OTP+ (Google, Apple, e-mail) aux couleurs de TURLUTTE,
+  jour et nuit, et ajoute le faux bouton FranceConnect (qui ne fait rien). OTP+ impose aussi Inter sur :root :
+  on remet nos polices au-dessus.
+{%- endcomment -%}
+<style>
+  html:root { font-family: var(--texte); line-height: normal; font-weight: 400; }
+  #otp-nca-account-modal .otp-account-modal-backdrop { background: rgb(14 34 57 / 0.55) !important; }
+  [data-state='nuit'] #otp-nca-account-modal .otp-account-modal-backdrop { background: rgb(0 0 0 / 0.6) !important; }
+  #otp-nca-account-modal .otp-account-modal { background: var(--fond) !important; color: var(--encre) !important; border-radius: 0 !important; box-shadow: 0 20px 60px rgb(0 0 0 / 0.25) !important; }
+  [data-state='nuit'] #otp-nca-account-modal .otp-account-modal { border: 1px solid rgb(246 241 228 / 0.3) !important; }
+  #otp-nca-account-modal .otp-card { background: transparent !important; border-radius: 0 !important; box-shadow: none !important; color: var(--encre) !important; font-family: var(--texte) !important; padding-top: 1.75rem !important; }
+  #otp-nca-account-modal .otp-card__avatar { display: none !important; }
+  #otp-nca-account-modal .otp-card__title { font-family: var(--display) !important; font-weight: 400 !important; font-size: clamp(1.55rem, 6.5vw, 1.9rem) !important; letter-spacing: 0 !important; color: var(--encre) !important; padding: 0 1.75rem !important; }
+  #otp-nca-account-modal .otp-card__subtitle { font-family: var(--texte) !important; color: var(--encre) !important; opacity: 0.8; }
+  #otp-nca-account-modal .otp-btn { border-radius: 0 !important; font-family: var(--texte) !important; font-weight: 400 !important; border: 1px solid var(--encre) !important; box-shadow: none !important; }
+  #otp-nca-account-modal .otp-btn--google { background: #fff !important; color: var(--bleu) !important; border-color: #fff !important; }
+  [data-state='jour'] #otp-nca-account-modal .otp-btn--google { border-color: var(--bleu) !important; }
+  #otp-nca-account-modal .otp-btn--apple { background: var(--encre) !important; color: var(--fond) !important; }
+  #otp-nca-account-modal .otp-btn--apple svg, #otp-nca-account-modal .otp-btn--apple svg * { fill: currentColor !important; }
+  #otp-nca-account-modal .otp-btn--fc { display: block !important; text-align: center; line-height: 1.35; width: 100%; margin-top: 0.6rem; padding: 0.8rem; background: transparent !important; color: var(--encre) !important; border-style: dashed !important; cursor: pointer; font-size: 0.95rem; }
+  #otp-nca-account-modal .otp-btn--fc em { opacity: 0.65; font-size: 0.85em; }
+  #otp-nca-account-modal .otp-link { font-family: var(--texte) !important; color: var(--encre) !important; }
+  #otp-nca-account-modal .otp-account-modal__close { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--encre) !important; }
+</style>
+<script>
+  (function () {
+    function habiller(modale) {
+      if (!modale || modale.querySelector('.otp-btn--fc')) return;
+      var titre = modale.querySelector('.otp-card__title');
+      var sous = modale.querySelector('.otp-card__subtitle');
+      var apple = modale.querySelector('.otp-btn--apple') || modale.querySelector('.otp-btn--google');
+      if (!apple) return;
+      if (titre) titre.textContent = 'Un vote, une personne.';
+      if (sous) sous.textContent = "Connecte-toi ou crée ton compte. On ne vote pas deux fois, on n'est pas au conseil municipal.";
+      var bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.className = 'otp-btn otp-btn--fc';
+      bouton.innerHTML = 'Continuer avec FranceConnect <em>(on rigole)</em>';
+      apple.after(bouton);
+    }
+    new MutationObserver(function () {
+      habiller(document.getElementById('otp-nca-account-modal'));
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  })();
+</script>
