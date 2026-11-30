@@ -264,13 +264,13 @@
         "pose_urgences": {
           "type": "photo",
           "settings": {
-            "fichier": "karma-ethylique-urgences.jpg",
+            "fichier": "karma-ethylique-urgences-floute.jpg",
             "format": "portrait",
             "cadrage": "gauche",
-            "alt": "Aux urgences, un homme en tee « Karma éthylique », pansement au front, montre ses biceps en riant",
+            "alt": "Aux urgences, un homme pansé au front montre ses biceps en riant ; l’accroche de son tee est floutée",
             "heure": "After · Midi · Les urgences",
             "titre": "Il fait encore le fier.",
-            "texte": "<p>Arcade recousue, bracelet d’hôpital, confettis dans les cheveux. Il fait encore le fier.</p>"
+            "texte": "<p>On ne vous dira pas ce qui est écrit dessus. Ni comment il a fini là.</p>"
           }
         },
         "piece_karma": {
@@ -279,16 +279,17 @@
             "cote": "droite",
             "accroche": "Pièce de lancement",
             "vestiaire": "Le Vice",
-            "nom": "Karma éthylique.",
+            "nom": "K•••• ••••••••e",
             "prix": "",
             "fichier": "",
             "couleurs": "",
             "tailles": "",
             "reserve_vice": true,
+            "tampon": "18+ · Sur invitation",
             "mention_vice": "Réservé aux membres du vestiaire Le Vice.",
             "bouton_vice": "Demander une invitation",
             "texte": "<p>La pièce qui ouvre Le Vice. Elle ne se vend pas : elle se mérite.</p>",
-            "packshots": "packshot-karma-ethylique-ecru.jpg"
+            "packshots": "packshot-karma-ethylique-floute.jpg"
           }
         }
       },

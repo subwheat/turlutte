@@ -102,6 +102,10 @@
   .lookbook__piece--duo .lookbook__achat .bouton { max-width: 100%; }
   .lookbook__duo--vice { background: var(--bleu); color: var(--creme); padding-top: 2rem; padding-bottom: 2rem; max-width: none; }
   .lookbook__duo--vice .lookbook__piece--vice { background: none; padding: 1.5rem 0 0; }
+  /* Le Vice : pièce floutée, tampon par-dessus. */
+  .lookbook__packshot { position: relative; }
+  .lookbook__tampon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); padding: 0.45em 0.9em; border: 2px solid var(--phosphore); color: var(--phosphore); background: color-mix(in srgb, var(--bleu) 72%, transparent); font-family: var(--texte); font-size: clamp(0.8rem, 1.6vw, 1.15rem); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+  .lookbook__piece--duo .lookbook__tampon { font-size: 0.6rem; padding: 0.35em 0.5em; letter-spacing: 0.06em; border-width: 1px; }
   @media (max-width: 749px) {
     .lookbook__piece--duo { grid-template-columns: 5.5rem minmax(0, 1fr); }
     .lookbook__cadre--story { max-height: none; width: 100%; }
@@ -151,6 +155,7 @@
         { "type": "header", "content": "Pièce du Vice" },
         { "type": "checkbox", "id": "reserve_vice", "label": "Réservée aux membres du Vice (ni prix ni panier)", "default": false },
         { "type": "text", "id": "mention_vice", "label": "Mention", "default": "Réservé aux membres du vestiaire Le Vice." },
+        { "type": "text", "id": "tampon", "label": "Tampon sur le visuel (Vice)", "default": "18+ · Sur invitation" },
         { "type": "text", "id": "bouton_vice", "label": "Bouton", "default": "Demander une invitation" },
         { "type": "url", "id": "lien_vice", "label": "Lien du bouton", "info": "Par défaut, la page du Vice" },
         { "type": "header", "content": "Tant que le produit n'existe pas" },
