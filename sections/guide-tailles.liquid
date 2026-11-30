@@ -1,5 +1,5 @@
 {%- comment -%}
-  Guide des tailles : mesures des fiches techniques Stanley/Stella, prises à plat.
+  Guide des tailles : mesures des fiches techniques des ateliers, prises à plat. Noms maison uniquement, jamais les références du fournisseur.
   Blocs « rubrique » (titre d'un groupe, ancre du sommaire) et « modele » (une référence et son tableau).
   Les mesures se saisissent séparées par des virgules, dans l'ordre des tailles. « — » = taille absente.
   Les chutes (class chute) n'apparaissent que la nuit.
@@ -82,7 +82,7 @@
     {%- endcase -%}
   {%- endfor -%}
 
-  <p class="guide__source">{{ section.settings.source }}</p>
+  <div class="guide__source">{{ section.settings.source }}</div>
   <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
   <p class="manuel__signature">Good manners × Bad habits</p>
 </section>
@@ -166,7 +166,7 @@
       "name": "Modèle",
       "settings": [
         { "type": "text", "id": "nom", "label": "Nom" },
-        { "type": "text", "id": "reference", "label": "Référence Stanley/Stella et grammage" },
+        { "type": "text", "id": "reference", "label": "Sous-titre (nom maison et grammage, sans référence fournisseur)" },
         { "type": "text", "id": "pieces", "label": "Pièces concernées" },
         { "type": "textarea", "id": "note", "label": "Note de coupe" },
         { "type": "text", "id": "tailles", "label": "Tailles, séparées par des virgules", "default": "XS,S,M,L,XL,XXL" },

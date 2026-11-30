@@ -14,8 +14,8 @@
           "type": "choix",
           "settings": {
             "titre": "Casual ou Comfort ?",
-            "casual": "Creator 2.0, 180 g/m², coupe droite. Plus fin, plus près du corps : il se glisse sous une veste sans faire d’histoires. À partir de 39 €.",
-            "comfort": "Freestyler, 240 g/m², coupe ample. Plus épais, plus large, avec de la tenue. Même quand vous n’en avez plus. 49 €.",
+            "casual": "Tee droit, 180 g/m². Plus fin, plus près du corps : il se glisse sous une veste sans faire d’histoires. À partir de 39 €.",
+            "comfort": "Tee ample, 240 g/m². Plus épais, plus large, avec de la tenue. Même quand vous n’en avez plus. 49 €.",
             "conseil": "À taille égale, la Comfort donne 7 à 11 cm de plus de tour de poitrine et 3 à 5 cm de plus de longueur. Vous aimez l’ajusté : Casual, dans votre taille. Vous aimez l’ample : Comfort, dans votre taille. Vous voulez l’allure ample au prix Casual : Casual, une taille au-dessus.",
             "chute": "Si vous hésitez encore, prenez les deux. On appelle ça une garde-robe."
           }
@@ -24,7 +24,7 @@
           "type": "modele",
           "settings": {
             "nom": "Casual",
-            "reference": "Creator 2.0 · STTU169 · 180 g/m²",
+            "reference": "Coupe droite · 180 g/m²",
             "pieces": "Tous les tees imprimés, coupe Casual.",
             "tailles": "XS,S,M,L,XL,XXL",
             "largeur": "47.5,49.5,53.5,56.5,59.5,63.5",
@@ -35,7 +35,7 @@
           "type": "modele",
           "settings": {
             "nom": "Comfort",
-            "reference": "Freestyler · STTU788 · 240 g/m²",
+            "reference": "Coupe ample · 240 g/m²",
             "pieces": "Tous les tees imprimés, coupe Comfort, et Le Tee de La Base.",
             "tailles": "XS,S,M,L,XL,XXL",
             "largeur": "52,55,58,61,64,67",
@@ -54,7 +54,7 @@
           "type": "modele",
           "settings": {
             "nom": "Le Tee",
-            "reference": "Freestyler · STTU788 · 240 g/m²",
+            "reference": "Comfort · 240 g/m²",
             "note": "Dense et structuré, coupe décontractée. Mêmes mesures que la coupe Comfort, juste au-dessus."
           }
         },
@@ -62,7 +62,7 @@
           "type": "modele",
           "settings": {
             "nom": "Le Tee souple",
-            "reference": "Sparker 2.0 · STTU171 · 215 g/m²",
+            "reference": "Soft · 215 g/m²",
             "note": "Maille plus souple, coupe décontractée, un peu plus près du corps que Le Tee.",
             "tailles": "XS,S,M,L,XL,XXL",
             "largeur": "49.5,51.5,55.5,58.5,61.5,65.5",
@@ -73,7 +73,7 @@
           "type": "modele",
           "settings": {
             "nom": "Le Tee ajusté",
-            "reference": "Stella Ella · STTW174 · 180 g/m²",
+            "reference": "Cropped · 180 g/m²",
             "note": "Coupe féminine, ajustée et raccourcie : il taille nettement plus petit que les autres. Fiez-vous aux centimètres, pas à l’étiquette.",
             "tailles": "XS,S,M,L,XL,XXL",
             "largeur": "39,42,45,48,51,55",
@@ -91,8 +91,8 @@
         "m_ledger": {
           "type": "modele",
           "settings": {
-            "nom": "Les sweats",
-            "reference": "Ledger Dry · STSU798 · 400 g/m²",
+            "nom": "Heavy",
+            "reference": "Les sweats · 400 g/m²",
             "pieces": "Le Sweat, Héritier de mes efforts, Turlutte de Noël, Égalité, fraternité, résidence secondaire.",
             "tailles": "XS,S,M,L,XL,XXL",
             "largeur": "59,61.5,64,67,70,73",
@@ -102,8 +102,8 @@
         "m_slammer": {
           "type": "modele",
           "settings": {
-            "nom": "Les hoodies",
-            "reference": "Slammer 2.0 Vintage · STSU211 · 380 g/m²",
+            "nom": "Washed",
+            "reference": "Les hoodies · 380 g/m²",
             "pieces": "Le Hoodie délavé, Alcoolique reconnu, Rentre sans moi, Papa a un chalet à Megève, C’est papa qui paie.",
             "tailles": "XS,S,M,L,XL,XXL",
             "largeur": "61.5,63.5,67.5,70.5,73.5,77.5",
@@ -120,8 +120,8 @@
         "m_prepster": {
           "type": "modele",
           "settings": {
-            "nom": "Les polos",
-            "reference": "Prepster 2.0 · STPU222 · 240 g/m²",
+            "nom": "Club",
+            "reference": "Les polos · 240 g/m²",
             "pieces": "Le Polo, Je vote à gauche, je place à droite, De gauche, rive droite.",
             "note": "Piqué de coton, coupe standard : votre taille habituelle, sans arrière-pensée. Les arrière-pensées sont brodées dessus.",
             "tailles": "XS,S,M,L,XL,XXL",
@@ -138,8 +138,8 @@
         "m_styler": {
           "type": "modele",
           "settings": {
-            "nom": "La Chemise ample",
-            "reference": "Stella Styler · STWW973 · 130 g/m²",
+            "nom": "Loose",
+            "reference": "Chemise ample · 130 g/m²",
             "pieces": "La Chemise ample, Fille de bonne famille.",
             "note": "Popeline, épaules tombantes, coupe ample. Elle se porte ouverte, rentrée ou non, comme une chemise qu’on aurait gardée après une soirée.",
             "tailles": "XS,S,M,L,XL,XXL",
@@ -150,10 +150,10 @@
         "m_oxford": {
           "type": "modele",
           "settings": {
-            "nom": "La Chemise Oxford",
-            "reference": "Stanley Oxford · STWM968 · 190 g/m²",
+            "nom": "Oxford",
+            "reference": "Chemise Oxford · 190 g/m²",
             "pieces": "La Chemise Oxford.",
-            "note": "Col boutonné, coupe standard. Elle commence au S : pas de XS chez Stanley/Stella pour ce modèle.",
+            "note": "Col boutonné, coupe standard. Elle commence au S : pas de XS pour ce modèle.",
             "tailles": "S,M,L,XL,XXL",
             "largeur": "53.5,56,60,64,68",
             "longueur": "73.8,75,77,79,81"
@@ -186,7 +186,7 @@
         "etape_2": "Posez-le à plat. Largeur : d’une aisselle à l’autre, juste sous les manches. Longueur : du haut de l’épaule, près du col, jusqu’à l’ourlet.",
         "etape_3": "Comparez avec les tableaux ci-dessous. Entre deux tailles, prenez la plus grande. La largeur est mesurée à plat : doublée, elle donne le tour du vêtement. Pas le vôtre.",
         "mesurer_nuit": "Et lavez à 30 °C, à l’envers, sans sèche-linge. C’est lui qui rétrécit les vêtements, pas l’âge.",
-        "source": "<p>Mesures en centimètres, relevées sur les fiches techniques Stanley/Stella, à un centimètre près. Un doute entre deux tailles ? <a href=\"/pages/contact\">Écrivez-nous</a>, on sort le mètre ruban.</p>"
+        "source": "<p>Mesures en centimètres, relevées sur les fiches techniques de nos ateliers, à un centimètre près. Un doute entre deux tailles ? <a href=\"/pages/contact\">Écrivez-nous</a>, on sort le mètre ruban.</p>"
       }
     }
   },
