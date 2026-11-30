@@ -36,7 +36,10 @@
           <div class="maison__couple">
             <img class="seul-jour-image" src="{{ bloc.settings.asset_jour | asset_url }}" alt="{{ bloc.settings.alt_jour | escape }}" loading="lazy" width="1536" height="1024">
             <img class="seule-nuit-image" src="{{ bloc.settings.asset_nuit | default: bloc.settings.asset_jour | asset_url }}" alt="{{ bloc.settings.alt_nuit | escape }}" loading="lazy" width="1536" height="1024">
-            {%- if bloc.settings.noms != blank -%}<span class="maison__lieu">{{ bloc.settings.noms }}</span>{%- endif -%}
+            {%- if bloc.settings.noms_nuit != blank -%}
+              {%- if bloc.settings.noms != blank -%}<span class="maison__lieu seul-jour-image">{{ bloc.settings.noms }}</span>{%- endif -%}
+              <span class="maison__lieu seule-nuit-image">{{ bloc.settings.noms_nuit }}</span>
+            {%- elsif bloc.settings.noms != blank -%}<span class="maison__lieu">{{ bloc.settings.noms }}</span>{%- endif -%}
           </div>
           {%- else -%}
           <div class="maison__duo-images">
@@ -141,7 +144,8 @@
         { "type": "text", "id": "asset_nuit", "label": "Photo unique, nuit (fichier du thème)" },
         { "type": "text", "id": "alt_jour", "label": "Texte alternatif jour" },
         { "type": "text", "id": "alt_nuit", "label": "Texte alternatif nuit" },
-        { "type": "text", "id": "noms", "label": "Noms sous la photo unique" },
+        { "type": "text", "id": "noms", "label": "Noms sous la photo unique (jour, ou les deux si nuit vide)" },
+        { "type": "text", "id": "noms_nuit", "label": "Noms sous la photo de nuit (vide = mêmes noms que le jour)" },
         { "type": "text", "id": "legende", "label": "Légende" }
       ]
     },
