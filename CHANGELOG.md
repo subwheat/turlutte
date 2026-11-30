@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Page Les vestiaires : un visuel par vestiaire (polo de La Base, Vertu et Vice du carrousel, hoodie « Alcoolique reconnu » pour L'Insolence), une accroche par tuile, et la tuile du Vice (sur invitation · 18+) vers la page Le Vice.
 - Page La Base : gabarit `collection.base` avec une entrée de vestiaire (photo du polo écru, panneau bleu profond, hameçon brodé écru, accroche « Nos basiques, si tu n'as rien à prouver. »), puis la grille des pièces. La section « Boutique et vestiaire » peut masquer son titre.
 - Carrousel d'accueil : la slide La Base montre le polo écru refait, petit hameçon marine brodé côté cœur.
 - Page de la trend : photos validées (tags verts de Julien) et packshots par couleur pour neuf pièces (Réveillon, Noël, Projet X). Le packshot change avec la couleur choisie.
@@ -17,4 +18,4 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 - `shopify-theme` (branche publiée) protégée comme `main` par `git-guard.sh`.
 
 ### Modifié
-- Vestiaires (D-014) : quatre vestiaires dans l'ordre La Base, La Vertu, L'Insolence (public), Le Vice (sur invitation). La page « Les vestiaires » suit cet ordre et ne liste jamais Le Vice.
+- Vestiaires (D-014) : quatre vestiaires dans l'ordre La Base, La Vertu, L'Insolence (public), Le Vice (sur invitation). La page « Les vestiaires » suit cet ordre ; Le Vice y figure en dernier, sur invitation, et mène à la page d'invitation (demande de Julien, 30/11).
