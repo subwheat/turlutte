@@ -43,7 +43,7 @@
         "accueil": true,
         "fichier_trend": "accueil-tuile-trend.jpg",
         "alt_trend": "Un tee écru « Le père Noël n'existe pas. » plié sur la table du réveillon, entre clémentines et coupe de champagne.",
-        "fichier_base": "accueil-tuile-base.jpg",
+        "fichier_base": "accueil-tuile-base-v2.jpg",
         "alt_base": "Un polo marine plié, hameçon brodé, sur un comptoir en zinc avec un café serré.",
         "fichier_vertu": "accueil-tuile-vertu.jpg",
         "alt_vertu": "Un sweat sable « Héritier de mes efforts » posé sur un fauteuil en toile de Jouy.",
@@ -179,7 +179,7 @@
           "type": "diapo",
           "settings": {
             "onglet": "La Base",
-            "fichier": "carrousel-2-base-polo-v3.jpg",
+            "fichier": "carrousel-2-base-polo-v4.jpg",
             "format": "paysage",
             "alt": "Un polo écru plié, un petit hameçon marine brodé côté cœur, posé sur une marinière.",
             "cote": "droite",
