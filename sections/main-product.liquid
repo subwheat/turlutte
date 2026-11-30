@@ -91,14 +91,17 @@
         {%- assign media = product.media[i] -%}
         <li class="galerie__item">
           {%- if i == 0 -%}
-            <div class="seul-jour-image" data-photo-fiche>
+            {%- comment -%} Sans packshot de nuit (metafield packshot_nuit_face vide), la photo du jour reste affichée la nuit, comme sur les cartes. {%- endcomment -%}
+            <div{% if nuit_face != blank %} class="seul-jour-image"{% endif %} data-photo-fiche>
               {%- if photo_v != blank -%}
                 <figure class="visuel" style="--ratio: 4/5;"><img src="{{ photo_v }}" alt="{{ product.title | escape }}, {{ v.title | escape }}" width="1200" height="1500" loading="eager" fetchpriority="high"></figure>
               {%- else -%}
                 {% render 'visuel', image: media.preview_image, nom: noms[i], ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw', prioritaire: true %}
               {%- endif -%}
             </div>
-            <div class="seule-nuit-image">{% render 'visuel', image: nuit_face, nom: 'Packshot face, nuit', ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw' %}</div>
+            {%- if nuit_face != blank -%}
+              <div class="seule-nuit-image">{% render 'visuel', image: nuit_face, nom: 'Packshot face, nuit', ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw' %}</div>
+            {%- endif -%}
           {%- elsif i == 1 and nuit_dos != blank -%}
             <div class="seul-jour-image">{% render 'visuel', image: media.preview_image, nom: noms[i], ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw' %}</div>
             <div class="seule-nuit-image">{% render 'visuel', image: nuit_dos, nom: 'Packshot dos, nuit', ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw' %}</div>
