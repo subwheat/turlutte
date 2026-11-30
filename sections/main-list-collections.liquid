@@ -16,7 +16,7 @@
           </figure>
           <span class="tuile__texte">
             {%- if section.settings.surtitre_trend != blank -%}<span class="tuile__mention">{{ section.settings.surtitre_trend }}</span>{%- endif -%}
-            <span class="tuile__nom">{{ section.settings.nom_trend }}</span>
+            <span class="tuile__nom">{{ section.settings.nom_trend }}{% render 'icone-vestiaire', nom: 'la-trend', classe: 'tuile__icone' %}</span>
             <span class="tuile__accroche">{{ section.settings.accroche_trend }}</span>
           </span>
         </a>
@@ -55,7 +55,7 @@
           {%- else -%}
             {% render 'visuel', image: c.image, nom: nom_c, ratio: '3/4', tailles: '(min-width: 990px) 25vw, 100vw' %}
           {%- endif -%}
-          <span class="tuile__texte"><span class="tuile__nom">{{ c.title | escape }}</span>
+          <span class="tuile__texte"><span class="tuile__nom">{{ c.title | escape }}{% render 'icone-vestiaire', nom: h, classe: 'tuile__icone' %}</span>
           {%- if c.metafields.custom.accroche != blank -%}<span class="tuile__accroche">{{ c.metafields.custom.accroche.value }}</span>
           {%- elsif accroche != blank -%}<span class="tuile__accroche">{{ accroche | escape }}</span>{%- endif -%}</span>
         </a>
@@ -72,7 +72,7 @@
             <span class="tuile__voile" aria-hidden="true" style="position:absolute;inset:0;background:rgb(8 14 26 / 0.5);pointer-events:none;"></span>
           </figure>
           <span class="tuile__texte">
-            <span class="tuile__nom">Le Vice</span>
+            <span class="tuile__nom">Le Vice{% render 'icone-vestiaire', nom: 'le-vice', classe: 'tuile__icone' %}</span>
             <span class="tuile__accroche">Sur invitation · 18+</span>
           </span>
         </a>
@@ -81,6 +81,11 @@
   </ul>
   {%- if section.settings.vice -%}<p class="vestiaires__indice" aria-hidden="true">Faites défiler →</p>{%- endif -%}
 </section>
+
+<style>
+  .tuile__icone { display: inline-block; width: 0.9em; height: 0.9em; margin-left: 0.6em; vertical-align: -0.02em; color: var(--bleu); }
+  .tuile--vice .tuile__icone { color: #F4EFE4; }
+</style>
 
 {% schema %}
 {

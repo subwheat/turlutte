@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Icônes des vestiaires (flocon, hameçon, auréole, cornes, fourche) après le nom sur les tuiles et dans le menu déroulant « Les vestiaires ».
 - Page Les vestiaires : 4 tuiles visibles sur ordinateur (2 sur tablette, 1 sur téléphone) ; Le Vice apparaît en faisant défiler, avec l'indice « Faites défiler → ».
 - Page Les vestiaires : la trend (Le Réveillon) devient le premier vestiaire, avec la photo de la femme en tee « Pervers narcissique », vers /pages/le-reveillon ; grille en 5 colonnes sur ordinateur.
 - Le Vice : nouveau visuel « Karma éthylique » (backroom rouge, flash de jetable) sur la slide 4 de l'accueil et la tuile de la page Les vestiaires.

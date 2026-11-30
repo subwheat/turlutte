@@ -1,0 +1,11 @@
+{%- comment -%} Menu déroulant « Les vestiaires » avec l'icône de chaque vestiaire. {%- endcomment -%}
+<details class="nav__groupe nav__vestiaires">
+  <summary{% if actif %} aria-current="page"{% endif %}>{{ titre | escape }}</summary>
+  <ul class="nav__sous-liste">
+    <li><a href="/pages/le-reveillon">{% render 'icone-vestiaire', nom: 'la-trend' %}La trend</a></li>
+    <li><a href="/collections/la-base">{% render 'icone-vestiaire', nom: 'la-base' %}La Base</a></li>
+    <li><a href="/collections/la-vertu">{% render 'icone-vestiaire', nom: 'la-vertu' %}La Vertu</a></li>
+    <li><a href="/collections/l-insolence">{% render 'icone-vestiaire', nom: 'l-insolence' %}L'Insolence</a></li>
+    <li><a class="nav__vice" href="/pages/le-vice">{% render 'icone-vestiaire', nom: 'le-vice' %}Le Vice</a></li>
+  </ul>
+</details>
