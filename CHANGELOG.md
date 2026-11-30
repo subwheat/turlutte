@@ -5,6 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 
 ## [Non publié]
 
+### Corrigé
+- Fiche produit : sans packshot de nuit, la première photo restait vide la nuit (case « Visuel à venir »). Elle garde maintenant la photo du jour, qui suit la coupe et la couleur (ex. Excellente oralité, Julien 30/11).
+
 ### Ajouté
 - Page Le Réveillon (Julien, 30/11) : Père Noël « Le rouge en guise d’hommage, il paraît que c’est complotiste ! » ; hoodie « Hoodie. Le texte sous les cordons (c’est plus facile pour chatgpt). »
 - Page de la trend : le packshot de chaque pièce suit la coupe (Casual / Comfort) et la couleur, comme sur la fiche (snippet `photos-coupe`).
