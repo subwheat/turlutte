@@ -5,7 +5,8 @@
       "settings": {
         "surtitre": "Shooting · décembre 2026",
         "titre": "Le Réveillon",
-        "chapo": "<p>Une soirée du 24, dans l’ordre où elle se passe : le dîner de famille, puis la fête qui part en vrille, jusqu’aux urgences le lendemain midi. Les photos, et les pièces qu’on y porte.</p>"
+        "chapo": "<p>Une soirée du 24, dans l’ordre où elle se passe : le dîner de famille, puis la fête qui part en vrille, jusqu’aux urgences le lendemain midi. Les photos, et les pièces qu’on y porte.</p>",
+        "polaroids": "polaroid-px01-arrivee.jpg | 21 h · L’arrivée\npolaroid-px03-danse.jpg | 23 h · On danse\npolaroid-px04-balcon.jpg | Minuit · Le balcon\npolaroid-px05-baignoire.jpg | 1 h · La baignoire\npolaroid-px06-canape.jpg | 2 h · Le canapé\npolaroid-px08-aube.jpg | 5 h · L’aube\npolaroid-px10-panier-a-salade.jpg | 8 h · Le panier à salade\npolaroid-px11-garde-a-vue.jpg | 10 h · La garde à vue"
       },
       "blocks": {
         "pose01": {
@@ -17,7 +18,8 @@
             "heure": "19 h 40 · L’arrivée",
             "titre": "On se fait la bise.",
             "texte": "<p>Le Notaire reçoit. La Divorcée garde son manteau. Ils ont l’air ravis de se revoir.</p>"
-          }
+          },
+          "disabled": true
         },
         "pose02": {
           "type": "photo",
@@ -28,7 +30,8 @@
             "heure": "19 h 42 · Les présentations",
             "titre": "Je plais à ton père.",
             "texte": "<p>L’Héritier présente sa fiancée. Tonton lui tient la main une seconde de trop. Juste à côté du cœur, la seule phrase vraie de la soirée.</p>"
-          }
+          },
+          "disabled": true
         },
         "piece_pere": {
           "type": "produit",
