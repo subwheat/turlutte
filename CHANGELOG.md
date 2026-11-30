@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Fiche produit : la première photo suit la coupe et la couleur choisies. Casual = visuel Creator 2.0 (assets `casual-<pièce>-<couleur>.jpg`, 13 tees, 37 fichiers), Comfort = packshot Freestyler de la couleur.
 - Fiche produit : option « Coupe » en cartes (nom, matière, prix dès), prix « À partir de » quand les variantes ont des prix différents, valeurs impossibles grisées (ex. coloris absent d'une coupe).
 - Connexion (appli OTP+, Google / Apple / e-mail) aux couleurs de TURLUTTE, jour et nuit, angles droits, « Un vote, une personne. », faux bouton FranceConnect « (on rigole) » sans action. Polices du site rétablies (OTP+ imposait Inter).
 - Carrousel d'accueil : slide L'Insolence entre La Vertu et Le Vice (hoodie « Alcoolique reconnu », « Mal élevé, mais bien habillé. »), cornes actives.

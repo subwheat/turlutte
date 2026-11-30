@@ -174,6 +174,11 @@
       if (prix) prix.textContent = format(v.price);
       if (photo && v.featured_image) { photo.src = v.featured_image.src + (v.featured_image.src.includes('?') ? '&' : '?') + 'width=1200'; photo.removeAttribute('srcset'); }
       if (carte) return;
+      // Fiche : la première photo suit la coupe et la couleur choisies.
+      const photosCoupe = form.querySelector('[data-photos-coupe]');
+      const urlPhoto = photosCoupe && JSON.parse(photosCoupe.textContent)[v.id];
+      const imgFiche = urlPhoto && document.querySelector('[data-photo-fiche] img');
+      if (imgFiche) { imgFiche.src = urlPhoto; imgFiche.removeAttribute('srcset'); imgFiche.removeAttribute('sizes'); }
       const url = new URL(location.href);
       url.searchParams.set('variant', v.id);
       history.replaceState({}, '', url);
