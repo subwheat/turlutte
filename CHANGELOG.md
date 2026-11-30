@@ -5,6 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 
 ## [Non publié]
 
+### Ajouté
+- Fiche produit (Julien, 30/11) : gros plans de l’inscription sur les 22 fiches où la 4e photo était vide (recadrages des packshots en ligne, accroche intacte ; hameçon réduit sur La Base). Assets `gros-plan-<handle>.jpg`. Un média produit dont le fichier contient « gros-plan » va toujours en 4e case, même sans porté.
+
 ### Modifié
 - La Maison (Julien, 30/11) : les 12 maximes du Manuel deviennent 12 affiches (cadre double, grand numéro, règle le jour avec pointillés « La suite à la nuit tombée », chute en phosphore la nuit). Réglages `affiches` et `sous_titre` sur la section `manuel`. Texte de la page ramené à la taille des autres pages.
 
