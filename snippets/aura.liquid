@@ -1,0 +1,143 @@
+{%- comment -%}
+  Compteur d'aura (fiche produit). Maquette v3 validée par Julien le 30/11 :
+  replié = « Aura » + barre + flèche ; déplié = palier · points + « Donner de l'aura ».
+  Règles : un vote par compte client connecté (pas besoin d'être membre du Vice), une vente = 10 points,
+  la barre est relative à la pièce la mieux notée (= 100 %). Sous le seuil, on n'affiche que le palier.
+  Les votes vivent dans un petit service externe (réglage « Adresse du service des votes »).
+  Le compte connecté est prouvé par une signature calculée ici avec une clé rangée dans le métachamp
+  boutique turlutte.aura_cle (jamais dans le dépôt).
+{%- endcomment -%}
+{%- liquid
+  assign aura_api = settings.aura_api | strip
+  assign aura_cle = shop.metafields.turlutte.aura_cle.value | default: shop.metafields.turlutte.aura_cle
+  assign aura_sig = ''
+  if customer and aura_cle != blank
+    assign aura_id = customer.id | append: ''
+    assign aura_sig = aura_id | hmac_sha256: aura_cle
+  endif
+  assign aura_seuil = settings.aura_seuil | default: 50
+  assign aura_connexion = routes.account_login_url | append: '?return_url=' | append: product.url
+-%}
+<details class="aura" data-aura
+  data-handle="{{ product.handle }}"
+  data-api="{{ aura_api | escape }}"
+  data-seuil="{{ aura_seuil }}"
+  data-connexion="{{ aura_connexion }}"
+  {%- if customer %} data-client="{{ customer.id }}" data-sig="{{ aura_sig }}"{% endif %}>
+  <summary class="aura__ligne">
+    <span class="aura__mot">Aura</span>
+    <span class="aura__barre" aria-hidden="true"><span class="aura__jauge" data-aura-jauge></span></span>
+    <svg class="aura__fleche" viewBox="0 0 14 8" width="14" height="8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+  </summary>
+  <div class="aura__detail">
+    <p class="aura__etat" aria-live="polite"><em data-aura-palier>Discret</em><span data-aura-points></span></p>
+    <a class="aura__donner" href="{{ aura_connexion }}" data-aura-donner>✦ Donner de l’aura</a>
+  </div>
+</details>
+
+<style>
+  .aura { margin: 0 0 1.5rem; }
+  .aura__ligne { display: flex; align-items: center; gap: 1rem; padding: 0.35rem 0; cursor: pointer; list-style: none; }
+  .aura__ligne::-webkit-details-marker { display: none; }
+  .aura__mot { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .aura__barre { position: relative; flex: 1; height: 3px; overflow: hidden; background: color-mix(in srgb, var(--encre) 14%, var(--fond)); }
+  .aura__jauge { position: absolute; inset: 0 auto 0 0; width: var(--aura, 4%); transition: width 0.8s ease;
+    background: linear-gradient(90deg, var(--bleu) 0%, #5b6b3a 55%, var(--phosphore) 100%); }
+  .aura__fleche { flex: none; transition: transform 0.2s ease; }
+  .aura[open] .aura__fleche { transform: rotate(180deg); }
+  .aura__detail { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.4rem 0 0.2rem; }
+  .aura__etat { margin: 0; font-size: 0.9375rem; }
+  .aura__etat em { font-style: italic; }
+  .aura__etat span:not(:empty)::before { content: ' · '; }
+  .aura__donner { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: inherit; text-decoration: underline; text-underline-offset: 0.35em; background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+  .aura__donner[aria-disabled='true'] { text-decoration: none; opacity: 0.6; cursor: default; }
+  [data-state='nuit'] .aura__barre { background: color-mix(in srgb, var(--encre) 18%, var(--fond)); }
+  [data-state='nuit'] .aura__jauge { background: linear-gradient(90deg, rgb(246 241 228 / 0.5) 0%, #9fb04a 55%, var(--phosphore) 100%); }
+  [data-state='nuit'] .aura__donner { color: var(--phosphore); }
+  @media (max-width: 749px) {
+    .aura { border-top: 1px solid rgb(14 34 57 / 0.18); border-bottom: 1px solid rgb(14 34 57 / 0.18); padding: 0.5rem 0; }
+    [data-state='nuit'] .aura { border-color: rgb(246 241 228 / 0.22); }
+  }
+</style>
+
+<script>
+  (function () {
+    var el = document.currentScript.previousElementSibling.previousElementSibling;
+    if (!el || !el.matches('[data-aura]')) el = document.querySelector('[data-aura]');
+    if (!el || el.dataset.pret) return;
+    el.dataset.pret = '1';
+    var api = (el.dataset.api || '').replace(/\/$/, '');
+    var handle = el.dataset.handle;
+    var seuil = parseInt(el.dataset.seuil, 10) || 50;
+    var client = el.dataset.client || '';
+    var sig = el.dataset.sig || '';
+    var jauge = el.querySelector('[data-aura-jauge]');
+    var palier = el.querySelector('[data-aura-palier]');
+    var points = el.querySelector('[data-aura-points]');
+    var bouton = el.querySelector('[data-aura-donner]');
+    var CLE = 'turlutte-aura-apres-connexion';
+
+    function afficher(d) {
+      var p = Math.max(0, d.points || 0);
+      var max = Math.max(d.max || 0, p, seuil);
+      var part = p / max;
+      var nom = 'Discret';
+      if (p >= seuil) {
+        if (part >= 0.9) nom = 'Légendaire';
+        else if (part >= 0.6) nom = 'Rayonnant';
+        else if (part >= 0.25) nom = 'Remarqué';
+      }
+      el.style.setProperty('--aura', Math.max(4, Math.round(part * 100)) + '%');
+      palier.textContent = nom;
+      points.textContent = p >= seuil ? String(p).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + ' points' : '';
+      if (d.vote) {
+        bouton.textContent = '✦ Aura donnée';
+        bouton.setAttribute('aria-disabled', 'true');
+      }
+    }
+
+    function lire() {
+      if (!api) return Promise.resolve();
+      var url = api + '/aura?h=' + encodeURIComponent(handle) + (client ? '&c=' + client + '&s=' + sig : '');
+      return fetch(url).then(function (r) { return r.json(); }).then(afficher).catch(function () {});
+    }
+
+    function voter() {
+      bouton.setAttribute('aria-disabled', 'true');
+      return fetch(api + '/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ h: handle, c: client, s: sig })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        afficher(d);
+        if (d.erreur) bouton.removeAttribute('aria-disabled');
+      }).catch(function () { bouton.removeAttribute('aria-disabled'); });
+    }
+
+    bouton.addEventListener('click', function (e) {
+      if (!client) {
+        // Pas connecté : la fenêtre de connexion (OTP+) s'ouvre sur ce lien vers /account.
+        try { sessionStorage.setItem(CLE, handle); } catch (x) {}
+        return;
+      }
+      e.preventDefault();
+      if (bouton.getAttribute('aria-disabled') === 'true') return;
+      if (!api || !sig) {
+        points.textContent = 'les votes ouvrent très bientôt';
+        return;
+      }
+      voter();
+    });
+
+    afficher({ points: 0, max: 0 });
+    lire().then(function () {
+      // De retour après la connexion : on donne l'aura qu'on voulait donner.
+      var voulu = null;
+      try { voulu = sessionStorage.getItem(CLE); sessionStorage.removeItem(CLE); } catch (x) {}
+      if (voulu === handle && client && api && sig && bouton.getAttribute('aria-disabled') !== 'true') {
+        el.open = true;
+        voter();
+      }
+    });
+  })();
+</script>
