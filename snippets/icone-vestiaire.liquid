@@ -1,0 +1,19 @@
+{%- comment -%}
+  Icône de vestiaire en trait (viewBox 100, trait 5, couleur du texte).
+  Usage : {% render 'icone-vestiaire', nom: 'la-base', classe: 'tuile__icone' %}
+  Noms : la-trend, la-base, la-vertu, l-insolence, le-vice.
+{%- endcomment -%}
+<svg class="icone-vestiaire {{ classe }}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+{%- case nom -%}
+  {%- when 'la-trend' -%}
+    {%- for r in (0..2) -%}{%- assign angle = r | times: 60 -%}<g transform="rotate({{ angle }} 50 50)"><path d="M50 14 V86"/><path d="M50 26 l-8 -8 M50 26 l8 -8 M50 74 l-8 8 M50 74 l8 8"/></g>{%- endfor -%}
+  {%- when 'la-base' -%}
+    <circle cx="56" cy="16" r="5"/><path d="M56 21 V66 a14 14 0 0 1 -28 0 V58"/><path d="M28 58 l7 9"/>
+  {%- when 'la-vertu' -%}
+    <ellipse cx="50" cy="50" rx="34" ry="11" transform="rotate(-8 50 50)"/>
+  {%- when 'l-insolence' -%}
+    <path d="M26 70 C18 52 16 34 24 18 C28 34 36 48 44 58 Q36 64 26 70 Z"/><path d="M74 70 C82 52 84 34 76 18 C72 34 64 48 56 58 Q64 64 74 70 Z"/>
+  {%- when 'le-vice' -%}
+    <path d="M50 12 V90"/><path d="M30 14 V30 q0 14 20 14 q20 0 20 -14 V14"/><path d="M26 20 l4 -7 l4 7 M66 20 l4 -7 l4 7 M46 18 l4 -7 l4 7"/>
+{%- endcase -%}
+</g></svg>

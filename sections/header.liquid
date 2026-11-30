@@ -22,13 +22,15 @@
                 {%- endfor -%}
               </ul>
             </details>
+          {%- elsif lien.url == routes.collections_url -%}
+            {%- render 'menu-vestiaires', titre: lien.title, actif: lien.current -%}
           {%- else -%}
             <a href="{{ lien.url }}"{% if lien.current %} aria-current="page"{% endif %}{% if lien.handle contains 'vice' %} class="nav__vice"{% endif %}>{{ lien.title | escape }}</a>
           {%- endif -%}
         </li>
       {%- else -%}
         <li><a href="{{ routes.all_products_collection_url }}">Boutique</a></li>
-        <li><a href="{{ routes.collections_url }}">Les vestiaires</a></li>
+        <li class="nav__item nav__item--parent">{%- render 'menu-vestiaires', titre: 'Les vestiaires' -%}</li>
         <li><a href="/pages/le-manuel">Le Manuel</a></li>
         <li><a class="nav__vice" href="/pages/le-vice">Le Vice</a></li>
       {%- endfor -%}
@@ -44,6 +46,15 @@
     </a>
   </div>
 </header>
+
+<style>
+  .nav__vestiaires .nav__sous-liste a { display: flex; align-items: center; gap: 0.75rem; }
+  .nav__vestiaires .icone-vestiaire { flex: none; width: 1.2rem; height: 1.2rem; }
+  .nav__vestiaires summary { list-style: none; }
+  .nav__vestiaires summary::-webkit-details-marker { display: none; }
+  .nav__vestiaires summary::after { content: ' ▾'; font-size: 0.7em; }
+  @media (min-width: 990px) { .nav__vestiaires .nav__sous-liste { gap: 0.875rem; padding: 1.25rem 1.5rem; z-index: 20; } }
+</style>
 
 {% schema %}
 {
