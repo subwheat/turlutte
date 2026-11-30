@@ -33,7 +33,8 @@
           <h2 class="accueil__titre">{{ b.titre }}{% if b.chute != blank %} <em>{{ b.chute }}</em>{% endif %}</h2>
           {%- if b.texte != blank -%}<p class="accueil__chapo">{{ b.texte }}</p>{%- endif -%}
           <p class="accueil__icone" aria-hidden="true">
-            {%- for nom_icone in 'la-trend,la-base,la-vertu,l-insolence,le-vice' | split: ',' -%}{% render 'icone-vestiaire', nom: nom_icone %}{%- endfor -%}
+            {%- assign noms_icones = 'la-trend,la-base,la-vertu,l-insolence,le-vice' | split: ',' -%}
+            {%- for nom_icone in noms_icones -%}{% render 'icone-vestiaire', nom: nom_icone %}{%- endfor -%}
           </p>
           {%- if b.liste_attente -%}
             {%- assign id_liste = 'liste-' | append: block.id -%}
