@@ -6,6 +6,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Carrousel d'accueil : slide L'Insolence entre La Vertu et Le Vice (hoodie « Alcoolique reconnu », « Mal élevé, mais bien habillé. »), cornes actives.
+- Carrousel : pictos à côté du surtitre, celui du vestiaire de la diapo en laiton, les autres en écru.
 - Slide trend : « Pas d'idée ? Cadeaux poliment subversifs. », bouton « Offrez une Turlutte ».
 - Accueil : sélection libre des pièces (réglage « Sélection de pièces »), 8 pièces variées, 2 par vestiaire public.
 - Pictos des vestiaires en laiton doux (#B09260, #C8AA78 la nuit et sur Le Vice), un peu plus petits.

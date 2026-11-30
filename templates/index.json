@@ -202,6 +202,24 @@
             "note": "Le sweat « Héritier de mes efforts » · broderie ton sur ton"
           }
         },
+        "insolence": {
+          "type": "diapo",
+          "settings": {
+            "onglet": "L'Insolence",
+            "fichier": "trend-px-22h-alcoolique.jpg",
+            "format": "portrait",
+            "alt": "Un homme en hoodie noir « Alcoolique reconnu » lève son verre en soirée.",
+            "cote": "droite",
+            "etiquette": "Alcoolique reconnu",
+            "famille": "Bad habits",
+            "vestiaire": "L'Insolence",
+            "titre": "Mal élevé, mais",
+            "chute": "bien habillé.",
+            "texte": "Les pièces piquantes, pour ceux qui assument.",
+            "bouton": "Voir l'Insolence",
+            "lien": "shopify://collections/l-insolence"
+          }
+        },
         "vice": {
           "type": "diapo",
           "settings": {
@@ -227,6 +245,7 @@
         "trend",
         "base",
         "vertu",
+        "insolence",
         "vice"
       ],
       "settings": {
