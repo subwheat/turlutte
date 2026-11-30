@@ -6,22 +6,74 @@
     <h1 class="page__titre">{{ section.settings.titre }}</h1>
   {%- endif -%}
   {%- if section.settings.chapo != blank -%}<p class="page__chapo">{{ section.settings.chapo }}</p>{%- endif -%}
-  <ol class="manuel__articles" role="list">
-    {%- for bloc in section.blocks -%}
-      <li class="article" {{ bloc.shopify_attributes }}>
-        <span class="article__numero">{{ bloc.settings.numero }}</span>
-        <p class="article__texte">
-          <span class="article__regle">{{ bloc.settings.regle }}</span>
-          <span class="article__chute chute">{{ bloc.settings.chute }}</span>
-        </p>
-      </li>
-    {%- endfor -%}
-  </ol>
+  {%- if section.settings.affiches -%}
+    {%- if section.settings.sous_titre != blank -%}<p class="affiches__sous">{{ section.settings.sous_titre }}</p>{%- endif -%}
+    <ol class="affiches" role="list">
+      {%- for bloc in section.blocks -%}
+        {%- assign reste = forloop.index | modulo: 2 -%}
+        <li class="affiche" {{ bloc.shopify_attributes }}>
+          <div class="affiche__cadre" aria-hidden="true"></div>
+          <div class="affiche__dedans">
+            <p class="affiche__haut" aria-hidden="true"><span>Turlutte</span><span>Manuel de savoir-vivre</span></p>
+            <p class="affiche__numero" aria-hidden="true">{{ bloc.settings.numero }}</p>
+            <p class="affiche__article">Article {{ bloc.settings.numero }} · <span class="seul-jour">Le jour</span><span class="seule-nuit">La nuit</span></p>
+            <p class="affiche__regle">{{ bloc.settings.regle }}</p>
+            <div class="affiche__bas">
+              <p class="affiche__chute chute seule-nuit">{{ bloc.settings.chute }}</p>
+              <div class="affiche__pointilles seul-jour" aria-hidden="true"><i></i><small>La suite à la nuit tombée.</small></div>
+            </div>
+            <div class="affiche__rayures" aria-hidden="true"><span></span><span class="affiche__partie"></span><span></span></div>
+            <p class="affiche__pied" aria-hidden="true"><span>Good manners × Bad habits</span><span>{% if reste == 1 %}Endoume{% else %}Belleville{% endif %}</span></p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- else -%}
+    <ol class="manuel__articles" role="list">
+      {%- for bloc in section.blocks -%}
+        <li class="article" {{ bloc.shopify_attributes }}>
+          <span class="article__numero">{{ bloc.settings.numero }}</span>
+          <p class="article__texte">
+            <span class="article__regle">{{ bloc.settings.regle }}</span>
+            <span class="article__chute chute">{{ bloc.settings.chute }}</span>
+          </p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
   {%- unless section.settings.en_chapitre -%}
     <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
     <p class="manuel__signature">Good manners × Bad habits</p>
   {%- endunless -%}
 </section>
+
+
+<style>
+  .affiches__sous { margin: 0.25rem 0 0; font-style: italic; font-size: 0.9375rem; opacity: 0.8; }
+  .affiches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  @media (max-width: 749px) {
+    .affiches { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(-1 * var(--marge)); padding-right: var(--marge); padding-bottom: 0.75rem; }
+    .affiche { scroll-snap-align: start; }
+  }
+  .affiche { container-type: inline-size; position: relative; aspect-ratio: 2 / 3; background: var(--fond); color: var(--encre); box-shadow: 0 0 0 1px var(--voile); }
+  .affiche__cadre { position: absolute; inset: 4cqw; border: 0.2cqw solid var(--encre); pointer-events: none; }
+  .affiche__cadre::after { content: ''; position: absolute; inset: 1cqw; border: 0.1cqw solid var(--encre); }
+  .affiche__dedans { position: absolute; inset: 4cqw; display: flex; flex-direction: column; padding: 7cqw 7cqw 6cqw; }
+  .affiche p { margin: 0; }
+  .affiche__haut, .affiche__pied { display: flex; justify-content: space-between; gap: 1em; letter-spacing: 0.3em; text-transform: uppercase; font-size: 1.9cqw; }
+  .affiche__pied { margin-top: 2.2cqw; font-size: 1.7cqw; }
+  .affiche__numero { margin-top: 6cqw; font-family: var(--display); font-size: 23cqw; line-height: 0.9; }
+  .affiche__article { margin-top: 1.4cqw; letter-spacing: 0.3em; text-transform: uppercase; font-size: 1.9cqw; }
+  .affiche__regle { margin-top: auto !important; padding-top: 4cqw; font-family: var(--display); font-size: 8cqw; line-height: 1.04; text-wrap: balance; }
+  .affiche__bas { min-height: 18cqw; margin-top: 2.8cqw; }
+  .affiche__chute { font-style: italic; font-size: 7.4cqw; line-height: 1.06; text-wrap: balance; text-shadow: 0 0 2.8cqw rgb(221 245 106 / 0.35); }
+  .js[data-state='jour'] .affiche__chute { opacity: 1; transform: none; }
+  .affiche__pointilles i { display: block; height: 6.2cqw; border-bottom: 0.3cqw dotted var(--encre); opacity: 0.55; }
+  .affiche__pointilles small { display: block; margin-top: 2.2cqw; font-style: italic; font-size: 2.4cqw; opacity: 0.75; }
+  .affiche__rayures { display: grid; gap: 0.9cqw; margin-top: 4cqw; }
+  .affiche__rayures span { display: block; height: 0.9cqw; background: var(--encre); }
+  [data-state='nuit'] .affiche__partie { background: var(--phosphore); }
+</style>
 
 {% schema %}
 {
@@ -29,7 +81,9 @@
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Manuel de savoir-vivre à l’usage des mauvaises fréquentations" },
     { "type": "textarea", "id": "chapo", "label": "Chapô", "default": "Ce n’est pas une blague. Ce n’est pas non plus sérieux. C’est juste le degré de lecture qui change." },
-    { "type": "checkbox", "id": "en_chapitre", "label": "Chapitre d’une page (titre h2, sans rayures)", "default": false }
+    { "type": "checkbox", "id": "en_chapitre", "label": "Chapitre d’une page (titre h2, sans rayures)", "default": false },
+    { "type": "checkbox", "id": "affiches", "label": "Présenter les maximes en affiches jour / nuit", "default": false },
+    { "type": "text", "id": "sous_titre", "label": "Sous-titre des affiches" }
   ],
   "blocks": [
     {
