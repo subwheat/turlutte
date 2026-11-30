@@ -13,8 +13,14 @@
 <section class="rayon">
   {%- if section.settings.bandeau -%}
     <div class="rayon__bandeau">
+      {%- if collection.handle == 'all' and image_jour == blank and section.settings.boutique_jour != blank -%}
+        {%- comment -%} Page Boutique (toutes les pièces) : pas de fiche collection, le bandeau vient des fichiers du thème. {%- endcomment -%}
+        <div class="seul-jour-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.boutique_jour | asset_url }}" alt="{{ section.settings.boutique_alt_jour | escape }}" width="1672" height="941" fetchpriority="high" style="object-position: 50% 55%;"></figure></div>
+        <div class="seule-nuit-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.boutique_nuit | default: section.settings.boutique_jour | asset_url }}" alt="{{ section.settings.boutique_alt_nuit | escape }}" width="1672" height="941" loading="lazy" style="object-position: 50% 55%;"></figure></div>
+      {%- else -%}
       <div class="seul-jour-image">{% render 'visuel', image: image_jour, nom: 'Bandeau du vestiaire, jour', ratio: '16/9', tailles: '100vw', prioritaire: true %}</div>
       <div class="seule-nuit-image">{% render 'visuel', image: image_nuit, nom: 'Bandeau du vestiaire, nuit', ratio: '16/9', tailles: '100vw' %}</div>
+      {%- endif -%}
     </div>
   {%- endif -%}
   {%- if section.settings.tete -%}
@@ -111,6 +117,10 @@
   "name": "Boutique et vestiaire",
   "settings": [
     { "type": "checkbox", "id": "bandeau", "label": "Bandeau photo du vestiaire", "default": true },
+    { "type": "text", "id": "boutique_jour", "label": "Page Boutique : bandeau jour (fichier du thème)" },
+    { "type": "text", "id": "boutique_nuit", "label": "Page Boutique : bandeau nuit (fichier du thème)" },
+    { "type": "text", "id": "boutique_alt_jour", "label": "Page Boutique : texte alternatif jour" },
+    { "type": "text", "id": "boutique_alt_nuit", "label": "Page Boutique : texte alternatif nuit" },
     { "type": "checkbox", "id": "tete", "label": "Titre et accroche du vestiaire", "default": true },
     { "type": "range", "id": "par_page", "label": "Pièces par page", "min": 12, "max": 48, "step": 4, "default": 24 }
   ]
