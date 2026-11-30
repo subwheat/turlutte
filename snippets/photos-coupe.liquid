@@ -1,0 +1,39 @@
+{%- comment -%}
+  Photo de chaque variante selon la coupe et la couleur, en JSON { "id": "url" }.
+  Casual = asset casual-<handle>-<couleur>.jpg ; autre coupe = photo de la variante de même couleur.
+  Paramètre : produit. Sort {} si le produit n'a pas d'options Coupe et Couleur.
+{%- endcomment -%}
+{%- liquid
+  assign ic = -1
+  assign icl = -1
+  for o in produit.options_with_values
+    if o.name == 'Coupe'
+      assign ic = forloop.index0
+    elsif o.name == 'Couleur'
+      assign icl = forloop.index0
+    endif
+  endfor
+-%}
+{
+{%- if ic >= 0 and icl >= 0 -%}
+  {%- for x in produit.variants -%}
+    {%- liquid
+      assign coul_x = x.options[icl]
+      assign url = ''
+      if x.options[ic] == 'Casual'
+        assign slug = coul_x | downcase | replace: 'é', 'e' | replace: 'É', 'e' | handleize
+        assign fichier = 'casual-' | append: produit.handle | append: '-' | append: slug | append: '.jpg'
+        assign url = fichier | asset_url
+      else
+        for y in produit.variants
+          if y.featured_image and y.options[icl] == coul_x
+            assign url = y.featured_image | image_url: width: 1200
+            break
+          endif
+        endfor
+      endif
+    -%}
+    "{{ x.id }}": {{ url | json }}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+{%- endif -%}
+}

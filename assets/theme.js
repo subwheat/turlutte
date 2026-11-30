@@ -162,6 +162,18 @@
     };
     griser();
 
+    // Photo selon la coupe et la couleur (packshot Casual ou Comfort) : fiche ou pièce de la trend.
+    const photosCoupe = form.querySelector('[data-photos-coupe]');
+    const cartePhotos = photosCoupe ? JSON.parse(photosCoupe.textContent) : {};
+    const photoCoupe = (v) => {
+      const url = cartePhotos[v.id];
+      const img = url && (carte ? photo : document.querySelector('[data-photo-fiche] img'));
+      if (!img) return false;
+      img.src = url; img.removeAttribute('srcset'); img.removeAttribute('sizes');
+      return true;
+    };
+    if (carte) { const v0 = variantes.find((x) => String(x.id) === champ.value); if (v0) photoCoupe(v0); }
+
     form.addEventListener('change', (e) => {
       if (!e.target.matches('[data-option]')) return;
       griser();
@@ -172,13 +184,8 @@
       bouton.disabled = !v.available;
       texte.textContent = v.available ? 'Ajouter au panier' : 'Bientôt de retour';
       if (prix) prix.textContent = format(v.price);
-      if (photo && v.featured_image) { photo.src = v.featured_image.src + (v.featured_image.src.includes('?') ? '&' : '?') + 'width=1200'; photo.removeAttribute('srcset'); }
+      if (!photoCoupe(v) && photo && v.featured_image) { photo.src = v.featured_image.src + (v.featured_image.src.includes('?') ? '&' : '?') + 'width=1200'; photo.removeAttribute('srcset'); }
       if (carte) return;
-      // Fiche : la première photo suit la coupe et la couleur choisies.
-      const photosCoupe = form.querySelector('[data-photos-coupe]');
-      const urlPhoto = photosCoupe && JSON.parse(photosCoupe.textContent)[v.id];
-      const imgFiche = urlPhoto && document.querySelector('[data-photo-fiche] img');
-      if (imgFiche) { imgFiche.src = urlPhoto; imgFiche.removeAttribute('srcset'); imgFiche.removeAttribute('sizes'); }
       const url = new URL(location.href);
       url.searchParams.set('variant', v.id);
       history.replaceState({}, '', url);

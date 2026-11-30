@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Page de la trend : le packshot de chaque pièce suit la coupe (Casual / Comfort) et la couleur, comme sur la fiche (snippet `photos-coupe`).
 - Page Le Réveillon : « Impression rouge » remplace « Sérigraphie rouge » (Père Noël). Même correction dans l'admin sur 8 descriptions produit. Le mot « DTG » reste dans les docs, jamais sur le site (Julien, 30/11).
 - Fiche produit : la première photo suit la coupe et la couleur choisies. Casual = visuel Creator 2.0 (assets `casual-<pièce>-<couleur>.jpg`, 13 tees, 37 fichiers), Comfort = packshot Freestyler de la couleur.
 - Fiche produit : option « Coupe » en cartes (nom, matière, prix dès), prix « À partir de » quand les variantes ont des prix différents, valeurs impossibles grisées (ex. coloris absent d'une coupe).
