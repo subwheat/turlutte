@@ -98,9 +98,9 @@
                         endif
                       endfor
                       assign detail = ''
-                      if valeur contains 'Creator'
+                      if valeur contains 'Casual' or valeur contains 'Creator'
                         assign detail = 'Coton bio 180 g/m², coupe droite'
-                      elsif valeur contains 'Freestyler'
+                      elsif valeur contains 'Comfort' or valeur contains 'Freestyler'
                         assign detail = 'Coton bio épais 240 g/m², coupe ample'
                       endif
                     -%}
@@ -195,6 +195,9 @@
 {%- endif -%}
 
 <style>
+  /* La coupe s'affiche toujours en premier, quel que soit l'ordre des options dans l'admin. */
+  .achat { display: flex; flex-direction: column; }
+  .achat__option--coupe { order: -1; }
   .achat__option--coupe .achat__valeurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem; }
   .pastille--coupe span { display: grid; gap: 0.15rem; justify-items: start; text-align: left; padding: 0.75rem 0.9rem; min-height: 0; height: 100%; }
   .pastille--coupe strong { font-weight: 400; font-size: 1.05rem; }
