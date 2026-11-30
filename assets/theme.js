@@ -184,7 +184,12 @@
       bouton.disabled = !v.available;
       texte.textContent = v.available ? 'Ajouter au panier' : 'Bientôt de retour';
       if (prix) prix.textContent = format(v.price);
-      if (!photoCoupe(v) && photo && v.featured_image) { photo.src = v.featured_image.src + (v.featured_image.src.includes('?') ? '&' : '?') + 'width=1200'; photo.removeAttribute('srcset'); }
+      // Sans coupe : le packshot de la variante remplace la 1re photo (fiche ou carte). Une photo de shooting (« porte ») ne bouge pas.
+      const cible = photo || (!carte && document.querySelector('[data-photo-fiche] img'));
+      if (!photoCoupe(v) && cible && v.featured_image && !/porte/.test(v.featured_image.src.split('/').pop())) {
+        cible.src = v.featured_image.src + (v.featured_image.src.includes('?') ? '&' : '?') + 'width=1400';
+        cible.removeAttribute('srcset'); cible.removeAttribute('sizes');
+      }
       if (carte) return;
       const url = new URL(location.href);
       url.searchParams.set('variant', v.id);
