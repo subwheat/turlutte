@@ -14,7 +14,17 @@
       "type": "pieces",
       "settings": {
         "titre": "Les pièces",
-        "nombre": 8
+        "nombre": 8,
+        "produits": [
+          "le-polo",
+          "le-pere-noel-n-existe-pas",
+          "papa-a-un-chalet-a-megeve",
+          "michtonneuse",
+          "le-sweat",
+          "rentre-sans-moi",
+          "fille-de-bonne-famille",
+          "red-flag"
+        ]
       }
     },
     "vestiaires": {
