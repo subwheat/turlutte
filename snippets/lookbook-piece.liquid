@@ -1,0 +1,82 @@
+{%- comment -%}
+  Une pièce du lookbook (bloc « produit »). Paramètres : block, classe.
+{%- endcomment -%}
+{%- assign p = block.settings.produit -%}
+{%- assign vice = block.settings.reserve_vice -%}
+{%- assign packshots = block.settings.packshots | split: ',' -%}
+{%- assign premier_packshot = packshots.first | strip | default: block.settings.fichier -%}
+<div class="lookbook__piece {{ classe }}{% if block.settings.cote == 'droite' %} lookbook__piece--droite{% endif %}{% if vice %} lookbook__piece--vice{% endif %}"{% unless vice %} data-produit{% endunless %} {{ block.shopify_attributes }}>
+  <figure class="lookbook__packshot">
+    {%- if p != blank and p.featured_media != blank -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      {%- assign img = v.featured_image | default: p.featured_media.preview_image -%}
+      {%- assign alt_p = p.title | escape -%}
+      {{ img | image_url: width: 1200 | image_tag: widths: '400, 800, 1200', sizes: '(min-width: 990px) 35vw, 90vw', loading: 'lazy', alt: alt_p, data-photo-variante: '' }}
+    {%- elsif premier_packshot != blank -%}
+      <img src="{{ premier_packshot | asset_url }}" alt="{{ block.settings.nom | escape }}" width="1200" height="1500" loading="lazy" data-packshot-image>
+    {%- else -%}
+      {% render 'visuel', nom: 'Packshot face, jour', ratio: '4/5' %}
+    {%- endif -%}
+  </figure>
+  <div class="lookbook__infos">
+    {%- if block.settings.accroche != blank or block.settings.vestiaire != blank -%}
+      <p class="carrousel__acte">{{ block.settings.accroche }}{% if block.settings.accroche != blank and block.settings.vestiaire != blank %} · {% endif %}{% if block.settings.vestiaire != blank %}<span class="lookbook__vestiaire">{{ block.settings.vestiaire }}</span>{% endif %}</p>
+    {%- endif -%}
+    {%- if vice -%}
+      <h2 class="carrousel__titre">{% if p != blank %}{{ p.title | escape }}{% else %}{{ block.settings.nom }}{% endif %}</h2>
+      <p class="lookbook__reserve">{{ block.settings.mention_vice | default: 'Réservé aux membres du vestiaire Le Vice.' }}</p>
+      <a class="bouton bouton--plein lookbook__invitation" href="{{ block.settings.lien_vice | default: '/pages/le-vice' }}">{{ block.settings.bouton_vice | default: 'Demander une invitation' }} <span aria-hidden="true">→</span></a>
+    {%- elsif p != blank -%}
+      <h2 class="carrousel__titre"><a href="{{ p.url }}">{{ p.title | escape }}</a></h2>
+      <p class="fiche__prix" data-prix>{{ p.selected_or_first_available_variant.price | money }}</p>
+      {%- form 'product', p, class: 'achat lookbook__achat', data-achat: '', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}" data-variante>
+        {%- unless p.has_only_default_variant -%}
+          {%- for option in p.options_with_values -%}
+            <fieldset class="achat__option">
+              <legend>{{ option.name | escape }}</legend>
+              <div class="achat__valeurs">
+                {%- for valeur in option.values -%}
+                  <label class="pastille">
+                    <input type="radio" name="{{ block.id }}-option{{ option.position }}" value="{{ valeur | escape }}" data-option="{{ forloop.parentloop.index0 }}"{% if option.selected_value == valeur %} checked{% endif %}>
+                    <span>{{ valeur | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+        <button type="submit" name="add" class="bouton bouton--plein" data-ajouter{% unless p.selected_or_first_available_variant.available %} disabled{% endunless %}>
+          <span data-texte-bouton>{% if p.selected_or_first_available_variant.available %}Ajouter au panier{% else %}Bientôt de retour{% endif %}</span>
+        </button>
+        <p class="achat__message" role="status" data-message hidden></p>
+        <script type="application/json" data-variantes>{{ p.variants | json }}</script>
+      {%- endform -%}
+    {%- else -%}
+      <h2 class="carrousel__titre">{{ block.settings.nom }}</h2>
+      {%- if block.settings.prix != blank -%}<p class="fiche__prix">{{ block.settings.prix }}</p>{%- endif -%}
+      <div class="achat lookbook__achat lookbook__achat--essai">
+        {%- assign tailles = block.settings.tailles | split: ',' -%}
+        {%- assign couleurs = block.settings.couleurs | split: ',' -%}
+        {%- if couleurs.size > 0 -%}
+          <fieldset class="achat__option">
+            <legend>Couleur</legend>
+            <div class="achat__valeurs">
+              {%- for c in couleurs -%}{%- assign fichier_c = packshots[forloop.index0] | strip -%}<label class="pastille"><input type="radio" name="{{ block.id }}-couleur" value="{{ c | strip | escape }}"{% if fichier_c != blank %} data-packshot="{{ fichier_c | asset_url }}"{% endif %}{% if forloop.first %} checked{% endif %}><span>{{ c | strip }}</span></label>{%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+        {%- if tailles.size > 0 -%}
+          <fieldset class="achat__option">
+            <legend>Taille</legend>
+            <div class="achat__valeurs">
+              {%- for t in tailles -%}<label class="pastille"><input type="radio" name="{{ block.id }}-taille" value="{{ t | strip | escape }}"><span>{{ t | strip }}</span></label>{%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+        <button type="button" class="bouton bouton--plein" disabled>Bientôt disponible</button>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.texte != blank -%}<div class="carrousel__texte lookbook__mot">{{ block.settings.texte }}</div>{%- endif -%}
+  </div>
+</div>
