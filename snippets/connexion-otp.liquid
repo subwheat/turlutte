@@ -1,6 +1,6 @@
 {%- comment -%}
   Habille la fenêtre de connexion de l'appli OTP+ (Google, Apple, e-mail) aux couleurs de TURLUTTE,
-  jour et nuit, et ajoute le faux bouton FranceConnect. OTP+ impose aussi Inter sur :root :
+  jour et nuit, et ajoute le faux bouton FranceConnect (qui ne fait rien). OTP+ impose aussi Inter sur :root :
   on remet nos polices au-dessus.
 {%- endcomment -%}
 <style>
@@ -20,7 +20,6 @@
   #otp-nca-account-modal .otp-btn--apple svg, #otp-nca-account-modal .otp-btn--apple svg * { fill: currentColor !important; }
   #otp-nca-account-modal .otp-btn--fc { display: block !important; text-align: center; line-height: 1.35; width: 100%; margin-top: 0.6rem; padding: 0.8rem; background: transparent !important; color: var(--encre) !important; border-style: dashed !important; cursor: pointer; font-size: 0.95rem; }
   #otp-nca-account-modal .otp-btn--fc em { opacity: 0.65; font-size: 0.85em; }
-  #otp-nca-account-modal .fc-blague { margin: 0.5rem 0 0; font-style: italic; font-size: 0.85rem; text-align: center; color: var(--encre); }
   #otp-nca-account-modal .otp-link { font-family: var(--texte) !important; color: var(--encre) !important; }
   #otp-nca-account-modal .otp-account-modal__close { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--encre) !important; }
 </style>
@@ -38,13 +37,7 @@
       bouton.type = 'button';
       bouton.className = 'otp-btn otp-btn--fc';
       bouton.innerHTML = 'Continuer avec FranceConnect <em>(on rigole)</em>';
-      var blague = document.createElement('p');
-      blague.className = 'fc-blague';
-      blague.hidden = true;
-      blague.textContent = "Raté. Ici, on ne te demande pas tes papiers.";
-      bouton.addEventListener('click', function () { blague.hidden = false; });
       apple.after(bouton);
-      bouton.after(blague);
     }
     new MutationObserver(function () {
       habiller(document.getElementById('otp-nca-account-modal'));
