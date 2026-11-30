@@ -29,6 +29,12 @@
   if gp_index < 0 and gp_liste contains product.handle
     assign gp_asset = 'gros-plan-' | append: product.handle | append: '.jpg' | asset_url
   endif
+  # Portés livrés en assets du thème (30/11) : assets/porte-<handle>.jpg, en 3e case seulement si la fiche n'a pas de média à cette place.
+  assign porte_asset = ''
+  assign porte_liste = 'heritier-de-mes-efforts,turlutte-de-noel,alcoolique-reconnu,rentre-sans-moi,fille-de-bonne-famille,egalite-fraternite-residence-secondaire,cest-papa-qui-paie' | split: ','
+  if porte_liste contains product.handle
+    assign porte_asset = 'porte-' | append: product.handle | append: '.jpg' | asset_url
+  endif
 
   # Photo par coupe et couleur : Casual = asset casual-<handle>-<couleur>.jpg, autre coupe = photo de la variante de même couleur.
   assign idx_coupe = -1
@@ -119,7 +125,9 @@
           endif
         -%}
         <li class="galerie__item">
-          {%- if i == 3 and gp_asset != blank -%}
+          {%- if i == 2 and porte_asset != blank and media == blank -%}
+            <figure class="visuel" style="--ratio: 4/5;"><img src="{{ porte_asset }}" alt="{{ product.title | escape }}, porté" width="1200" height="1500" loading="lazy"></figure>
+          {%- elsif i == 3 and gp_asset != blank -%}
             <figure class="visuel" style="--ratio: 4/5;"><img src="{{ gp_asset }}" alt="{{ product.title | escape }}, gros plan de l’inscription" width="1200" height="1500" loading="lazy"></figure>
           {%- elsif i == 0 -%}
             {%- comment -%} Sans packshot de nuit (metafield packshot_nuit_face vide), la photo du jour reste affichée la nuit, comme sur les cartes. {%- endcomment -%}
