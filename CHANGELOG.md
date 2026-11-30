@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Slide trend : « Pas d'idée ? Cadeaux poliment subversifs. », bouton « Offrez une Turlutte ».
 - Accueil : sélection libre des pièces (réglage « Sélection de pièces »), 8 pièces variées, 2 par vestiaire public.
 - Pictos des vestiaires en laiton doux (#B09260, #C8AA78 la nuit et sur Le Vice), un peu plus petits.
 - Accueil : natures mortes sans mannequin sur les tuiles des vestiaires (assets accueil-tuile-*.jpg), la page Les vestiaires garde les photos portées.
