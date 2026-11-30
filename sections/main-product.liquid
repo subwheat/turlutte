@@ -25,7 +25,7 @@
   endfor
   # Gros plans livrés en assets du thème (30/11) : assets/gros-plan-<handle>.jpg, pour les fiches de cette liste.
   assign gp_asset = ''
-  assign gp_liste = 'le-hoodie-delave,le-sweat,la-chemise-ample,la-chemise-oxford,le-polo,heritier-de-mes-efforts,turlutte-de-noel,alcoolique-reconnu,rentre-sans-moi,cadeaux-pourris,le-pere-noel-n-existe-pas,vous-avez-l-air-cons-avec-vos-pulls-de-noel,je-plais-a-ton-pere,michtonneuse,papa-a-un-chalet-a-megeve,je-vote-a-gauche-je-place-a-droite,fille-de-bonne-famille,excellente-oralite,egalite-fraternite-residence-secondaire,cest-papa-qui-paie,de-gauche-rive-droite,anticapitaliste-x-proprietaire,on-avait-dit-pas-de-cadeau' | split: ','
+  assign gp_liste = 'le-hoodie-delave,le-sweat,la-chemise-ample,la-chemise-oxford,le-polo,heritier-de-mes-efforts,turlutte-de-noel,alcoolique-reconnu,rentre-sans-moi,cadeaux-pourris,le-pere-noel-n-existe-pas,vous-avez-l-air-cons-avec-vos-pulls-de-noel,je-plais-a-ton-pere,michtonneuse,papa-a-un-chalet-a-megeve,je-vote-a-gauche-je-place-a-droite,fille-de-bonne-famille,excellente-oralite,egalite-fraternite-residence-secondaire,cest-papa-qui-paie,de-gauche-rive-droite,anticapitaliste-x-proprietaire,on-avait-dit-pas-de-cadeau,pervers-narcissique' | split: ','
   if gp_index < 0 and gp_liste contains product.handle
     assign gp_asset = 'gros-plan-' | append: product.handle | append: '.jpg' | asset_url
   endif
