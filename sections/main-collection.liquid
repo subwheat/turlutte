@@ -25,7 +25,12 @@
   {%- endif -%}
   {%- if section.settings.tete -%}
   <div class="rayon__tete">
-    <h1 class="rayon__nom">{{ collection.title | escape }}</h1>
+    {%- comment -%} Page Boutique (toutes les pièces) : Shopify l'appelle « Produits », on lui donne le titre de la maison. {%- endcomment -%}
+    {%- if collection.handle == 'all' and section.settings.boutique_titre != blank -%}
+      <h1 class="rayon__nom">{{ section.settings.boutique_titre | escape }}</h1>
+    {%- else -%}
+      <h1 class="rayon__nom">{{ collection.title | escape }}</h1>
+    {%- endif -%}
     {%- if accroche != blank -%}
       <p class="rayon__accroche">{{ accroche }}</p>
     {%- elsif collection.description != blank -%}
@@ -121,6 +126,7 @@
     { "type": "text", "id": "boutique_nuit", "label": "Page Boutique : bandeau nuit (fichier du thème)" },
     { "type": "text", "id": "boutique_alt_jour", "label": "Page Boutique : texte alternatif jour" },
     { "type": "text", "id": "boutique_alt_nuit", "label": "Page Boutique : texte alternatif nuit" },
+    { "type": "text", "id": "boutique_titre", "label": "Page Boutique : titre (remplace « Produits »)" },
     { "type": "checkbox", "id": "tete", "label": "Titre et accroche du vestiaire", "default": true },
     { "type": "range", "id": "par_page", "label": "Pièces par page", "min": 12, "max": 48, "step": 4, "default": 24 }
   ]
