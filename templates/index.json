@@ -157,9 +157,9 @@
           "type": "diapo",
           "settings": {
             "onglet": "La trend",
-            "fichier": "carrousel-1-trend-pere-noel-porte.jpg",
+            "fichier": "carrousel-1-trend-pere-noel-porte-ecru.jpg",
             "format": "paysage",
-            "alt": "Au réveillon, une femme en tee noir « Le père Noël n’existe pas. » tend un cadeau emballé de bleu.",
+            "alt": "Au réveillon, une femme en tee écru « Le père Noël n’existe pas. » tend un cadeau emballé de bleu.",
             "cote": "droite",
             "etiquette": "Le père Noël n’existe pas.",
             "famille": "La trend",
@@ -172,7 +172,7 @@
             "lien": "shopify://pages/le-reveillon",
             "texte_lien_2": "Voir le Réveillon",
             "lien_2": "shopify://pages/le-reveillon",
-            "note": "Le tee « Le père Noël n’existe pas. » · imprimé rouge sur noir"
+            "note": "Le tee « Le père Noël n’existe pas. » · imprimé rouge sur écru"
           }
         },
         "base": {
