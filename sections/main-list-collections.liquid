@@ -15,7 +15,7 @@
             {%- endif -%}
           </figure>
           <span class="tuile__texte">
-            <span class="tuile__mention">{{ section.settings.surtitre_trend }}</span>
+            {%- if section.settings.surtitre_trend != blank -%}<span class="tuile__mention">{{ section.settings.surtitre_trend }}</span>{%- endif -%}
             <span class="tuile__nom">{{ section.settings.nom_trend }}</span>
             <span class="tuile__accroche">{{ section.settings.accroche_trend }}</span>
           </span>
@@ -87,9 +87,9 @@
     { "type": "text", "id": "titre", "label": "Titre", "default": "Les vestiaires" },
     { "type": "header", "content": "La trend" },
     { "type": "checkbox", "id": "trend", "label": "Afficher la trend en premier", "default": true },
-    { "type": "text", "id": "surtitre_trend", "label": "Surtitre", "default": "La trend" },
-    { "type": "text", "id": "nom_trend", "label": "Nom", "default": "Le Réveillon" },
-    { "type": "text", "id": "accroche_trend", "label": "Accroche", "default": "Fais un cadeau à ton ex." },
+    { "type": "text", "id": "surtitre_trend", "label": "Surtitre" },
+    { "type": "text", "id": "nom_trend", "label": "Nom", "default": "La trend" },
+    { "type": "text", "id": "accroche_trend", "label": "Accroche", "default": "Noël dans les trachées" },
     { "type": "url", "id": "lien_trend", "label": "Page de la trend" },
     { "type": "text", "id": "fichier_trend", "label": "Fichier du thème", "default": "carrousel-1-trend.jpg" },
     { "type": "text", "id": "alt_trend", "label": "Description", "default": "Une femme en tee « Pervers narcissique » tend un cadeau bleu marine, un soir de réveillon." },
