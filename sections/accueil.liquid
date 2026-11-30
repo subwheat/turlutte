@@ -32,6 +32,10 @@
           <p class="accueil__surtitre"><span>{{ b.famille }}</span>{% if b.vestiaire != blank %} <span class="accueil__vestiaire">· {{ b.vestiaire }}</span>{% endif %}</p>
           <h2 class="accueil__titre">{{ b.titre }}{% if b.chute != blank %} <em>{{ b.chute }}</em>{% endif %}</h2>
           {%- if b.texte != blank -%}<p class="accueil__chapo">{{ b.texte }}</p>{%- endif -%}
+          {%- assign nom_icone = b.onglet | handleize -%}
+          {%- if nom_icone == 'la-trend' or nom_icone == 'la-base' or nom_icone == 'la-vertu' or nom_icone == 'l-insolence' or nom_icone == 'le-vice' -%}
+            <p class="accueil__icone">{% render 'icone-vestiaire', nom: nom_icone %}</p>
+          {%- endif -%}
           {%- if b.liste_attente -%}
             {%- assign id_liste = 'liste-' | append: block.id -%}
             {%- form 'customer', id: id_liste, class: 'accueil__liste' -%}
@@ -70,6 +74,12 @@
   </div>
   <div class="accueil__rayures" aria-hidden="true"></div>
 </section>
+
+<style>
+  .accueil__icone { margin: 0 0 0.75rem; line-height: 0; }
+  .accueil__icone .icone-vestiaire { width: 1.75rem; height: 1.75rem; color: #B09260; }
+  [data-state='nuit'] .accueil__icone .icone-vestiaire, .accueil__diapo--nuit .accueil__icone .icone-vestiaire { color: #C8AA78; }
+</style>
 
 {% schema %}
 {
