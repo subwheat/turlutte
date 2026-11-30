@@ -89,8 +89,8 @@
 
 <style>
   /* Header : polaroïds éparpillés sur la table du lendemain. */
-  .polaroids { position: relative; margin: 0 0 clamp(2.5rem, 6vw, 4.5rem); padding: clamp(1.5rem, 4vw, 3rem) var(--marge); background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.06), transparent 60%), repeating-linear-gradient(92deg, #4a3123 0 3px, #553826 3px 9px, #4d3324 9px 14px, #5a3c29 14px 22px), #4f3425; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.5rem, 2vw, 1.5rem); overflow: hidden; }
-  .polaroid { margin: 0; background: #fbf8f1; padding: 0.55rem 0.55rem 0; box-shadow: 0 10px 22px rgba(0,0,0,0.38), 0 2px 4px rgba(0,0,0,0.25); transform: rotate(var(--r, 0deg)) translate(var(--x, 0), var(--y, 0)); }
+  .polaroids { position: relative; margin: 0 0 clamp(2.5rem, 6vw, 4.5rem); padding: clamp(2rem, 4.5vw, 3.5rem) max(var(--marge), 19%); background: #cfc8bb url({{ 'reveillon-table.jpg' | asset_url }}) center / cover no-repeat; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.5rem, 2vw, 1.5rem); overflow: hidden; }
+  .polaroid { margin: 0; background: #fbf8f1; padding: 0.55rem 0.55rem 0; box-shadow: 0 12px 24px rgba(30,25,20,0.35), 0 2px 5px rgba(30,25,20,0.25); transform: rotate(var(--r, 0deg)) translate(var(--x, 0), var(--y, 0)); }
   .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: saturate(0.9) contrast(1.03); }
   .polaroid figcaption { padding: 0.55rem 0.25rem 0.8rem; font-family: var(--display); font-style: italic; font-size: clamp(0.8rem, 1.3vw, 1rem); line-height: 1.2; color: #1F2F55; text-align: center; }
   .polaroid--1 { --r: -6deg; --y: 0.75rem; }
@@ -101,7 +101,7 @@
   .polaroid--6 { --r: -5deg; --y: 0.25rem; }
   .polaroid--7 { --r: 5deg; --y: -0.5rem; --x: -0.75rem; }
   .polaroid--8 { --r: -3deg; --y: -1.25rem; }
-  @media (max-width: 749px) { .polaroids { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62vw; gap: 0.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-top: 2rem; padding-bottom: 2rem; } .polaroid { scroll-snap-align: center; --y: 0 !important; } }
+  @media (max-width: 749px) { .polaroids { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62vw; gap: 0.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2rem var(--marge); } .polaroid { scroll-snap-align: center; --y: 0 !important; } }
   /* Duo : la photo en vis-à-vis de sa pièce, plus compact. */
   .lookbook__fil { gap: clamp(2.5rem, 6vw, 4.5rem); }
   .lookbook__duo { display: grid; gap: 1.25rem; padding: 0 var(--marge); max-width: 72rem; margin: 0 auto; width: 100%; box-sizing: border-box; }
