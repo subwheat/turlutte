@@ -52,6 +52,7 @@
         </button>
         <p class="achat__message" role="status" data-message hidden></p>
         <script type="application/json" data-variantes>{{ p.variants | json }}</script>
+        <script type="application/json" data-photos-coupe>{% render 'photos-coupe', produit: p %}</script>
       {%- endform -%}
     {%- else -%}
       <h2 class="carrousel__titre">{{ block.settings.nom }}</h2>
