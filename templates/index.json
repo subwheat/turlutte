@@ -157,22 +157,22 @@
           "type": "diapo",
           "settings": {
             "onglet": "La trend",
-            "fichier": "carrousel-1-trend-petite-inscription.jpg",
+            "fichier": "carrousel-1-trend-pere-noel.jpg",
             "format": "paysage",
-            "alt": "Au réveillon, une femme en tee « Pervers narcissique » tend un cadeau emballé de bleu, petite inscription sur la poitrine.",
+            "alt": "Un tee écru « Le père Noël n’existe pas. » posé sur un canapé, sapin et coupes de champagne derrière.",
             "cote": "droite",
-            "etiquette": "Pervers narcissique",
+            "etiquette": "Le père Noël n’existe pas.",
             "famille": "La trend",
             "vestiaire": "Réveillon",
-            "titre": "Le cadeau idéal",
-            "chute": "pour ton ex",
-            "apres_chute": ".",
+            "titre": "Pas d'idée",
+            "chute": "pour tonton",
+            "apres_chute": " ?",
             "texte": "Cadeaux poliment subversifs.",
             "bouton": "Offrez une Turlutte",
             "lien": "shopify://pages/le-reveillon",
             "texte_lien_2": "Voir le Réveillon",
             "lien_2": "shopify://pages/le-reveillon",
-            "note": "Le tee « Pervers narcissique » · petite inscription marine sur écru"
+            "note": "Le tee « Le père Noël n’existe pas. » · imprimé rouge sur écru"
           }
         },
         "base": {
