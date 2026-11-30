@@ -151,8 +151,20 @@
     const photo = carte && carte.querySelector('[data-photo-variante]');
     const format = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 
+    // Grise les valeurs qui n'existent pas avec les autres choix (ex. un coloris absent d'une coupe).
+    const griser = () => {
+      const choix = [...form.querySelectorAll('[data-option]:checked')].map((i) => i.value);
+      form.querySelectorAll('[data-option]').forEach((input) => {
+        const n = Number(input.dataset.option);
+        const existe = variantes.some((x) => x.options.every((o, i) => (i === n ? o === input.value : o === choix[i])));
+        input.closest('.pastille')?.classList.toggle('est-indisponible', !existe);
+      });
+    };
+    griser();
+
     form.addEventListener('change', (e) => {
       if (!e.target.matches('[data-option]')) return;
+      griser();
       const choix = [...form.querySelectorAll('[data-option]:checked')].map((i) => i.value);
       const v = variantes.find((x) => x.options.every((o, i) => o === choix[i]));
       if (!v) { bouton.disabled = true; texte.textContent = 'Indisponible'; return; }

@@ -64,14 +64,19 @@
       {%- if product.type != blank %} · {{ product.type }}{% endif -%}
     </p>
     <h1 class="fiche__nom">{{ product.title | escape }}</h1>
-    <p class="fiche__prix" data-prix>{{ v.price | money }}</p>
+    <p class="fiche__prix" data-prix>
+      {%- if product.price_varies and product.selected_variant == blank -%}À partir de {{ product.price_min | money }}{%- else -%}{{ v.price | money }}{%- endif -%}
+    </p>
     <p class="fiche__ttc">TTC{% if cart.taxes_included == false %}, taxes calculées au paiement{% endif %}</p>
 
     {%- form 'product', product, class: 'achat', data-achat: '', novalidate: 'novalidate' -%}
       <input type="hidden" name="id" value="{{ v.id }}" data-variante>
       {%- unless product.has_only_default_variant -%}
         {%- for option in product.options_with_values -%}
-          <fieldset class="achat__option">
+          {%- assign est_coupe = false -%}
+          {%- assign idx_option = option.position | minus: 1 -%}
+          {%- if option.name == 'Coupe' -%}{%- assign est_coupe = true -%}{%- endif -%}
+          <fieldset class="achat__option{% if est_coupe %} achat__option--coupe{% endif %}">
             <legend>
               {{ option.name | escape }}
               {%- if option.name == 'Taille' and section.settings.guide_tailles != blank -%}
@@ -80,9 +85,33 @@
             </legend>
             <div class="achat__valeurs">
               {%- for valeur in option.values -%}
-                <label class="pastille">
+                <label class="pastille{% if est_coupe %} pastille--coupe{% endif %}">
                   <input type="radio" name="option{{ option.position }}" value="{{ valeur | escape }}" form="" data-option="{{ forloop.parentloop.index0 }}"{% if option.selected_value == valeur %} checked{% endif %}>
-                  <span>{{ valeur | escape }}</span>
+                  {%- if est_coupe -%}
+                    {%- liquid
+                      assign prix_coupe = nil
+                      for variante in product.variants
+                        if variante.options[idx_option] == valeur
+                          if prix_coupe == nil or variante.price < prix_coupe
+                            assign prix_coupe = variante.price
+                          endif
+                        endif
+                      endfor
+                      assign detail = ''
+                      if valeur contains 'Creator'
+                        assign detail = 'Coton bio plus fin, coupe droite'
+                      elsif valeur contains 'Freestyler'
+                        assign detail = 'Coton bio épais 240 g/m², coupe ample'
+                      endif
+                    -%}
+                    <span>
+                      <strong>{{ valeur | escape }}</strong>
+                      {%- if detail != blank -%}<small>{{ detail }}</small>{%- endif -%}
+                      {%- if prix_coupe -%}<em>{{ prix_coupe | money }}</em>{%- endif -%}
+                    </span>
+                  {%- else -%}
+                    <span>{{ valeur | escape }}</span>
+                  {%- endif -%}
                 </label>
               {%- endfor -%}
             </div>
@@ -164,6 +193,15 @@
 {%- endunless -%}
 
 {%- endif -%}
+
+<style>
+  .achat__option--coupe .achat__valeurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem; }
+  .pastille--coupe span { display: grid; gap: 0.15rem; justify-items: start; text-align: left; padding: 0.75rem 0.9rem; min-height: 0; height: 100%; }
+  .pastille--coupe strong { font-weight: 400; font-size: 1.05rem; }
+  .pastille--coupe small { font-size: 0.8rem; opacity: 0.75; line-height: 1.3; }
+  .pastille--coupe em { font-style: normal; font-size: 0.9rem; margin-top: 0.2rem; }
+  .pastille.est-indisponible span { opacity: 0.35; text-decoration: line-through; }
+</style>
 
 {% schema %}
 {
