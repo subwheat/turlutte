@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Nouvelle pièce de Noël « On avait dit pas de cadeau. » (Julien, 30/11) : tee imprimé Casual / Comfort, noir, marine, écru, accroche petite au milieu du torse (même taille et même place que « Le père Noël n’existe pas. »). Sur la page Le Réveillon après « Cadeaux pourris. » (porté ChatGPT, minuit, le gros paquet). Assets `casual-`, `packshot-`, `gros-plan-`, `trend-` et `produit-on-avait-dit-pas-de-cadeau*.jpg` ; handle ajouté à la liste des gros plans.
 - Fiche produit (Julien, 30/11) : gros plans de l’inscription sur les 22 fiches où la 4e photo était vide (recadrages des packshots en ligne, accroche intacte ; hameçon réduit sur La Base). Assets `gros-plan-<handle>.jpg`. Un média produit dont le fichier contient « gros-plan » va toujours en 4e case, même sans porté.
 
 ### Modifié
