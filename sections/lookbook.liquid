@@ -36,7 +36,6 @@
               {%- else -%}
                 {% render 'visuel', nom: block.settings.titre, ratio: '3/2' %}
               {%- endif -%}
-              {%- if suivant.settings.reserve_vice and suivant.settings.tampon != blank -%}<span class="lookbook__tampon lookbook__tampon--torse" aria-hidden="true">{{ suivant.settings.tampon }}</span>{%- endif -%}
             </figure>
             <div class="lookbook__cote">
             <div class="lookbook__legende lookbook__legende--duo">
@@ -104,9 +103,8 @@
   .lookbook__duo--vice { background: var(--bleu); color: var(--creme); padding-top: 2rem; padding-bottom: 2rem; max-width: none; }
   .lookbook__duo--vice .lookbook__piece--vice { background: none; padding: 1.5rem 0 0; }
   /* Le Vice : pièce floutée, tampon par-dessus. */
-  .lookbook__cadre, .lookbook__packshot { position: relative; }
+  .lookbook__packshot { position: relative; }
   .lookbook__tampon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-8deg); padding: 0.45em 0.9em; border: 2px solid var(--phosphore); color: var(--phosphore); background: color-mix(in srgb, var(--bleu) 72%, transparent); font-family: var(--texte); font-size: clamp(0.8rem, 1.6vw, 1.15rem); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
-  .lookbook__tampon--torse { top: 55%; left: 53%; font-size: clamp(1rem, 2.4vw, 1.6rem); }
   .lookbook__piece--duo .lookbook__tampon { font-size: 0.6rem; padding: 0.35em 0.5em; letter-spacing: 0.06em; border-width: 1px; }
   @media (max-width: 749px) {
     .lookbook__piece--duo { grid-template-columns: 5.5rem minmax(0, 1fr); }
