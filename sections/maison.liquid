@@ -32,6 +32,13 @@
         </p>
       {%- when 'duo' -%}
         <figure class="maison__duo" {{ bloc.shopify_attributes }}>
+          {%- if bloc.settings.asset_jour != blank -%}
+          <div class="maison__couple">
+            <img class="seul-jour-image" src="{{ bloc.settings.asset_jour | asset_url }}" alt="{{ bloc.settings.alt_jour | escape }}" loading="lazy" width="1536" height="1024">
+            <img class="seule-nuit-image" src="{{ bloc.settings.asset_nuit | default: bloc.settings.asset_jour | asset_url }}" alt="{{ bloc.settings.alt_nuit | escape }}" loading="lazy" width="1536" height="1024">
+            {%- if bloc.settings.noms != blank -%}<span class="maison__lieu">{{ bloc.settings.noms }}</span>{%- endif -%}
+          </div>
+          {%- else -%}
           <div class="maison__duo-images">
             <div>
               {%- if bloc.settings.image_gauche != blank -%}
@@ -50,6 +57,7 @@
               <span class="maison__lieu">{{ bloc.settings.lieu_droite }}</span>
             </div>
           </div>
+          {%- endif -%}
           {%- if bloc.settings.legende != blank -%}<figcaption class="maison__legende">{{ bloc.settings.legende }}</figcaption>{%- endif -%}
         </figure>
       {%- when 'fin' -%}
@@ -78,6 +86,7 @@
   .maison__duo { margin: clamp(3.5rem, 10vh, 7rem) 0 0; }
   .maison__duo-images { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 2vw, 1.5rem); }
   .maison__duo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .maison__couple img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   .maison__lieu { display: block; margin-top: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8125rem; }
   .maison__legende { margin-top: 1.25rem; font-style: italic; font-size: clamp(1.125rem, 2.4vw, 1.5rem); }
   .maison__fin .rayures { margin-bottom: clamp(3rem, 8vh, 5rem); }
@@ -128,6 +137,11 @@
         { "type": "image_picker", "id": "image_droite", "label": "Photo de droite" },
         { "type": "text", "id": "asset_droite", "label": "Asset de droite (si pas de photo)", "default": "base-sttu788-black-porte-belleville.jpg" },
         { "type": "text", "id": "lieu_droite", "label": "Lieu de droite", "default": "Belleville" },
+        { "type": "text", "id": "asset_jour", "label": "Photo unique, jour (fichier du thème ; remplace les deux photos)" },
+        { "type": "text", "id": "asset_nuit", "label": "Photo unique, nuit (fichier du thème)" },
+        { "type": "text", "id": "alt_jour", "label": "Texte alternatif jour" },
+        { "type": "text", "id": "alt_nuit", "label": "Texte alternatif nuit" },
+        { "type": "text", "id": "noms", "label": "Noms sous la photo unique" },
         { "type": "text", "id": "legende", "label": "Légende" }
       ]
     },
