@@ -1,12 +1,12 @@
 <section class="page">
   <h1 class="page__titre">{{ section.settings.titre }}</h1>
-  <ul class="vestiaires__grille" role="list">
+  <ul class="vestiaires__grille vestiaires__grille--defile" role="list">
     {%- comment -%}
-      Ordre des vestiaires (D-014) : La Base, La Vertu, L'Insolence, puis Le Vice, sur invitation (18+),
+      Ordre des vestiaires : La Base, la trend, La Vertu, L'Insolence, puis Le Vice, sur invitation (18+),
       qui mène à la page d'invitation et jamais à la collection. Visuel : image de la collection dans Shopify,
       sinon fichier du thème réglé ici.
     {%- endcomment -%}
-    {%- if section.settings.trend -%}
+    {%- capture tuile_trend -%}
       <li class="tuile tuile--trend">
         <a class="tuile__lien" href="{{ section.settings.lien_trend | default: '/pages/le-reveillon' }}">
           <figure class="visuel" style="--ratio: 3/4;">
@@ -21,7 +21,7 @@
           </span>
         </a>
       </li>
-    {%- endif -%}
+    {%- endcapture -%}
     {%- assign ordre = 'la-base,la-vertu,l-insolence' | split: ',' -%}
     {%- for h in ordre -%}
       {%- assign c = collections[h] -%}
@@ -60,6 +60,7 @@
           {%- elsif accroche != blank -%}<span class="tuile__accroche">{{ accroche | escape }}</span>{%- endif -%}</span>
         </a>
       </li>
+      {%- if h == 'la-base' and section.settings.trend -%}{{ tuile_trend }}{%- endif -%}
     {%- endfor -%}
     {%- if section.settings.vice -%}
       <li class="tuile tuile--vice">
@@ -78,6 +79,7 @@
       </li>
     {%- endif -%}
   </ul>
+  {%- if section.settings.vice -%}<p class="vestiaires__indice" aria-hidden="true">Faites défiler →</p>{%- endif -%}
 </section>
 
 {% schema %}
@@ -86,7 +88,7 @@
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Les vestiaires" },
     { "type": "header", "content": "La trend" },
-    { "type": "checkbox", "id": "trend", "label": "Afficher la trend en premier", "default": true },
+    { "type": "checkbox", "id": "trend", "label": "Afficher la trend (après La Base)", "default": true },
     { "type": "text", "id": "surtitre_trend", "label": "Surtitre" },
     { "type": "text", "id": "nom_trend", "label": "Nom", "default": "La trend" },
     { "type": "text", "id": "accroche_trend", "label": "Accroche", "default": "Noël dans les trachées" },
