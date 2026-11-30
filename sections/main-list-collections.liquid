@@ -1,5 +1,10 @@
+{%- if section.settings.accueil -%}
+<section class="section vestiaires" aria-labelledby="vestiaires-{{ section.id }}">
+  <h2 id="vestiaires-{{ section.id }}" class="section__titre">{{ section.settings.titre }}</h2>
+{%- else -%}
 <section class="page">
   <h1 class="page__titre">{{ section.settings.titre }}</h1>
+{%- endif -%}
   <ul class="vestiaires__grille vestiaires__grille--defile" role="list">
     {%- comment -%}
       Ordre des vestiaires : La Base, la trend, La Vertu, L'Insolence, puis Le Vice, sur invitation (18+),
@@ -92,6 +97,7 @@
   "name": "Les vestiaires (liste)",
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Les vestiaires" },
+    { "type": "checkbox", "id": "accueil", "label": "Bloc de la page d'accueil (titre de section)", "default": false },
     { "type": "header", "content": "La trend" },
     { "type": "checkbox", "id": "trend", "label": "Afficher la trend (après La Base)", "default": true },
     { "type": "text", "id": "surtitre_trend", "label": "Surtitre" },

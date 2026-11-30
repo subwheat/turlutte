@@ -18,49 +18,10 @@
       }
     },
     "vestiaires": {
-      "type": "vestiaires",
-      "blocks": {
-        "base": {
-          "type": "vestiaire",
-          "settings": {
-            "nom": "La Base",
-            "accroche": "La tenue est irréprochable.",
-            "collection": "la-base"
-          }
-        },
-        "insolence": {
-          "type": "vestiaire",
-          "settings": {
-            "nom": "L’Insolence",
-            "accroche": "La réputation nous précède.",
-            "collection": "l-insolence"
-          }
-        },
-        "vertu": {
-          "type": "vestiaire",
-          "settings": {
-            "nom": "La Vertu",
-            "accroche": "Les valeurs sont solides. Le patrimoine aussi.",
-            "collection": "la-vertu"
-          }
-        },
-        "vice": {
-          "type": "vice",
-          "settings": {
-            "nom": "Le Vice",
-            "accroche": "Vous n’êtes pas arrivé ici par hasard.",
-            "lien": "shopify://pages/le-vice"
-          }
-        }
-      },
-      "block_order": [
-        "base",
-        "vertu",
-        "insolence",
-        "vice"
-      ],
+      "type": "main-list-collections",
       "settings": {
-        "titre": "Les vestiaires"
+        "titre": "Les vestiaires",
+        "accueil": true
       }
     },
     "fabrication": {
@@ -254,9 +215,9 @@
   },
   "order": [
     "accueil",
+    "vestiaires",
     "ouverture",
     "pieces",
-    "vestiaires",
     "fabrication",
     "maxime",
     "newsletter",
