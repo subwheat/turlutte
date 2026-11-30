@@ -65,7 +65,7 @@
     </p>
     <h1 class="fiche__nom">{{ product.title | escape }}</h1>
     <p class="fiche__prix" data-prix>
-      {%- if product.price_varies and product.selected_variant == blank -%}À partir de {{ product.price_min | money }}{%- else -%}{{ v.price | money }}{%- endif -%}
+      {%- if product.price_varies and product.selected_variant == blank -%}À partir de {{ product.price_min | money_without_currency }} €{%- else -%}{{ v.price | money_without_currency }} €{%- endif -%}
     </p>
     <p class="fiche__ttc">TTC{% if cart.taxes_included == false %}, taxes calculées au paiement{% endif %}</p>
 
@@ -107,7 +107,7 @@
                     <span>
                       <strong>{{ valeur | escape }}</strong>
                       {%- if detail != blank -%}<small>{{ detail }}</small>{%- endif -%}
-                      {%- if prix_coupe -%}<em>{{ prix_coupe | money }}</em>{%- endif -%}
+                      {%- if prix_coupe -%}<em>{{ prix_coupe | money_without_currency }} €</em>{%- endif -%}
                     </span>
                   {%- else -%}
                     <span>{{ valeur | escape }}</span>
