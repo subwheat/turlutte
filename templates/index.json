@@ -1,20 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "ouverture": {
       "type": "ouverture",
+      "disabled": true,
       "settings": {
         "ratio": "3/4",
         "accroche_jour": "La tenue est irréprochable.",
         "accroche_nuit": "La réputation nous précède.",
         "bouton": "Voir les pièces"
-      },
-      "disabled": true
+      }
     },
     "pieces": {
       "type": "pieces",
       "settings": {
         "titre": "Les pièces",
-        "nombre": 8,
         "produits": [
           "le-polo",
           "le-pere-noel-n-existe-pas",
@@ -24,7 +32,8 @@
           "rentre-sans-moi",
           "fille-de-bonne-famille",
           "red-flag"
-        ]
+        ],
+        "nombre": 8
       }
     },
     "vestiaires": {
@@ -32,10 +41,10 @@
       "settings": {
         "titre": "Les vestiaires",
         "accueil": true,
-        "fichier_base": "accueil-tuile-base.jpg",
-        "alt_base": "Un polo marine plié, hameçon brodé, sur un comptoir en zinc avec un café serré.",
         "fichier_trend": "accueil-tuile-trend.jpg",
         "alt_trend": "Un tee écru « Le père Noël n'existe pas. » plié sur la table du réveillon, entre clémentines et coupe de champagne.",
+        "fichier_base": "accueil-tuile-base.jpg",
+        "alt_base": "Un polo marine plié, hameçon brodé, sur un comptoir en zinc avec un café serré.",
         "fichier_vertu": "accueil-tuile-vertu.jpg",
         "alt_vertu": "Un sweat sable « Héritier de mes efforts » posé sur un fauteuil en toile de Jouy.",
         "fichier_insolence": "accueil-tuile-insolence.jpg",
@@ -138,7 +147,8 @@
         "paiement",
         "coton",
         "commande"
-      ]
+      ],
+      "settings": {}
     },
     "accueil": {
       "type": "accueil",
