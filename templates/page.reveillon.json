@@ -124,7 +124,7 @@
             "packshots": "packshot-pere-noel-ecru.jpg, packshot-pere-noel-noir.jpg, packshot-pere-noel-marine.jpg",
             "couleurs": "Écru, Noir, Marine",
             "tailles": "XS, S, M, L, XL, XXL",
-            "texte": "<p>Impression rouge. Pour les cousins qui ont passé l’âge.</p>",
+            "texte": "<p>Le rouge en guise d’hommage, il paraît que c’est complotiste !</p>",
             "produit": "le-pere-noel-n-existe-pas"
           }
         },
@@ -180,7 +180,7 @@
             "packshots": "packshot-rentre-sans-moi-noir.jpg, packshot-rentre-sans-moi-latte.jpg",
             "couleurs": "Noir, Latte",
             "tailles": "XS, S, M, L, XL, XXL",
-            "texte": "<p>Hoodie. Le texte sous les cordons, pour qu’on le lise bien.</p>",
+            "texte": "<p>Hoodie. Le texte sous les cordons (c’est plus facile pour chatgpt).</p>",
             "produit": "rentre-sans-moi"
           }
         },
