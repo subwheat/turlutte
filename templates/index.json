@@ -96,8 +96,8 @@
         "numero": "XI",
         "regle": "On ne juge personne.",
         "chute": "On attend d’être dans le taxi.",
-        "lien": "shopify://pages/le-manuel",
-        "texte_lien": "Lire le Manuel"
+        "lien": "/pages/la-maison",
+        "texte_lien": "Entrer dans la Maison"
       }
     },
     "newsletter": {

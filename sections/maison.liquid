@@ -1,0 +1,147 @@
+{%- comment -%} La Maison : l'héritage de la gouaille, en chapitres. Le jour, la version polie ; la nuit, la chute (en phosphore). {%- endcomment -%}
+<section class="page maison{% if section.settings.titre == blank %} maison--suite{% endif %}">
+  {%- if section.settings.surtitre != blank -%}<p class="maison__surtitre">{{ section.settings.surtitre }}</p>{%- endif -%}
+  {%- if section.settings.titre != blank -%}<h1 class="page__titre maison__titre">{{ section.settings.titre }}</h1>{%- endif -%}
+  {%- if section.settings.chapo != blank -%}<p class="page__chapo maison__chapo">{{ section.settings.chapo }}</p>{%- endif -%}
+
+  {%- for bloc in section.blocks -%}
+    {%- case bloc.type -%}
+      {%- when 'chapitre' -%}
+        <div class="maison__chapitre" {{ bloc.shopify_attributes }}>
+          {%- if bloc.settings.titre != blank -%}<h2 class="maison__h2">{{ bloc.settings.titre }}</h2>{%- endif -%}
+          {%- assign paragraphes = bloc.settings.texte | split: '
+
+' -%}
+          {%- for p in paragraphes -%}
+            {%- assign p_net = p | strip -%}
+            {%- if p_net != blank -%}<p class="maison__vers">{{ p_net | escape | newline_to_br }}</p>{%- endif -%}
+          {%- endfor -%}
+          {%- if bloc.settings.citation != blank -%}<blockquote class="maison__citation">{{ bloc.settings.citation }}</blockquote>{%- endif -%}
+          {%- if bloc.settings.avant_chute != blank or bloc.settings.chute != blank -%}
+            <p class="maison__vers">
+              {%- if bloc.settings.avant_chute != blank -%}{{ bloc.settings.avant_chute }}{%- if bloc.settings.chute != blank -%}<br>{%- endif -%}{%- endif -%}
+              {%- if bloc.settings.chute != blank -%}<em class="chute">{{ bloc.settings.chute }}</em>{%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if bloc.settings.apres != blank -%}<p class="maison__vers">{{ bloc.settings.apres }}</p>{%- endif -%}
+        </div>
+      {%- when 'maitre' -%}
+        <p class="maison__maitre" {{ bloc.shopify_attributes }}>
+          <strong class="maison__nom">{{ bloc.settings.nom }}</strong> {{ bloc.settings.portrait }}
+          {%- if bloc.settings.chute != blank %} <em class="chute">{{ bloc.settings.chute }}</em>{%- endif -%}
+        </p>
+      {%- when 'duo' -%}
+        <figure class="maison__duo" {{ bloc.shopify_attributes }}>
+          <div class="maison__duo-images">
+            <div>
+              {%- if bloc.settings.image_gauche != blank -%}
+                {{ bloc.settings.image_gauche | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '400, 700, 1100', sizes: '50vw', alt: '' }}
+              {%- else -%}
+                <img src="{{ bloc.settings.asset_gauche | asset_url }}" alt="" loading="lazy" width="900" height="1125">
+              {%- endif -%}
+              <span class="maison__lieu">{{ bloc.settings.lieu_gauche }}</span>
+            </div>
+            <div>
+              {%- if bloc.settings.image_droite != blank -%}
+                {{ bloc.settings.image_droite | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '400, 700, 1100', sizes: '50vw', alt: '' }}
+              {%- else -%}
+                <img src="{{ bloc.settings.asset_droite | asset_url }}" alt="" loading="lazy" width="900" height="1125">
+              {%- endif -%}
+              <span class="maison__lieu">{{ bloc.settings.lieu_droite }}</span>
+            </div>
+          </div>
+          {%- if bloc.settings.legende != blank -%}<figcaption class="maison__legende">{{ bloc.settings.legende }}</figcaption>{%- endif -%}
+        </figure>
+      {%- when 'fin' -%}
+        <div class="maison__fin" {{ bloc.shopify_attributes }}>
+          <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
+          <p class="maison__chute-fin">{{ bloc.settings.texte }}{%- if bloc.settings.chute != blank -%}<br><em class="chute">{{ bloc.settings.chute }}</em>{%- endif -%}</p>
+          {%- if bloc.settings.lien != blank -%}<a class="bouton" href="{{ bloc.settings.lien }}">{{ bloc.settings.texte_lien }}</a>{%- endif -%}
+          <p class="manuel__signature">Good manners × Bad habits</p>
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+</section>
+
+<style>
+  .maison { max-width: 72rem; margin: 0 auto; }
+  .maison--suite { padding-top: 0; }
+  .maison__surtitre { margin: 0 0 1rem; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8125rem; }
+  .maison__titre { font-size: clamp(3rem, 10vw, 7rem); }
+  .maison__chapo { max-width: 28ch; font-size: clamp(1.25rem, 3vw, 1.875rem); margin: 0; }
+  .maison__chapitre { margin-top: clamp(3.5rem, 10vh, 7rem); }
+  .maison__h2 { margin: 0 0 1.5rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.1; }
+  .maison__vers { margin: 0 0 1.25rem; max-width: 34em; font-size: clamp(1.125rem, 2.4vw, 1.5rem); }
+  .maison__citation { margin: 1.5rem 0 2rem; max-width: 18em; font-family: var(--display); font-size: clamp(2rem, 5.5vw, 3.75rem); line-height: 1.05; }
+  .maison__maitre { margin: 1.25rem 0 0; max-width: 40em; font-size: clamp(1.125rem, 2.4vw, 1.5rem); }
+  .maison__nom { font-family: var(--display); font-weight: 400; font-size: 1.15em; }
+  .maison__duo { margin: clamp(3.5rem, 10vh, 7rem) 0 0; }
+  .maison__duo-images { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.5rem, 2vw, 1.5rem); }
+  .maison__duo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .maison__lieu { display: block; margin-top: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8125rem; }
+  .maison__legende { margin-top: 1.25rem; font-style: italic; font-size: clamp(1.125rem, 2.4vw, 1.5rem); }
+  .maison__fin .rayures { margin-bottom: clamp(3rem, 8vh, 5rem); }
+  .maison__chute-fin { margin: 0 0 2rem; font-family: var(--display); font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; }
+  .maison__chute-fin em { font-family: var(--texte); }
+  .maison__fin .manuel__signature { margin-top: 2rem; }
+  .manuel--chapitre { max-width: 72rem; margin: 0 auto; padding-top: clamp(3.5rem, 10vh, 7rem); }
+  .manuel--chapitre .page__titre { font-size: clamp(1.75rem, 4.5vw, 2.75rem); line-height: 1.1; }
+</style>
+
+{% schema %}
+{
+  "name": "La Maison",
+  "settings": [
+    { "type": "text", "id": "surtitre", "label": "Surtitre" },
+    { "type": "text", "id": "titre", "label": "Titre (vide = suite de page)" },
+    { "type": "textarea", "id": "chapo", "label": "Chapô" }
+  ],
+  "blocks": [
+    {
+      "type": "chapitre",
+      "name": "Chapitre",
+      "settings": [
+        { "type": "text", "id": "titre", "label": "Titre" },
+        { "type": "textarea", "id": "texte", "label": "Texte (ligne vide = nouveau paragraphe)" },
+        { "type": "text", "id": "citation", "label": "Citation en grand" },
+        { "type": "text", "id": "avant_chute", "label": "Phrase du jour" },
+        { "type": "text", "id": "chute", "label": "Chute (la nuit)" },
+        { "type": "text", "id": "apres", "label": "Phrase de fin" }
+      ]
+    },
+    {
+      "type": "maitre",
+      "name": "Maître de langue",
+      "settings": [
+        { "type": "text", "id": "nom", "label": "Nom" },
+        { "type": "text", "id": "portrait", "label": "Portrait" },
+        { "type": "text", "id": "chute", "label": "Chute (la nuit)" }
+      ]
+    },
+    {
+      "type": "duo",
+      "name": "Deux photos",
+      "settings": [
+        { "type": "image_picker", "id": "image_gauche", "label": "Photo de gauche" },
+        { "type": "text", "id": "asset_gauche", "label": "Asset de gauche (si pas de photo)", "default": "base-sttu788-natural-raw-porte-endoume.jpg" },
+        { "type": "text", "id": "lieu_gauche", "label": "Lieu de gauche", "default": "Endoume" },
+        { "type": "image_picker", "id": "image_droite", "label": "Photo de droite" },
+        { "type": "text", "id": "asset_droite", "label": "Asset de droite (si pas de photo)", "default": "base-sttu788-black-porte-belleville.jpg" },
+        { "type": "text", "id": "lieu_droite", "label": "Lieu de droite", "default": "Belleville" },
+        { "type": "text", "id": "legende", "label": "Légende" }
+      ]
+    },
+    {
+      "type": "fin",
+      "name": "La chute",
+      "settings": [
+        { "type": "text", "id": "texte", "label": "Texte" },
+        { "type": "text", "id": "chute", "label": "Chute (la nuit)" },
+        { "type": "url", "id": "lien", "label": "Lien" },
+        { "type": "text", "id": "texte_lien", "label": "Texte du bouton", "default": "Voir les vestiaires" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "La Maison" }]
+}
+{% endschema %}

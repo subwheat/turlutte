@@ -5,6 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 
 ## [Non publié]
 
+### Modifié
+- La page Le Manuel devient La Maison (Julien, 30/11) : l’héritage de la gouaille, sans drapeau. Chapitres L’héritage, Nos maîtres de langue, Endoume × Belleville, Le degré de lecture, Le leurre, puis les 12 maximes du Manuel et la chute. Nouvelle section `maison`, réglage `en_chapitre` sur la section `manuel`. Menu de repli et bloc maxime de l’accueil pointent vers /pages/la-maison (« Entrer dans la Maison »).
+
 ### Corrigé
 - Fiche produit : sans packshot de nuit, la première photo restait vide la nuit (case « Visuel à venir »). Elle garde maintenant la photo du jour, qui suit la coupe et la couleur (ex. Excellente oralité, Julien 30/11).
 
