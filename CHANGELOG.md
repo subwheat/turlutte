@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Connexion (appli OTP+, Google / Apple / e-mail) aux couleurs de TURLUTTE, jour et nuit, angles droits, « Un vote, une personne. », faux bouton FranceConnect « (on rigole) ». Polices du site rétablies (OTP+ imposait Inter).
 - Carrousel d'accueil : slide L'Insolence entre La Vertu et Le Vice (hoodie « Alcoolique reconnu », « Mal élevé, mais bien habillé. »), cornes actives.
 - Carrousel : pictos à côté du surtitre, celui du vestiaire de la diapo en laiton, les autres en écru.
 - Slide trend : « Pas d'idée ? Cadeaux poliment subversifs. », bouton « Offrez une Turlutte ».
