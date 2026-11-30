@@ -14,6 +14,22 @@
   assign noms = 'Packshot face, jour|Packshot dos, jour|Porté|Gros plan de l’inscription' | split: '|'
   assign nb_medias = product.media.size
 
+  # Gros plan de l'inscription : un média dont le fichier contient « gros-plan » va toujours en 4e case,
+  # même si la fiche n'a pas encore de porté (la case Porté reste alors « à venir »).
+  assign gp_index = -1
+  for m_gp in product.media
+    if m_gp.preview_image.src contains 'gros-plan'
+      assign gp_index = forloop.index0
+      break
+    endif
+  endfor
+  # Gros plans livrés en assets du thème (30/11) : assets/gros-plan-<handle>.jpg, pour les fiches de cette liste.
+  assign gp_asset = ''
+  assign gp_liste = 'le-hoodie-delave,le-sweat,la-chemise-ample,la-chemise-oxford,le-polo,heritier-de-mes-efforts,turlutte-de-noel,alcoolique-reconnu,rentre-sans-moi,cadeaux-pourris,le-pere-noel-n-existe-pas,vous-avez-l-air-cons-avec-vos-pulls-de-noel,je-plais-a-ton-pere,michtonneuse,papa-a-un-chalet-a-megeve,je-vote-a-gauche-je-place-a-droite,fille-de-bonne-famille,excellente-oralite,egalite-fraternite-residence-secondaire,cest-papa-qui-paie,de-gauche-rive-droite,anticapitaliste-x-proprietaire' | split: ','
+  if gp_index < 0 and gp_liste contains product.handle
+    assign gp_asset = 'gros-plan-' | append: product.handle | append: '.jpg' | asset_url
+  endif
+
   # Photo par coupe et couleur : Casual = asset casual-<handle>-<couleur>.jpg, autre coupe = photo de la variante de même couleur.
   assign idx_coupe = -1
   assign idx_couleur = -1
@@ -88,9 +104,24 @@
   <div class="fiche__galerie" aria-label="Photos">
     <ul class="galerie" role="list" data-galerie>
       {%- for i in (0..3) -%}
-        {%- assign media = product.media[i] -%}
+        {%- liquid
+          if gp_index >= 0
+            if i == 3
+              assign media = product.media[gp_index]
+            elsif i >= gp_index
+              assign j = i | plus: 1
+              assign media = product.media[j]
+            else
+              assign media = product.media[i]
+            endif
+          else
+            assign media = product.media[i]
+          endif
+        -%}
         <li class="galerie__item">
-          {%- if i == 0 -%}
+          {%- if i == 3 and gp_asset != blank -%}
+            <figure class="visuel" style="--ratio: 4/5;"><img src="{{ gp_asset }}" alt="{{ product.title | escape }}, gros plan de l’inscription" width="1200" height="1500" loading="lazy"></figure>
+          {%- elsif i == 0 -%}
             {%- comment -%} Sans packshot de nuit (metafield packshot_nuit_face vide), la photo du jour reste affichée la nuit, comme sur les cartes. {%- endcomment -%}
             <div{% if nuit_face != blank %} class="seul-jour-image"{% endif %} data-photo-fiche>
               {%- if photo_v != blank -%}
@@ -110,11 +141,20 @@
           {%- endif -%}
         </li>
       {%- endfor -%}
-      {%- if nb_medias > 4 -%}
-        {%- for media in product.media offset: 4 -%}
+      {%- liquid
+        assign deja = 4
+        if gp_index >= 0 or gp_asset != blank
+          assign deja = 3
+        endif
+        assign rang = 0
+      -%}
+      {%- for media in product.media -%}
+        {%- if forloop.index0 == gp_index -%}{%- continue -%}{%- endif -%}
+        {%- if rang >= deja -%}
           <li class="galerie__item">{% render 'visuel', image: media.preview_image, ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw' %}</li>
-        {%- endfor -%}
-      {%- endif -%}
+        {%- endif -%}
+        {%- assign rang = rang | plus: 1 -%}
+      {%- endfor -%}
     </ul>
   </div>
 
