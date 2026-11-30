@@ -6,6 +6,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Accueil : natures mortes sans mannequin sur les tuiles des vestiaires (assets accueil-tuile-*.jpg), la page Les vestiaires garde les photos portées.
+- Accueil : les tuiles des vestiaires (mêmes que /collections, icônes, défilement vers Le Vice) juste sous le carrousel, à la place de l'ancien bloc.
 - Icônes des vestiaires (flocon, hameçon, auréole, cornes, fourche) après le nom sur les tuiles et dans le menu déroulant « Les vestiaires ».
 - Page Les vestiaires : 4 tuiles visibles sur ordinateur (2 sur tablette, 1 sur téléphone) ; Le Vice apparaît en faisant défiler, avec l'indice « Faites défiler → ».
 - Page Les vestiaires : la trend (Le Réveillon) devient le premier vestiaire, avec la photo de la femme en tee « Pervers narcissique », vers /pages/le-reveillon ; grille en 5 colonnes sur ordinateur.

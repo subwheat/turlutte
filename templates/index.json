@@ -18,49 +18,20 @@
       }
     },
     "vestiaires": {
-      "type": "vestiaires",
-      "blocks": {
-        "base": {
-          "type": "vestiaire",
-          "settings": {
-            "nom": "La Base",
-            "accroche": "La tenue est irréprochable.",
-            "collection": "la-base"
-          }
-        },
-        "insolence": {
-          "type": "vestiaire",
-          "settings": {
-            "nom": "L’Insolence",
-            "accroche": "La réputation nous précède.",
-            "collection": "l-insolence"
-          }
-        },
-        "vertu": {
-          "type": "vestiaire",
-          "settings": {
-            "nom": "La Vertu",
-            "accroche": "Les valeurs sont solides. Le patrimoine aussi.",
-            "collection": "la-vertu"
-          }
-        },
-        "vice": {
-          "type": "vice",
-          "settings": {
-            "nom": "Le Vice",
-            "accroche": "Vous n’êtes pas arrivé ici par hasard.",
-            "lien": "shopify://pages/le-vice"
-          }
-        }
-      },
-      "block_order": [
-        "base",
-        "vertu",
-        "insolence",
-        "vice"
-      ],
+      "type": "main-list-collections",
       "settings": {
-        "titre": "Les vestiaires"
+        "titre": "Les vestiaires",
+        "accueil": true,
+        "fichier_base": "accueil-tuile-base.jpg",
+        "alt_base": "Un polo marine plié, hameçon brodé, sur un comptoir en zinc avec un café serré.",
+        "fichier_trend": "accueil-tuile-trend.jpg",
+        "alt_trend": "Un tee écru « Le père Noël n'existe pas. » plié sur la table du réveillon, entre clémentines et coupe de champagne.",
+        "fichier_vertu": "accueil-tuile-vertu.jpg",
+        "alt_vertu": "Un sweat sable « Héritier de mes efforts » posé sur un fauteuil en toile de Jouy.",
+        "fichier_insolence": "accueil-tuile-insolence.jpg",
+        "alt_insolence": "Un hoodie noir « rentre sans moi. » jeté sur un tabouret devant un rideau de fer, à 4 h.",
+        "fichier_vice": "accueil-tuile-vice.jpg",
+        "alt_vice": "Un tee « Karma éthylique » froissé sur une banquette rouge, une bouteille posée dessus."
       }
     },
     "fabrication": {
@@ -254,9 +225,9 @@
   },
   "order": [
     "accueil",
+    "vestiaires",
     "ouverture",
     "pieces",
-    "vestiaires",
     "fabrication",
     "maxime",
     "newsletter",
