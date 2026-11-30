@@ -31,7 +31,9 @@
         <div class="accueil__texte">
           <p class="accueil__surtitre"><span>{{ b.famille }}</span>{% if b.vestiaire != blank %} <span class="accueil__vestiaire">· {{ b.vestiaire }}</span>{% endif %}
             {%- assign noms_icones = 'la-trend,la-base,la-vertu,l-insolence,le-vice' | split: ',' -%}
-            <span class="accueil__icone" aria-hidden="true">{%- for nom_icone in noms_icones -%}{% render 'icone-vestiaire', nom: nom_icone %}{%- endfor -%}</span></p>
+            {%- assign icone_active = b.vestiaire | handleize -%}
+            {%- case icone_active -%}{%- when 'la-base', 'la-vertu', 'l-insolence', 'le-vice' -%}{%- else -%}{%- assign icone_active = 'la-trend' -%}{%- endcase -%}
+            <span class="accueil__icone" aria-hidden="true">{%- for nom_icone in noms_icones -%}{%- if nom_icone == icone_active -%}{% render 'icone-vestiaire', nom: nom_icone, classe: 'icone-vestiaire--active' %}{%- else -%}{% render 'icone-vestiaire', nom: nom_icone %}{%- endif -%}{%- endfor -%}</span></p>
           <h2 class="accueil__titre">{{ b.titre }}{% if b.chute != blank %} <em>{{ b.chute }}</em>{% endif %}{{ b.apres_chute }}</h2>
           {%- if b.texte != blank -%}<p class="accueil__chapo">{{ b.texte }}</p>{%- endif -%}
           {%- if b.liste_attente -%}
@@ -77,7 +79,7 @@
   .accueil__icone { display: inline-flex; gap: 0.5rem; margin-left: 0.875rem; vertical-align: -0.15em; }
   .accueil__icone .icone-vestiaire { width: 0.95rem; height: 0.95rem; color: #B09260; }
   [data-state='nuit'] .accueil__icone .icone-vestiaire, .accueil__diapo--nuit .accueil__icone .icone-vestiaire { color: #C8AA78; }
-  .accueil__icone .icone-vestiaire:not(:first-child), [data-state='nuit'] .accueil__icone .icone-vestiaire:not(:first-child), .accueil__diapo--nuit .accueil__icone .icone-vestiaire:not(:first-child) { color: #D9C59B; }
+  .accueil__icone .icone-vestiaire:not(.icone-vestiaire--active), [data-state='nuit'] .accueil__icone .icone-vestiaire:not(.icone-vestiaire--active), .accueil__diapo--nuit .accueil__icone .icone-vestiaire:not(.icone-vestiaire--active) { color: #D9C59B; }
 </style>
 
 {% schema %}
