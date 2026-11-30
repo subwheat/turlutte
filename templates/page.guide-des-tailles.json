@@ -14,8 +14,8 @@
           "type": "choix",
           "settings": {
             "titre": "Casual ou Comfort ?",
-            "casual": "Tee droit, 180 g/m². Plus fin, plus près du corps : il se glisse sous une veste sans faire d’histoires. À partir de 39 €.",
-            "comfort": "Tee ample, 240 g/m². Plus épais, plus large, avec de la tenue. Même quand vous n’en avez plus. 49 €.",
+            "casual": "Tee droit, 180 g/m². Plus fin, plus près du corps : il se glisse sous une veste sans faire d’histoires. À partir de 39 €.",
+            "comfort": "Tee ample, 240 g/m². Plus épais, plus large, avec de la tenue. Même quand vous n’en avez plus. 49 €.",
             "conseil": "À taille égale, la Comfort donne 7 à 11 cm de plus de tour de poitrine et 3 à 5 cm de plus de longueur. Vous aimez l’ajusté : Casual, dans votre taille. Vous aimez l’ample : Comfort, dans votre taille. Vous voulez l’allure ample au prix Casual : Casual, une taille au-dessus.",
             "chute": "Si vous hésitez encore, prenez les deux. On appelle ça une garde-robe."
           }
