@@ -44,6 +44,18 @@
               break
             endif
           endfor
+          if url == blank
+            assign photo_defaut = product.media.first.preview_image
+            for m_photo in product.media
+              if m_photo.preview_image.src contains 'packshot'
+                assign photo_defaut = m_photo.preview_image
+                break
+              endif
+            endfor
+            if photo_defaut
+              assign url = photo_defaut | image_url: width: 1400
+            endif
+          endif
         endif
         if x.id == v.id
           assign photo_v = url
