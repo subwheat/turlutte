@@ -6,6 +6,22 @@
       qui mène à la page d'invitation et jamais à la collection. Visuel : image de la collection dans Shopify,
       sinon fichier du thème réglé ici.
     {%- endcomment -%}
+    {%- if section.settings.trend -%}
+      <li class="tuile tuile--trend">
+        <a class="tuile__lien" href="{{ section.settings.lien_trend | default: '/pages/le-reveillon' }}">
+          <figure class="visuel" style="--ratio: 3/4;">
+            {%- if section.settings.fichier_trend != blank -%}
+              <img src="{{ section.settings.fichier_trend | asset_url }}" alt="{{ section.settings.alt_trend | escape }}" loading="eager" style="object-position: 12% 50%;">
+            {%- endif -%}
+          </figure>
+          <span class="tuile__texte">
+            <span class="tuile__mention">{{ section.settings.surtitre_trend }}</span>
+            <span class="tuile__nom">{{ section.settings.nom_trend }}</span>
+            <span class="tuile__accroche">{{ section.settings.accroche_trend }}</span>
+          </span>
+        </a>
+      </li>
+    {%- endif -%}
     {%- assign ordre = 'la-base,la-vertu,l-insolence' | split: ',' -%}
     {%- for h in ordre -%}
       {%- assign c = collections[h] -%}
@@ -69,6 +85,14 @@
   "name": "Les vestiaires (liste)",
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Les vestiaires" },
+    { "type": "header", "content": "La trend" },
+    { "type": "checkbox", "id": "trend", "label": "Afficher la trend en premier", "default": true },
+    { "type": "text", "id": "surtitre_trend", "label": "Surtitre", "default": "La trend" },
+    { "type": "text", "id": "nom_trend", "label": "Nom", "default": "Le Réveillon" },
+    { "type": "text", "id": "accroche_trend", "label": "Accroche", "default": "Fais un cadeau à ton ex." },
+    { "type": "url", "id": "lien_trend", "label": "Page de la trend" },
+    { "type": "text", "id": "fichier_trend", "label": "Fichier du thème", "default": "carrousel-1-trend.jpg" },
+    { "type": "text", "id": "alt_trend", "label": "Description", "default": "Une femme en tee « Pervers narcissique » tend un cadeau bleu marine, un soir de réveillon." },
     { "type": "header", "content": "Visuels (si la collection n'a pas d'image)" },
     { "type": "text", "id": "fichier_base", "label": "La Base : fichier du thème", "default": "carrousel-2-base-polo.jpg" },
     { "type": "text", "id": "accroche_base", "label": "Accroche (si la collection n'en a pas)", "default": "La tenue est irréprochable." },

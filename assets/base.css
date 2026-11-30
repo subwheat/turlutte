@@ -155,6 +155,8 @@ html.no-js .seule-nuit-image { display: none; }
 .vestiaires__grille { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 750px) { .vestiaires__grille { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 990px) { .vestiaires__grille { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 990px) { .vestiaires__grille:has(> .tuile--trend) { grid-template-columns: repeat(5, 1fr); } }
+.tuile--trend .tuile__nom { font-size: 1.5rem; }
 .tuile__lien { position: relative; display: block; text-decoration: none; }
 .tuile__texte { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: grid; gap: 0.25rem; padding: 0.75rem 1rem; background: var(--fond); }
 .tuile__nom { font-family: var(--display); font-size: 1.75rem; line-height: 1; }
