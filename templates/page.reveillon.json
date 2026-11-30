@@ -210,16 +210,16 @@
             "format": "portrait",
             "cadrage": "gauche",
             "alt": "Assis devant le frigo ouvert, un homme en sweat « Turlutte de Noël » mange de la bûche",
-            "heure": "Projet X · 3 h · Le frigo",
+            "heure": "After · 3 h · Le frigo",
             "titre": "Il reste de la bûche.",
-            "texte": "<p>À même le plat, assis par terre, la porte du frigo ouverte.</p>"
+            "texte": "<p>La bûche n’a pas survécu au réveillon. Lui non plus.</p>"
           }
         },
         "piece_turlutte": {
           "type": "produit",
           "settings": {
             "cote": "droite",
-            "accroche": "Projet X · 3 h",
+            "accroche": "After · 3 h",
             "vestiaire": "",
             "nom": "Turlutte de Noël.",
             "prix": "",
@@ -238,9 +238,9 @@
             "format": "portrait",
             "cadrage": "droite",
             "alt": "Au matin, un homme en sweat « Héritier de mes efforts » boit au goulot au milieu du désordre",
-            "heure": "Projet X · 7 h · Le matin",
+            "heure": "After · 7 h · Le matin",
             "titre": "Le dernier debout.",
-            "texte": "<p>Lunettes noires, champagne au goulot, et les survivants endormis autour.</p>",
+            "texte": "<p>Champagne au goulot, lunettes noires. Il appelle ça un petit-déjeuner équilibré.</p>",
             "video": "reveillon-story-heritier.mp4",
             "poster": "reveillon-story-heritier.jpg"
           }
@@ -249,7 +249,7 @@
           "type": "produit",
           "settings": {
             "cote": "gauche",
-            "accroche": "Projet X · 7 h",
+            "accroche": "After · 7 h",
             "vestiaire": "",
             "nom": "Héritier de mes efforts.",
             "prix": "",
