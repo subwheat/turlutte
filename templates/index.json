@@ -98,12 +98,50 @@
     },
     "maxime": {
       "type": "maxime",
+      "blocks": {
+        "demande": {
+          "type": "etape",
+          "settings": {
+            "titre": "Vous demandez.",
+            "texte": "Un prénom, un e-mail, qui vous envoie. Vous déclarez avoir 18 ans."
+          }
+        },
+        "signe": {
+          "type": "etape",
+          "settings": {
+            "titre": "On vous fait signe.",
+            "texte": "L’invitation arrive par e-mail, par vagues. Pas de date, pas de passe-droit."
+          }
+        },
+        "entree": {
+          "type": "etape",
+          "settings": {
+            "titre": "Vous entrez.",
+            "texte": "Connexion par code, sans mot de passe. Les pièces apparaissent, jusqu’à épuisement du tirage."
+          }
+        }
+      },
+      "block_order": [
+        "demande",
+        "signe",
+        "entree"
+      ],
       "settings": {
-        "numero": "XI",
-        "regle": "On ne juge personne.",
-        "chute": "On attend d’être dans le taxi.",
-        "lien": "/pages/la-maison",
-        "texte_lien": "Entrer dans la Maison"
+        "surtitre": "Le Vice · 18+ · Sur invitation",
+        "icone": "le-vice",
+        "numero": "",
+        "regle": "Réservé aux membres.",
+        "chute": "Toutes tailles acceptées.",
+        "chapo": "Des pièces en tirage limité, qu’on ne trouve nulle part ailleurs et qu’on ne réédite pas. Elles ne sont visibles et disponibles que pour les membres. Devenir membre est gratuit : il suffit d’être invité.",
+        "asset_jour": "maxime-vice-porte-jour.jpg",
+        "alt_jour": "Vestibule haussmannien, porte capitonnée bleu marine fermée derrière un cordon de velours, carte d’invitation cachetée sur un plateau d’argent",
+        "asset_nuit": "maxime-vice-porte-nuit.jpg",
+        "alt_nuit": "La même porte entrouverte sur une lumière rouge, cordon au sol, invitation ouverte au cachet brisé, coupe de champagne marquée de rouge à lèvres",
+        "titre_etapes": "Devenir membre",
+        "lien": "/pages/le-vice",
+        "texte_lien": "Demander une invitation",
+        "style_bouton": true,
+        "lien_connexion": "Déjà membre ? Se connecter"
       }
     },
     "newsletter": {
