@@ -1,5 +1,110 @@
 {
   "sections": {
+    "maison": {
+      "type": "maison",
+      "settings": {
+        "surtitre": "Good manners × Bad habits",
+        "titre": "La Maison",
+        "chapo": "Français, on vous dit. Franchouillard à l’imparfait du subjonctif."
+      },
+      "blocks": {
+        "heritage": {
+          "type": "chapitre",
+          "settings": {
+            "titre": "L’héritage",
+            "texte": "On n’a pas hérité d’un château.\nOn a hérité d’une langue.\n\nCelle qui se parle fort, au comptoir comme au marché,\nqui monte d’un ton quand on la contrarie\net qui retombe toujours sur ses pieds.\n\nPas de drapeau. On ne vise personne.\nOn rend hommage à ceux qui parlent bien quand ils parlent mal."
+          }
+        },
+        "maitres": {
+          "type": "chapitre",
+          "settings": {
+            "titre": "Nos maîtres de langue"
+          }
+        },
+        "charretier": {
+          "type": "maitre",
+          "settings": {
+            "nom": "Le charretier.",
+            "portrait": "Il jurait comme on respire.",
+            "chute": "Toujours avec une rime au bout."
+          }
+        },
+        "poissonniere": {
+          "type": "maitre",
+          "settings": {
+            "nom": "La poissonnière du Vieux-Port.",
+            "portrait": "Une réplique par client, jamais la même.",
+            "chute": "On a pris des notes. On n’a jamais gagné."
+          }
+        },
+        "titi": {
+          "type": "maitre",
+          "settings": {
+            "nom": "Le titi de Belleville.",
+            "portrait": "Trois mots d’argot, un clin d’œil.",
+            "chute": "La phrase est finie."
+          }
+        },
+        "carabin": {
+          "type": "maitre",
+          "settings": {
+            "nom": "Le carabin.",
+            "portrait": "Il connaît le latin et tous les couplets.",
+            "chute": "Il ne chante que le deuxième."
+          }
+        },
+        "grand_tante": {
+          "type": "maitre",
+          "settings": {
+            "nom": "La grand-tante.",
+            "portrait": "Une grivoiserie entre la poire et le fromage.",
+            "chute": "Et l’air de rien."
+          }
+        },
+        "duo": {
+          "type": "duo",
+          "settings": {
+            "asset_gauche": "base-sttu788-natural-raw-porte-endoume.jpg",
+            "lieu_gauche": "Endoume",
+            "asset_droite": "base-sttu788-black-porte-belleville.jpg",
+            "lieu_droite": "Belleville",
+            "legende": "Une calanque, une butte. Deux accents, une seule mauvaise langue."
+          }
+        },
+        "degre": {
+          "type": "chapitre",
+          "settings": {
+            "titre": "Le degré de lecture",
+            "texte": "On aime la langue quand elle est fleurie,\nla grivoiserie quand elle est potache,\net l’imparfait du subjonctif quand il tombe au plus mauvais moment.",
+            "citation": "« Encore eût-il fallu que vous le sussiez. »",
+            "avant_chute": "Le jour, on dit les choses comme il faut.",
+            "chute": "La nuit, on les dit comme elles sont.",
+            "apres": "C’est le même vêtement. C’est juste le degré de lecture qui change."
+          }
+        },
+        "leurre": {
+          "type": "chapitre",
+          "settings": {
+            "titre": "Le leurre",
+            "texte": "Une turlutte est un leurre.\nQuelque chose de joli qui brille dans le noir\npour remonter ce qui remue au fond.",
+            "avant_chute": "On ne dit pas ce que c’est.",
+            "chute": "Ceux qui savent le savent."
+          }
+        }
+      },
+      "block_order": [
+        "heritage",
+        "maitres",
+        "charretier",
+        "poissonniere",
+        "titi",
+        "carabin",
+        "grand_tante",
+        "duo",
+        "degre",
+        "leurre"
+      ]
+    },
     "main": {
       "type": "manuel",
       "blocks": {
@@ -114,10 +219,38 @@
         "m11",
         "m12"
       ],
-      "settings": {}
+      "settings": {
+        "titre": "Manuel de savoir-vivre à l’usage des mauvaises fréquentations",
+        "chapo": "",
+        "en_chapitre": true
+      }
+    },
+    "fin": {
+      "type": "maison",
+      "settings": {
+        "surtitre": "",
+        "titre": "",
+        "chapo": ""
+      },
+      "blocks": {
+        "chute": {
+          "type": "fin",
+          "settings": {
+            "texte": "On mordille. On ne mord pas.",
+            "chute": "On reste à table.",
+            "lien": "/collections",
+            "texte_lien": "Voir les vestiaires"
+          }
+        }
+      },
+      "block_order": [
+        "chute"
+      ]
     }
   },
   "order": [
-    "main"
+    "maison",
+    "main",
+    "fin"
   ]
 }

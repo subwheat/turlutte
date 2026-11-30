@@ -1,7 +1,11 @@
 {%- comment -%} Le Manuel de savoir-vivre : chaque maxime a sa règle et sa chute ; la chute apparaît la nuit. {%- endcomment -%}
-<section class="page manuel">
-  <h1 class="page__titre">{{ section.settings.titre }}</h1>
-  <p class="page__chapo">{{ section.settings.chapo }}</p>
+<section class="page manuel{% if section.settings.en_chapitre %} manuel--chapitre{% endif %}"{% if section.settings.en_chapitre %} id="manuel"{% endif %}>
+  {%- if section.settings.en_chapitre -%}
+    <h2 class="page__titre">{{ section.settings.titre }}</h2>
+  {%- else -%}
+    <h1 class="page__titre">{{ section.settings.titre }}</h1>
+  {%- endif -%}
+  {%- if section.settings.chapo != blank -%}<p class="page__chapo">{{ section.settings.chapo }}</p>{%- endif -%}
   <ol class="manuel__articles" role="list">
     {%- for bloc in section.blocks -%}
       <li class="article" {{ bloc.shopify_attributes }}>
@@ -13,8 +17,10 @@
       </li>
     {%- endfor -%}
   </ol>
-  <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
-  <p class="manuel__signature">Good manners × Bad habits</p>
+  {%- unless section.settings.en_chapitre -%}
+    <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
+    <p class="manuel__signature">Good manners × Bad habits</p>
+  {%- endunless -%}
 </section>
 
 {% schema %}
@@ -22,7 +28,8 @@
   "name": "Le Manuel",
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Manuel de savoir-vivre à l’usage des mauvaises fréquentations" },
-    { "type": "textarea", "id": "chapo", "label": "Chapô", "default": "Ce n’est pas une blague. Ce n’est pas non plus sérieux. C’est juste le degré de lecture qui change." }
+    { "type": "textarea", "id": "chapo", "label": "Chapô", "default": "Ce n’est pas une blague. Ce n’est pas non plus sérieux. C’est juste le degré de lecture qui change." },
+    { "type": "checkbox", "id": "en_chapitre", "label": "Chapitre d’une page (titre h2, sans rayures)", "default": false }
   ],
   "blocks": [
     {
