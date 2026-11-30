@@ -5,7 +5,9 @@
       "settings": {
         "surtitre": "Shooting · décembre 2026",
         "titre": "Le Réveillon",
-        "chapo": "<p>Une soirée du 24, dans l’ordre où elle se passe : le dîner de famille, puis la fête qui part en vrille, jusqu’aux urgences le lendemain midi. Les photos, et les pièces qu’on y porte.</p>"
+        "chapo": "<p>Une soirée du 24, dans l’ordre où elle se passe : le dîner de famille, puis la fête qui part en vrille, jusqu’aux urgences le lendemain midi. Les photos, et les pièces qu’on y porte.</p>",
+        "entete": "reveillon-entete-polaroids.jpg",
+        "entete_mobile": "reveillon-entete-polaroids-mobile.jpg"
       },
       "blocks": {
         "pose01": {
@@ -17,7 +19,8 @@
             "heure": "19 h 40 · L’arrivée",
             "titre": "On se fait la bise.",
             "texte": "<p>Le Notaire reçoit. La Divorcée garde son manteau. Ils ont l’air ravis de se revoir.</p>"
-          }
+          },
+          "disabled": true
         },
         "pose02": {
           "type": "photo",
@@ -28,7 +31,8 @@
             "heure": "19 h 42 · Les présentations",
             "titre": "Je plais à ton père.",
             "texte": "<p>L’Héritier présente sa fiancée. Tonton lui tient la main une seconde de trop. Juste à côté du cœur, la seule phrase vraie de la soirée.</p>"
-          }
+          },
+          "disabled": true
         },
         "piece_pere": {
           "type": "produit",

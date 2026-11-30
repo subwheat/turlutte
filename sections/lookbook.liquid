@@ -12,6 +12,13 @@
     {%- if section.settings.chapo != blank -%}<div class="lookbook__chapo">{{ section.settings.chapo }}</div>{%- endif -%}
   </header>
 
+  {%- if section.settings.entete != blank -%}
+    <picture class="lookbook__entete">
+      {%- if section.settings.entete_mobile != blank -%}<source media="(max-width: 749px)" srcset="{{ section.settings.entete_mobile | asset_url }}">{%- endif -%}
+      <img src="{{ section.settings.entete | asset_url }}" alt="Les photos de la soirée, éparpillées sur la table du lendemain" width="2400" height="800" fetchpriority="high">
+    </picture>
+  {%- endif -%}
+
   <ol class="lookbook__fil" role="list">
     {%- for block in section.blocks -%}
       {%- case block.type -%}
@@ -72,6 +79,9 @@
 </section>
 
 <style>
+  /* Header : polaroïds éparpillés sur la table du lendemain. */
+  .lookbook__entete { display: block; margin: 0 0 clamp(2.5rem, 6vw, 4.5rem); }
+  .lookbook__entete img { display: block; width: 100%; height: auto; }
   /* Duo : la photo en vis-à-vis de sa pièce, plus compact. */
   .lookbook__fil { gap: clamp(2.5rem, 6vw, 4.5rem); }
   .lookbook__duo { display: grid; gap: 1.25rem; padding: 0 var(--marge); max-width: 72rem; margin: 0 auto; width: 100%; box-sizing: border-box; }
@@ -108,7 +118,9 @@
   "settings": [
     { "type": "text", "id": "surtitre", "label": "Surtitre", "default": "Shooting du mois" },
     { "type": "text", "id": "titre", "label": "Titre (sinon, titre de la page)" },
-    { "type": "richtext", "id": "chapo", "label": "Chapô" }
+    { "type": "richtext", "id": "chapo", "label": "Chapô" },
+    { "type": "text", "id": "entete", "label": "Image du header (fichier du thème)" },
+    { "type": "text", "id": "entete_mobile", "label": "Image du header sur mobile (fichier du thème)" }
   ],
   "blocks": [
     {
