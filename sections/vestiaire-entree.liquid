@@ -1,0 +1,46 @@
+{%- comment -%}
+  Entrée d'un vestiaire (page collection) : photo de campagne à gauche, panneau bleu profond à droite
+  avec l'hameçon brodé, le nom du vestiaire, l'accroche et un court texte. La grille des pièces suit
+  (section « Boutique et vestiaire », sans bandeau ni titre).
+  Image : choisie dans Shopify (image) ou, à défaut, fichier du thème (fichier).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign nom = s.nom | default: collection.title
+-%}
+<section class="entree">
+  <div class="entree__photo">
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 2000 | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 990px) 60vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: s.image.alt | default: s.alt | escape }}
+    {%- elsif s.fichier != blank -%}
+      <img src="{{ s.fichier | asset_url }}" alt="{{ s.alt | escape }}" width="1448" height="1086" loading="eager" fetchpriority="high">
+    {%- endif -%}
+  </div>
+  <div class="entree__panneau">
+    {%- if s.logo != blank -%}
+      <img class="entree__hamecon" src="{{ s.logo | asset_url }}" alt="" width="299" height="480" loading="eager">
+    {%- endif -%}
+    <p class="entree__surtitre">{{ s.surtitre | escape }}</p>
+    <h1 class="entree__nom">{{ nom | escape }}</h1>
+    {%- if s.accroche != blank -%}<p class="entree__accroche">{{ s.accroche | escape }}</p>{%- endif -%}
+    {%- if s.texte != blank -%}<div class="entree__texte">{{ s.texte }}</div>{%- endif -%}
+    {%- if s.note != blank -%}<p class="entree__note">{{ s.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Entrée de vestiaire",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo de campagne" },
+    { "type": "text", "id": "fichier", "label": "Ou fichier du thème", "info": "Nom d'un fichier dans assets, ex. carrousel-2-base-polo.jpg" },
+    { "type": "text", "id": "alt", "label": "Description de la photo" },
+    { "type": "text", "id": "logo", "label": "Signe brodé (fichier du thème)", "default": "hamecon-brode.png" },
+    { "type": "text", "id": "surtitre", "label": "Surtitre", "default": "Le vestiaire" },
+    { "type": "text", "id": "nom", "label": "Nom", "info": "Vide : titre de la collection" },
+    { "type": "text", "id": "accroche", "label": "Accroche" },
+    { "type": "richtext", "id": "texte", "label": "Texte" },
+    { "type": "text", "id": "note", "label": "Note de fabrication" }
+  ]
+}
+{% endschema %}

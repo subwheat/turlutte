@@ -17,6 +17,7 @@
       <div class="seule-nuit-image">{% render 'visuel', image: image_nuit, nom: 'Bandeau du vestiaire, nuit', ratio: '16/9', tailles: '100vw' %}</div>
     </div>
   {%- endif -%}
+  {%- if section.settings.tete -%}
   <div class="rayon__tete">
     <h1 class="rayon__nom">{{ collection.title | escape }}</h1>
     {%- if accroche != blank -%}
@@ -25,6 +26,7 @@
       <div class="rayon__accroche">{{ collection.description }}</div>
     {%- endif -%}
   </div>
+  {%- endif -%}
 
   {%- paginate collection.products by section.settings.par_page -%}
     <form class="filtres" action="{{ collection.url }}" method="get" data-filtres>
@@ -109,6 +111,7 @@
   "name": "Boutique et vestiaire",
   "settings": [
     { "type": "checkbox", "id": "bandeau", "label": "Bandeau photo du vestiaire", "default": true },
+    { "type": "checkbox", "id": "tete", "label": "Titre et accroche du vestiaire", "default": true },
     { "type": "range", "id": "par_page", "label": "Pièces par page", "min": 12, "max": 48, "step": 4, "default": 24 }
   ]
 }
