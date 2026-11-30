@@ -13,7 +13,58 @@
   assign nuit_dos = m.packshot_nuit_dos.value
   assign noms = 'Packshot face, jour|Packshot dos, jour|Porté|Gros plan de l’inscription' | split: '|'
   assign nb_medias = product.media.size
+
+  # Photo par coupe et couleur : Casual = asset casual-<handle>-<couleur>.jpg, autre coupe = photo de la variante de même couleur.
+  assign idx_coupe = -1
+  assign idx_couleur = -1
+  for o in product.options_with_values
+    if o.name == 'Coupe'
+      assign idx_coupe = forloop.index0
+    elsif o.name == 'Couleur'
+      assign idx_couleur = forloop.index0
+    endif
+  endfor
+  assign photo_v = ''
 -%}
+{%- if idx_coupe >= 0 and idx_couleur >= 0 -%}
+  {%- capture photos_coupe -%}
+    {%- for x in product.variants -%}
+      {%- liquid
+        assign coupe_x = x.options[idx_coupe]
+        assign coul_x = x.options[idx_couleur]
+        assign url = ''
+        if coupe_x == 'Casual'
+          assign slug = coul_x | downcase | replace: 'é', 'e' | replace: 'É', 'e' | handleize
+          assign fichier = 'casual-' | append: product.handle | append: '-' | append: slug | append: '.jpg'
+          assign url = fichier | asset_url
+        else
+          for y in product.variants
+            if y.featured_image and y.options[idx_couleur] == coul_x
+              assign url = y.featured_image | image_url: width: 1400
+              break
+            endif
+          endfor
+          if url == blank
+            assign photo_defaut = product.media.first.preview_image
+            for m_photo in product.media
+              if m_photo.preview_image.src contains 'packshot'
+                assign photo_defaut = m_photo.preview_image
+                break
+              endif
+            endfor
+            if photo_defaut
+              assign url = photo_defaut | image_url: width: 1400
+            endif
+          endif
+        endif
+        if x.id == v.id
+          assign photo_v = url
+        endif
+      -%}
+      "{{ x.id }}": {{ url | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
 {%- liquid
   assign bloque = false
   assign tag_vice = settings.vice_tag_produit | default: 'vice'
@@ -40,7 +91,13 @@
         {%- assign media = product.media[i] -%}
         <li class="galerie__item">
           {%- if i == 0 -%}
-            <div class="seul-jour-image">{% render 'visuel', image: media.preview_image, nom: noms[i], ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw', prioritaire: true %}</div>
+            <div class="seul-jour-image" data-photo-fiche>
+              {%- if photo_v != blank -%}
+                <figure class="visuel" style="--ratio: 4/5;"><img src="{{ photo_v }}" alt="{{ product.title | escape }}, {{ v.title | escape }}" width="1200" height="1500" loading="eager" fetchpriority="high"></figure>
+              {%- else -%}
+                {% render 'visuel', image: media.preview_image, nom: noms[i], ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw', prioritaire: true %}
+              {%- endif -%}
+            </div>
             <div class="seule-nuit-image">{% render 'visuel', image: nuit_face, nom: 'Packshot face, nuit', ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw' %}</div>
           {%- elsif i == 1 and nuit_dos != blank -%}
             <div class="seul-jour-image">{% render 'visuel', image: media.preview_image, nom: noms[i], ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw' %}</div>
@@ -126,6 +183,7 @@
       </div>
       <p class="achat__message" role="status" data-message hidden></p>
       <script type="application/json" data-variantes>{{ product.variants | json }}</script>
+      {%- if photos_coupe != blank -%}<script type="application/json" data-photos-coupe>{ {{ photos_coupe }} }</script>{%- endif -%}
     {%- endform -%}
 
     {%- if section.settings.promesse != blank -%}
