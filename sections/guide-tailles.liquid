@@ -1,0 +1,181 @@
+{%- comment -%}
+  Guide des tailles : mesures des fiches techniques Stanley/Stella, prises à plat.
+  Blocs « rubrique » (titre d'un groupe, ancre du sommaire) et « modele » (une référence et son tableau).
+  Les mesures se saisissent séparées par des virgules, dans l'ordre des tailles. « — » = taille absente.
+  Les chutes (class chute) n'apparaissent que la nuit.
+{%- endcomment -%}
+<section class="page guide">
+  <h1 class="page__titre">{{ section.settings.titre }}</h1>
+  <p class="page__chapo">{{ section.settings.chapo }}</p>
+  {%- if section.settings.chapo_nuit != blank -%}<p class="guide__chute chute">{{ section.settings.chapo_nuit }}</p>{%- endif -%}
+
+  <nav class="guide__sommaire" aria-label="Sommaire du guide">
+    <ol role="list">
+      <li><a href="#guide-mesurer">Comment mesurer</a></li>
+      {%- for bloc in section.blocks -%}
+        {%- if bloc.type == 'rubrique' -%}<li><a href="#guide-{{ bloc.id }}">{{ bloc.settings.titre }}</a></li>{%- endif -%}
+      {%- endfor -%}
+    </ol>
+  </nav>
+
+  <div class="guide__mesurer" id="guide-mesurer">
+    <h2 class="guide__rubrique">Comment mesurer</h2>
+    <ol class="guide__etapes" role="list">
+      <li><span class="guide__num">I</span><p>{{ section.settings.etape_1 }}</p></li>
+      <li><span class="guide__num">II</span><p>{{ section.settings.etape_2 }}</p></li>
+      <li><span class="guide__num">III</span><p>{{ section.settings.etape_3 }}</p></li>
+    </ol>
+    {%- if section.settings.mesurer_nuit != blank -%}<p class="guide__chute chute">{{ section.settings.mesurer_nuit }}</p>{%- endif -%}
+  </div>
+
+  {%- for bloc in section.blocks -%}
+    {%- case bloc.type -%}
+      {%- when 'rubrique' -%}
+        <div class="guide__groupe" id="guide-{{ bloc.id }}" {{ bloc.shopify_attributes }}>
+          <h2 class="guide__rubrique">{{ bloc.settings.titre }}</h2>
+          {%- if bloc.settings.intro != blank -%}<p class="guide__intro">{{ bloc.settings.intro }}</p>{%- endif -%}
+        </div>
+
+      {%- when 'choix' -%}
+        <div class="guide__choix" {{ bloc.shopify_attributes }}>
+          <h3 class="guide__choix-titre">{{ bloc.settings.titre }}</h3>
+          <div class="guide__duo">
+            <div>
+              <p class="guide__coupe">Casual</p>
+              <p>{{ bloc.settings.casual }}</p>
+            </div>
+            <div>
+              <p class="guide__coupe">Comfort</p>
+              <p>{{ bloc.settings.comfort }}</p>
+            </div>
+          </div>
+          <p class="guide__conseil">{{ bloc.settings.conseil }}</p>
+          {%- if bloc.settings.chute != blank -%}<p class="guide__chute chute">{{ bloc.settings.chute }}</p>{%- endif -%}
+        </div>
+
+      {%- when 'modele' -%}
+        {%- assign tailles = bloc.settings.tailles | split: ',' -%}
+        {%- assign largeurs = bloc.settings.largeur | split: ',' -%}
+        {%- assign longueurs = bloc.settings.longueur | split: ',' -%}
+        <article class="guide__modele" {{ bloc.shopify_attributes }}>
+          <header class="guide__entete">
+            <h3 class="guide__nom">{{ bloc.settings.nom }}</h3>
+            <p class="guide__ref">{{ bloc.settings.reference }}</p>
+          </header>
+          {%- if bloc.settings.pieces != blank -%}<p class="guide__pieces">{{ bloc.settings.pieces }}</p>{%- endif -%}
+          {%- if bloc.settings.note != blank -%}<p class="guide__note">{{ bloc.settings.note }}</p>{%- endif -%}
+          {%- if largeurs.size > 0 -%}
+            <div class="guide__tableau" role="region" aria-label="Mesures {{ bloc.settings.nom | escape }}" tabindex="0">
+              <table>
+                <thead>
+                  <tr><th scope="col"><span class="visuellement-cache">Mesure, en cm</span>cm</th>{%- for t in tailles -%}<th scope="col">{{ t | strip }}</th>{%- endfor -%}</tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Largeur</th>{%- for v in largeurs -%}<td>{{ v | strip | replace: '.', ',' }}</td>{%- endfor -%}</tr>
+                  <tr><th scope="row">Longueur</th>{%- for v in longueurs -%}<td>{{ v | strip | replace: '.', ',' }}</td>{%- endfor -%}</tr>
+                </tbody>
+              </table>
+            </div>
+          {%- endif -%}
+          {%- if bloc.settings.chute != blank -%}<p class="guide__chute chute">{{ bloc.settings.chute }}</p>{%- endif -%}
+        </article>
+    {%- endcase -%}
+  {%- endfor -%}
+
+  <p class="guide__source">{{ section.settings.source }}</p>
+  <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
+  <p class="manuel__signature">Good manners × Bad habits</p>
+</section>
+
+<style>
+  .guide { max-width: 62rem; margin: 0 auto; }
+  .guide .page__chapo { max-width: 44ch; margin: 0; }
+  .guide__chute { margin: 0.5rem 0 0; font-style: italic; }
+  .guide__sommaire { margin: 2.5rem 0 1rem; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--encre); }
+  .guide__sommaire ol { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin: 0; padding: 0.85rem 0; list-style: none; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .guide__sommaire a { text-decoration: none; }
+  .guide__sommaire a:hover { text-decoration: underline; }
+  .guide__rubrique { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.05; }
+  .guide__mesurer, .guide__groupe { margin-top: clamp(3rem, 8vh, 5rem); scroll-margin-top: 6rem; }
+  .guide__intro { margin: 0.75rem 0 0; max-width: 52ch; font-style: italic; }
+  .guide__etapes { display: grid; gap: 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  @media (min-width: 750px) { .guide__etapes { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .guide__etapes li { display: grid; gap: 0.35rem; align-content: start; padding-top: 0.85rem; border-top: 1px solid var(--voile-trait, currentColor); }
+  .guide__etapes p { margin: 0; }
+  .guide__num, .guide__coupe, .guide__ref { font-size: 0.8125rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .guide__choix { margin-top: 2rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--encre); }
+  .guide__choix-titre { margin: 0 0 1rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.375rem, 3.5vw, 1.875rem); line-height: 1.1; }
+  .guide__duo { display: grid; gap: 1.25rem; }
+  @media (min-width: 750px) { .guide__duo { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+  .guide__duo p { margin: 0.25rem 0 0; }
+  .guide__coupe { margin: 0 !important; }
+  .guide__conseil { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--encre); }
+  .guide__modele { margin-top: 2.25rem; }
+  .guide__entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--encre); }
+  .guide__nom { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.375rem, 3.5vw, 1.75rem); line-height: 1.1; }
+  .guide__ref { margin: 0; opacity: 0.75; }
+  .guide__pieces { margin: 0.6rem 0 0; font-size: 0.9375rem; }
+  .guide__note { margin: 0.35rem 0 0; font-size: 0.9375rem; font-style: italic; max-width: 62ch; }
+  .guide__tableau { margin-top: 0.75rem; overflow-x: auto; }
+  .guide__tableau table { width: 100%; min-width: 22rem; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
+  .guide__tableau th, .guide__tableau td { padding: 0.5rem 0.35rem; text-align: center; font-weight: 400; border-bottom: 1px solid var(--voile-trait, rgb(128 128 128 / 0.35)); }
+  .guide__tableau thead th { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .guide__tableau th:first-child { width: 6.5rem; }
+  .guide__tableau tbody th { text-align: left; font-style: italic; white-space: nowrap; }
+  .guide__tableau thead th:first-child { text-align: left; text-transform: none; letter-spacing: 0; font-style: italic; font-size: 0.8125rem; opacity: 0.75; }
+  .guide__source { margin: clamp(3rem, 8vh, 5rem) 0 2rem; font-size: 0.875rem; max-width: 62ch; }
+  .guide { --voile-trait: rgb(14 34 57 / 0.18); }
+  [data-state='nuit'] .guide { --voile-trait: rgb(246 241 228 / 0.22); }
+</style>
+
+{% schema %}
+{
+  "name": "Guide des tailles",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Guide des tailles" },
+    { "type": "textarea", "id": "chapo", "label": "Chapô" },
+    { "type": "text", "id": "chapo_nuit", "label": "Chute du chapô (la nuit)" },
+    { "type": "textarea", "id": "etape_1", "label": "Mesurer : étape I" },
+    { "type": "textarea", "id": "etape_2", "label": "Mesurer : étape II" },
+    { "type": "textarea", "id": "etape_3", "label": "Mesurer : étape III" },
+    { "type": "text", "id": "mesurer_nuit", "label": "Chute de « Comment mesurer » (la nuit)" },
+    { "type": "richtext", "id": "source", "label": "Mention de bas de page" }
+  ],
+  "blocks": [
+    {
+      "type": "rubrique",
+      "name": "Rubrique",
+      "settings": [
+        { "type": "text", "id": "titre", "label": "Titre (aussi dans le sommaire)" },
+        { "type": "textarea", "id": "intro", "label": "Introduction" }
+      ]
+    },
+    {
+      "type": "choix",
+      "name": "Casual ou Comfort",
+      "settings": [
+        { "type": "text", "id": "titre", "label": "Titre" },
+        { "type": "textarea", "id": "casual", "label": "Casual" },
+        { "type": "textarea", "id": "comfort", "label": "Comfort" },
+        { "type": "textarea", "id": "conseil", "label": "Conseil" },
+        { "type": "text", "id": "chute", "label": "Chute (la nuit)" }
+      ]
+    },
+    {
+      "type": "modele",
+      "name": "Modèle",
+      "settings": [
+        { "type": "text", "id": "nom", "label": "Nom" },
+        { "type": "text", "id": "reference", "label": "Référence Stanley/Stella et grammage" },
+        { "type": "text", "id": "pieces", "label": "Pièces concernées" },
+        { "type": "textarea", "id": "note", "label": "Note de coupe" },
+        { "type": "text", "id": "tailles", "label": "Tailles, séparées par des virgules", "default": "XS,S,M,L,XL,XXL" },
+        { "type": "text", "id": "largeur", "label": "Largeur à plat (cm), séparées par des virgules" },
+        { "type": "text", "id": "longueur", "label": "Longueur (cm), séparées par des virgules" },
+        { "type": "text", "id": "chute", "label": "Chute (la nuit)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Guide des tailles" }]
+}
+{% endschema %}
