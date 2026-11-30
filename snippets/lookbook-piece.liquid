@@ -13,10 +13,11 @@
       {%- assign alt_p = p.title | escape -%}
       {{ img | image_url: width: 1200 | image_tag: widths: '400, 800, 1200', sizes: '(min-width: 990px) 35vw, 90vw', loading: 'lazy', alt: alt_p, data-photo-variante: '' }}
     {%- elsif premier_packshot != blank -%}
-      <img src="{{ premier_packshot | asset_url }}" alt="{{ block.settings.nom | escape }}" width="1200" height="1500" loading="lazy" data-packshot-image>
+      <img src="{{ premier_packshot | asset_url }}" alt="{% if vice %}Pièce cachée, réservée au vestiaire Le Vice{% else %}{{ block.settings.nom | escape }}{% endif %}" width="1200" height="1500" loading="lazy" data-packshot-image>
     {%- else -%}
       {% render 'visuel', nom: 'Packshot face, jour', ratio: '4/5' %}
     {%- endif -%}
+    {%- if vice and block.settings.tampon != blank -%}<span class="lookbook__tampon" aria-hidden="true">{{ block.settings.tampon }}</span>{%- endif -%}
   </figure>
   <div class="lookbook__infos">
     {%- if block.settings.accroche != blank or block.settings.vestiaire != blank -%}
