@@ -109,6 +109,8 @@ html.no-js .seule-nuit-image { display: none; }
 
 /* ---------- Typographie et blocs communs ---------- */
 .section { padding: clamp(2.5rem, 8vw, 6rem) var(--marge); }
+/* Accueil : sections plus serrées (Julien, 01/12) ; 2 × 6rem faisait un trou de 192 px entre deux rubriques. */
+.gabarit-index .section { padding-block: clamp(1.5rem, 4vw, 3rem); }
 .section__tete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
 .section__titre { margin: 0 0 1.5rem; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.02; }
 .section__tete .section__titre { margin: 0; }
