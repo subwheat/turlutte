@@ -6,6 +6,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Le Vice : nouveau visuel « Karma éthylique » (backroom rouge, flash de jetable) sur la slide 4 de l'accueil et la tuile de la page Les vestiaires.
+- La Base : shots portés Belleville (un par référence) et Endoume (tee, tee souple) en assets `base-<ref>-<couleur>-porte-<lieu>.jpg`.
 - Page Les vestiaires : un visuel par vestiaire (polo de La Base, Vertu et Vice du carrousel, hoodie « Alcoolique reconnu » pour L'Insolence), une accroche par tuile, et la tuile du Vice (sur invitation · 18+) vers la page Le Vice.
 - Page La Base : gabarit `collection.base` avec une entrée de vestiaire (photo du polo écru, panneau bleu profond, hameçon brodé écru, accroche « Nos basiques, si tu n'as rien à prouver. »), puis la grille des pièces. La section « Boutique et vestiaire » peut masquer son titre.
 - Carrousel d'accueil : la slide La Base montre le polo écru refait, petit hameçon marine brodé côté cœur.
