@@ -22,7 +22,7 @@
   #otp-nca-account-modal .otp-btn--fc em { opacity: 0.65; font-size: 0.85em; }
   #otp-nca-account-modal .fc-blague { margin: 0.5rem 0 0; font-style: italic; font-size: 0.85rem; text-align: center; color: var(--encre); }
   #otp-nca-account-modal .otp-link { font-family: var(--texte) !important; color: var(--encre) !important; }
-  #otp-nca-account-modal .otp-account-modal__close { border-radius: 0 !important; background: transparent !important; color: var(--encre) !important; border-color: var(--encre) !important; }
+  #otp-nca-account-modal .otp-account-modal__close { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--encre) !important; }
 </style>
 <script>
   (function () {
@@ -41,7 +41,7 @@
       var blague = document.createElement('p');
       blague.className = 'fc-blague';
       blague.hidden = true;
-      blague.textContent = "L'État sait déjà tout de toi. Pas besoin qu'il sache aussi que tu aimes ce tee.";
+      blague.textContent = "Raté. Ici, on ne te demande pas tes papiers.";
       bouton.addEventListener('click', function () { blague.hidden = false; });
       apple.after(bouton);
       bouton.after(blague);
