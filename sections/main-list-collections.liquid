@@ -69,6 +69,7 @@
             {%- if section.settings.fichier_vice != blank -%}
               <img src="{{ section.settings.fichier_vice | asset_url }}" alt="{{ section.settings.alt_vice | escape }}" loading="lazy">
             {%- endif -%}
+            <span class="tuile__voile" aria-hidden="true" style="position:absolute;inset:0;background:rgb(8 14 26 / 0.5);pointer-events:none;"></span>
           </figure>
           <span class="tuile__texte">
             <span class="tuile__nom">Le Vice</span>
