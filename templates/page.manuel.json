@@ -227,7 +227,9 @@
       "settings": {
         "titre": "Manuel de savoir-vivre à l’usage des mauvaises fréquentations",
         "chapo": "",
-        "en_chapitre": true
+        "en_chapitre": true,
+        "affiches": true,
+        "sous_titre": "Douze affiches. Le jour, la règle ; la nuit, la chute."
       }
     },
     "fin": {

@@ -6,6 +6,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Modifié
+- La Maison (Julien, 30/11) : les 12 maximes du Manuel deviennent 12 affiches (cadre double, grand numéro, règle le jour avec pointillés « La suite à la nuit tombée », chute en phosphore la nuit). Réglages `affiches` et `sous_titre` sur la section `manuel`. Texte de la page ramené à la taille des autres pages.
+
+### Modifié
 - La Maison, bloc Endoume × Belleville (Julien, 30/11) : les deux mannequins La Base sont remplacés par les alter ego de la maison, Agnès Endoume et Julien Belleville. Une photo de jour (salon haussmannien décrépi, on se tient) et une de nuit (fin de fête chic, on ne se tient plus). Assets maison-alter-ego-jour.jpg et maison-alter-ego-nuit.jpg, réglages asset_jour / asset_nuit du bloc duo. Les portraits Endoume et Belleville restent dans le thème.
 - La page Le Manuel devient La Maison (Julien, 30/11) : l’héritage de la gouaille, sans drapeau. Chapitres L’héritage, Nos maîtres de langue, Endoume × Belleville, Le degré de lecture, Le leurre, puis les 12 maximes du Manuel et la chute. Nouvelle section `maison`, réglage `en_chapitre` sur la section `manuel`. Menu de repli et bloc maxime de l’accueil pointent vers /pages/la-maison (« Entrer dans la Maison »).
 
