@@ -1,6 +1,6 @@
 <section class="page">
   <h1 class="page__titre">{{ section.settings.titre }}</h1>
-  <ul class="vestiaires__grille" role="list">
+  <ul class="vestiaires__grille vestiaires__grille--defile" role="list">
     {%- comment -%}
       Ordre des vestiaires (D-014) : La Base, La Vertu, L'Insolence, puis Le Vice, sur invitation (18+),
       qui mène à la page d'invitation et jamais à la collection. Visuel : image de la collection dans Shopify,
@@ -78,6 +78,7 @@
       </li>
     {%- endif -%}
   </ul>
+  {%- if section.settings.vice -%}<p class="vestiaires__indice" aria-hidden="true">Faites défiler →</p>{%- endif -%}
 </section>
 
 {% schema %}
