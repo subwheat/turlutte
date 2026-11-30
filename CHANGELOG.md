@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Page Les vestiaires : la trend (Le Réveillon) devient le premier vestiaire, avec la photo de la femme en tee « Pervers narcissique », vers /pages/le-reveillon ; grille en 5 colonnes sur ordinateur.
 - Le Vice : nouveau visuel « Karma éthylique » (backroom rouge, flash de jetable) sur la slide 4 de l'accueil et la tuile de la page Les vestiaires.
 - La Base : shots portés Belleville (un par référence) et Endoume (tee, tee souple) en assets `base-<ref>-<couleur>-porte-<lieu>.jpg`.
 - Page Les vestiaires : un visuel par vestiaire (polo de La Base, Vertu et Vice du carrousel, hoodie « Alcoolique reconnu » pour L'Insolence), une accroche par tuile, et la tuile du Vice (sur invitation · 18+) vers la page Le Vice.
