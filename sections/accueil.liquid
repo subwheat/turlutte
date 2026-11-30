@@ -30,7 +30,7 @@
         </figure>
         <div class="accueil__texte">
           <p class="accueil__surtitre"><span>{{ b.famille }}</span>{% if b.vestiaire != blank %} <span class="accueil__vestiaire">· {{ b.vestiaire }}</span>{% endif %}</p>
-          <h2 class="accueil__titre">{{ b.titre }}{% if b.chute != blank %} <em>{{ b.chute }}</em>{% endif %}</h2>
+          <h2 class="accueil__titre">{{ b.titre }}{% if b.chute != blank %} <em>{{ b.chute }}</em>{% endif %}{{ b.apres_chute }}</h2>
           {%- if b.texte != blank -%}<p class="accueil__chapo">{{ b.texte }}</p>{%- endif -%}
           <p class="accueil__icone" aria-hidden="true">
             {%- assign noms_icones = 'la-trend,la-base,la-vertu,l-insolence,le-vice' | split: ',' -%}
@@ -104,6 +104,7 @@
         { "type": "text", "id": "vestiaire", "label": "Vestiaire (après le surtitre)" },
         { "type": "text", "id": "titre", "label": "Titre", "default": "Nos basiques," },
         { "type": "text", "id": "chute", "label": "Fin du titre, en italique" },
+        { "type": "text", "id": "apres_chute", "label": "Après l'italique (ex. « ? »)" },
         { "type": "text", "id": "texte", "label": "Chapô" },
         { "type": "text", "id": "bouton", "label": "Bouton", "default": "Voir" },
         { "type": "url", "id": "lien", "label": "Lien du bouton" },
