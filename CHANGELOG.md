@@ -9,6 +9,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 - Fiche produit (Julien, 30/11) : gros plans de l’inscription sur les 22 fiches où la 4e photo était vide (recadrages des packshots en ligne, accroche intacte ; hameçon réduit sur La Base). Assets `gros-plan-<handle>.jpg`. Un média produit dont le fichier contient « gros-plan » va toujours en 4e case, même sans porté.
 
 ### Modifié
+- Page Boutique, bandeau de jour (Julien, 30/11) : l’image de Julien « Messages discrets dans les plis » remplace le portant v3 (accroches sur les six pièces, dont « Fille de bonne famille » et « Le père Noël n’existe pas. »). Asset `boutique-bandeau-jour-plis.jpg`, réglage `boutique_jour`. Le bandeau de nuit ne change pas.
 - La Maison : sous la photo des alter ego, « Agnès Endoume × Julien Belleville (Dropshippers IA) » (Julien, 30/11).
 - La Maison (Julien, 30/11) : les 12 maximes du Manuel deviennent 12 affiches (cadre double, grand numéro, règle le jour avec pointillés « La suite à la nuit tombée », chute en phosphore la nuit). Réglages `affiches` et `sous_titre` sur la section `manuel`. Texte de la page ramené à la taille des autres pages.
 
