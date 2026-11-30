@@ -186,11 +186,11 @@
           "type": "diapo",
           "settings": {
             "onglet": "La Base",
-            "fichier": "carrousel-2-base.jpg",
+            "fichier": "carrousel-2-base-hamecon.jpg",
             "format": "paysage",
-            "alt": "Le polo crème plié, un hameçon brodé sur la poitrine.",
+            "alt": "Une femme en tee bleu marine, un hameçon écru brodé côté cœur, adossée à un mur crème.",
             "cote": "droite",
-            "etiquette": "Le polo crème",
+            "etiquette": "Le tee marine",
             "famille": "Good manners",
             "vestiaire": "La Base",
             "titre": "Nos basiques, si tu n’as rien à",
@@ -198,7 +198,7 @@
             "texte": "Polo, tee, pull. Un hameçon brodé, et rien d’autre.",
             "bouton": "Voir la Base",
             "lien": "shopify://collections/la-base",
-            "note": "Broderie satinée · hameçon seul, sans autre signe"
+            "note": "Broderie satinée écru · hameçon seul, sans autre signe"
           }
         },
         "vertu": {
