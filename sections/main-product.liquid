@@ -47,6 +47,12 @@
     endif
   endfor
   assign photo_v = ''
+  # Sans option Coupe : à l'ouverture d'un lien ?variant=, la 1re photo est le packshot de cette variante (jamais une photo de shooting).
+  if idx_coupe < 0 and product.selected_variant and v.featured_image
+    unless v.featured_image.src contains 'porte'
+      assign photo_v = v.featured_image | image_url: width: 1400
+    endunless
+  endif
 -%}
 {%- if idx_coupe >= 0 and idx_couleur >= 0 -%}
   {%- capture photos_coupe -%}

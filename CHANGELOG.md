@@ -20,6 +20,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 - La page Le Manuel devient La Maison (Julien, 30/11) : l’héritage de la gouaille, sans drapeau. Chapitres L’héritage, Nos maîtres de langue, Endoume × Belleville, Le degré de lecture, Le leurre, puis les 12 maximes du Manuel et la chute. Nouvelle section `maison`, réglage `en_chapitre` sur la section `manuel`. Menu de repli et bloc maxime de l’accueil pointent vers /pages/la-maison (« Entrer dans la Maison »).
 
 ### Corrigé
+- Fiche produit (Julien, 30/11) : sur les pièces sans option Coupe (La Base, hoodies et sweats du Réveillon, Héritier, C’est papa qui paie…), changer de couleur ne changeait pas la première photo. Elle prend maintenant le packshot de la variante choisie, aussi à l’ouverture d’un lien `?variant=`. Les photos de shooting (porté) ne bougent pas.
 - Fiche produit : sans packshot de nuit, la première photo restait vide la nuit (case « Visuel à venir »). Elle garde maintenant la photo du jour, qui suit la coupe et la couleur (ex. Excellente oralité, Julien 30/11).
 
 ### Ajouté
