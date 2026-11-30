@@ -4,7 +4,13 @@
   <ul class="fabrication__grille" role="list">
     {%- for bloc in section.blocks -%}
       <li class="fabrication__item" {{ bloc.shopify_attributes }}>
-        {% render 'visuel', image: bloc.settings.image, nom: bloc.settings.emplacement, ratio: '4/5', tailles: '(min-width: 990px) 33vw, 100vw' %}
+        {%- if bloc.settings.image == blank and bloc.settings.asset != blank -%}
+          <figure class="visuel" style="--ratio: 4/5;">
+            <img src="{{ bloc.settings.asset | asset_url }}" alt="{{ bloc.settings.alt | default: bloc.settings.emplacement | escape }}" width="1200" height="1500" loading="lazy">
+          </figure>
+        {%- else -%}
+          {% render 'visuel', image: bloc.settings.image, nom: bloc.settings.emplacement, ratio: '4/5', tailles: '(min-width: 990px) 33vw, 100vw' %}
+        {%- endif -%}
         <h3 class="fabrication__nom">{{ bloc.settings.nom }}</h3>
         <p class="fabrication__texte">{{ bloc.settings.texte }}</p>
       </li>
@@ -24,6 +30,8 @@
       "name": "Gros plan",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset", "label": "Image du thème (si aucune image choisie)", "info": "Nom d'un fichier de assets/, ex. fabrication-broderie.jpg" },
+        { "type": "text", "id": "alt", "label": "Texte alternatif de l'image du thème" },
         { "type": "text", "id": "emplacement", "label": "Ce que montre l'image (emplacement)", "default": "Gros plan broderie" },
         { "type": "text", "id": "nom", "label": "Titre", "default": "La broderie" },
         { "type": "textarea", "id": "texte", "label": "Texte", "default": "Petite, serrée, à hauteur du cœur. Il faut s’approcher." }

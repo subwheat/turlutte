@@ -59,6 +59,8 @@
         "broderie": {
           "type": "detail",
           "settings": {
+            "asset": "fabrication-broderie.jpg",
+            "alt": "Gros plan de l'inscription brodée fil crème « Mon psy connaît ton prénom. » sur un polo marine",
             "emplacement": "Gros plan : broderie de l'inscription",
             "nom": "La broderie",
             "texte": "Petite, serrée, à hauteur du cœur. Il faut s’approcher pour découvrir le problème."
@@ -67,6 +69,8 @@
         "coton": {
           "type": "detail",
           "settings": {
+            "asset": "fabrication-coton.jpg",
+            "alt": "Gros plan du jersey épais en coton biologique écru",
             "emplacement": "Gros plan : grain du coton biologique",
             "nom": "Le coton",
             "texte": "Coton biologique épais, coupé pour durer plus longtemps que les histoires qu’on se raconte."
@@ -75,6 +79,8 @@
         "griffe": {
           "type": "detail",
           "settings": {
+            "asset": "fabrication-griffe.jpg",
+            "alt": "Griffe tissée TURLUTTE à l'hameçon, cousue à l'encolure d'un tee",
             "emplacement": "Gros plan : griffe tissée hameçon",
             "nom": "La griffe",
             "texte": "Une griffe tissée, cousue à l’encolure. La maison reste respectable."
