@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Ajouté
+- Étiquettes validées par Julien, en SVG vectoriel (textes en contours, cotes en mm) : impression au col 50 × 30 mm (`assets/etiquette-col-bleu.svg`, `assets/etiquette-col-creme.svg`) et griffe tissée Classic 55 × 20 mm (`assets/griffe-tissee-fond-bleu.svg`, recommandée, et `assets/griffe-tissee-fond-creme.svg`). Hameçon seul en vectoriel : `assets/hamecon.svg` (couleur `currentColor`).
 - Carrousel d'accueil : slide L'Insolence entre La Vertu et Le Vice (hoodie « Alcoolique reconnu », « Mal élevé, mais bien habillé. »), cornes actives.
 - Carrousel : pictos à côté du surtitre, celui du vestiaire de la diapo en laiton, les autres en écru.
 - Slide trend : « Pas d'idée ? Cadeaux poliment subversifs. », bouton « Offrez une Turlutte ».
