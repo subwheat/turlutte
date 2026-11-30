@@ -5,6 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 
 ## [Non publié]
 
+### Modifié
+- Accueil (Julien, 01/12) : moins de vide entre les rubriques (vestiaires, Les pièces, La fabrication, maxime, newsletter). Marge haute et basse de chaque section ramenée de 6rem à 3rem sur ordinateur (environ 96 px entre deux rubriques au lieu de 192), et de 2,5rem à 1,5rem sur téléphone. Les autres pages ne changent pas.
+
 ### Ajouté
 - Accueil, rubrique La fabrication (Julien, 30/11) : trois gros plans 4:5 faits par ChatGPT à la place des emplacements vides : la broderie (« Mon psy connaît ton prénom. » fil crème sur polo marine), le grain du coton bio écru, la griffe tissée hameçon cousue à l’encolure. Assets `fabrication-broderie|coton|griffe.jpg`, nouveaux réglages `asset` et `alt` du bloc (utilisés tant qu’aucune image n’est choisie dans l’éditeur).
 - En-tête (Julien, 30/11) : l’hameçon officiel (logo du dossier Marque, vectorisé) devant le mot TURLUTTE, en haut à gauche. En couleur de texte : marine le jour, crème la nuit. Snippet `hamecon-logo`. Sur téléphone, le nom est un peu réduit pour que Panier tienne sur la ligne.
