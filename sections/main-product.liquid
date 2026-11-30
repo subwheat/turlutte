@@ -182,6 +182,7 @@
       {%- if product.price_varies and product.selected_variant == blank -%}À partir de {{ product.price_min | money_without_currency }} €{%- else -%}{{ v.price | money_without_currency }} €{%- endif -%}
     </p>
     <p class="fiche__ttc">TTC{% if cart.taxes_included == false %}, taxes calculées au paiement{% endif %}</p>
+    {%- if settings.aura_actif -%}{% render 'aura', product: product %}{%- endif -%}
 
     {%- form 'product', product, class: 'achat', data-achat: '', novalidate: 'novalidate' -%}
       <input type="hidden" name="id" value="{{ v.id }}" data-variante>

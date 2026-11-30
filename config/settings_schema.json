@@ -41,6 +41,14 @@
     ]
   },
   {
+    "name": "Compteur d'aura",
+    "settings": [
+      { "type": "checkbox", "id": "aura_actif", "label": "Afficher le compteur d'aura sur les fiches", "default": true },
+      { "type": "text", "id": "aura_api", "label": "Adresse du service des votes", "default": "https://turlutte-aura.subwheat.workers.dev", "info": "Vide : la barre s'affiche au palier Discret, sans vote enregistré." },
+      { "type": "number", "id": "aura_seuil", "label": "Points à partir desquels le chiffre s'affiche", "default": 50 }
+    ]
+  },
+  {
     "name": "Réseaux et marque",
     "settings": [
       { "type": "image_picker", "id": "favicon", "label": "Favicon" },
