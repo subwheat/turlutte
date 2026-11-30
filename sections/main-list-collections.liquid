@@ -1,26 +1,90 @@
 <section class="page">
   <h1 class="page__titre">{{ section.settings.titre }}</h1>
   <ul class="vestiaires__grille" role="list">
-    {%- comment -%} Ordre des vestiaires publics (D-014) : La Base, La Vertu, L'Insolence ; Le Vice n'est jamais listé. {%- endcomment -%}
+    {%- comment -%}
+      Ordre des vestiaires (D-014) : La Base, La Vertu, L'Insolence, puis Le Vice, sur invitation (18+),
+      qui mène à la page d'invitation et jamais à la collection. Visuel : image de la collection dans Shopify,
+      sinon fichier du thème réglé ici.
+    {%- endcomment -%}
     {%- assign ordre = 'la-base,la-vertu,l-insolence' | split: ',' -%}
     {%- for h in ordre -%}
       {%- assign c = collections[h] -%}
       {%- if c == blank or c.id == blank -%}{%- continue -%}{%- endif -%}
-      {%- assign nom_c = c.title | append: ', campagne' -%}
+      {%- liquid
+        case h
+          when 'la-base'
+            assign fichier = section.settings.fichier_base
+            assign alt = section.settings.alt_base
+            assign accroche = section.settings.accroche_base
+            assign cadrage = '62% 50%'
+          when 'la-vertu'
+            assign fichier = section.settings.fichier_vertu
+            assign alt = section.settings.alt_vertu
+            assign accroche = section.settings.accroche_vertu
+            assign cadrage = '50% 50%'
+          when 'l-insolence'
+            assign fichier = section.settings.fichier_insolence
+            assign alt = section.settings.alt_insolence
+            assign accroche = section.settings.accroche_insolence
+            assign cadrage = '50% 40%'
+        endcase
+        assign nom_c = c.title | append: ', campagne'
+      -%}
       <li class="tuile">
         <a class="tuile__lien" href="{{ c.url }}">
-          {% render 'visuel', image: c.image, nom: nom_c, ratio: '3/4', tailles: '(min-width: 990px) 33vw, 100vw' %}
+          {%- if c.image == blank and fichier != blank -%}
+            <figure class="visuel" style="--ratio: 3/4;">
+              <img src="{{ fichier | asset_url }}" alt="{{ alt | escape }}" loading="{% if forloop.index < 3 %}eager{% else %}lazy{% endif %}" style="object-position: {{ cadrage }};">
+            </figure>
+          {%- else -%}
+            {% render 'visuel', image: c.image, nom: nom_c, ratio: '3/4', tailles: '(min-width: 990px) 25vw, 100vw' %}
+          {%- endif -%}
           <span class="tuile__texte"><span class="tuile__nom">{{ c.title | escape }}</span>
-          {%- if c.metafields.custom.accroche != blank -%}<span class="tuile__accroche">{{ c.metafields.custom.accroche.value }}</span>{%- endif -%}</span>
+          {%- if c.metafields.custom.accroche != blank -%}<span class="tuile__accroche">{{ c.metafields.custom.accroche.value }}</span>
+          {%- elsif accroche != blank -%}<span class="tuile__accroche">{{ accroche | escape }}</span>{%- endif -%}</span>
         </a>
       </li>
     {%- endfor -%}
+    {%- if section.settings.vice -%}
+      <li class="tuile tuile--vice">
+        <a class="tuile__lien" href="{{ section.settings.lien_vice | default: '/pages/le-vice' }}">
+          <figure class="visuel" style="--ratio: 3/4;">
+            {%- if section.settings.fichier_vice != blank -%}
+              <img src="{{ section.settings.fichier_vice | asset_url }}" alt="{{ section.settings.alt_vice | escape }}" loading="lazy">
+            {%- endif -%}
+          </figure>
+          <span class="tuile__texte">
+            <span class="tuile__nom">Le Vice</span>
+            <span class="tuile__accroche">{{ section.settings.accroche_vice }}</span>
+            <span class="tuile__mention">Sur invitation · 18+</span>
+          </span>
+        </a>
+      </li>
+    {%- endif -%}
   </ul>
 </section>
 
 {% schema %}
 {
   "name": "Les vestiaires (liste)",
-  "settings": [ { "type": "text", "id": "titre", "label": "Titre", "default": "Les vestiaires" } ]
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Les vestiaires" },
+    { "type": "header", "content": "Visuels (si la collection n'a pas d'image)" },
+    { "type": "text", "id": "fichier_base", "label": "La Base : fichier du thème", "default": "carrousel-2-base-polo.jpg" },
+    { "type": "text", "id": "accroche_base", "label": "Accroche (si la collection n'en a pas)", "default": "La tenue est irréprochable." },
+    { "type": "text", "id": "alt_base", "label": "La Base : description", "default": "Un polo écru plié, un petit hameçon marine brodé côté cœur." },
+    { "type": "text", "id": "fichier_vertu", "label": "La Vertu : fichier du thème", "default": "carrousel-3-vertu.jpg" },
+    { "type": "text", "id": "accroche_vertu", "label": "Accroche (si la collection n'en a pas)", "default": "Les valeurs sont solides. Le patrimoine aussi." },
+    { "type": "text", "id": "alt_vertu", "label": "La Vertu : description", "default": "Un homme en sweat sable « Héritier de mes efforts », dans une bibliothèque." },
+    { "type": "text", "id": "fichier_insolence", "label": "L'Insolence : fichier du thème", "default": "trend-px-22h-alcoolique.jpg" },
+    { "type": "text", "id": "accroche_insolence", "label": "Accroche (si la collection n'en a pas)", "default": "La réputation nous précède." },
+    { "type": "text", "id": "alt_insolence", "label": "L'Insolence : description", "default": "Un homme en hoodie noir « Alcoolique reconnu » lève son verre en soirée." },
+    { "type": "header", "content": "Le Vice" },
+    { "type": "checkbox", "id": "vice", "label": "Afficher Le Vice (sur invitation)", "default": true },
+    { "type": "text", "id": "accroche_vice", "label": "Accroche", "default": "Vous n’êtes pas arrivé ici par hasard." },
+    { "type": "url", "id": "lien_vice", "label": "Page d'invitation" },
+    { "type": "text", "id": "fichier_vice", "label": "Fichier du thème", "default": "carrousel-4-vice.jpg" },
+    { "type": "text", "id": "alt_vice", "label": "Description", "default": "Un tee sombre derrière un rideau de velours, un éclat phosphore." }
+  ]
 }
 {% endschema %}
