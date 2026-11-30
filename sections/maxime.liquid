@@ -1,25 +1,127 @@
-{%- comment -%} Bloc 5 : une maxime du Manuel ; la chute n'apparaît que la nuit (sans JavaScript, elle reste visible). {%- endcomment -%}
-<section class="section maxime">
+{%- comment -%}
+  Bloc 5 de l'accueil : une maxime (la chute n'apparaît que la nuit ; sans JavaScript, elle reste visible).
+  Depuis le 01/12 : peut aussi expliquer comment on devient membre du Vice (surtitre, visuel jour/nuit,
+  texte, étapes en blocs, bouton et lien de connexion). Chaque partie ne s'affiche que si elle est remplie.
+{%- endcomment -%}
+{%- assign a_visuel = false -%}
+{%- if section.settings.asset_jour != blank -%}{%- assign a_visuel = true -%}{%- endif -%}
+<section class="section maxime{% if a_visuel %} maxime--visuel{% endif %}">
   <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
-  <blockquote class="maxime__texte">
-    {%- if section.settings.numero != blank -%}<span class="maxime__numero">{{ section.settings.numero }}</span>{%- endif -%}
-    <p class="maxime__regle">{{ section.settings.regle }}</p>
-    <p class="maxime__chute chute">{{ section.settings.chute }}</p>
-  </blockquote>
-  {%- if section.settings.lien != blank -%}
-    <a class="lien-fleche" href="{{ section.settings.lien }}">{{ section.settings.texte_lien }}</a>
-  {%- endif -%}
+  <div class="maxime__corps">
+    {%- if a_visuel -%}
+      <div class="maxime__visuel">
+        <figure class="visuel seul-jour-image" style="--ratio: 4/5;"><img src="{{ section.settings.asset_jour | asset_url }}" alt="{{ section.settings.alt_jour | escape }}" width="1200" height="1500" loading="lazy"></figure>
+        <figure class="visuel seule-nuit-image" style="--ratio: 4/5;"><img src="{{ section.settings.asset_nuit | default: section.settings.asset_jour | asset_url }}" alt="{{ section.settings.alt_nuit | escape }}" width="1200" height="1500" loading="lazy"></figure>
+      </div>
+    {%- endif -%}
+    <div class="maxime__contenu">
+      <div>
+        {%- if section.settings.surtitre != blank -%}
+          <p class="maxime__surtitre">
+            {%- if section.settings.icone != blank -%}{% render 'icone-vestiaire', nom: section.settings.icone, classe: 'maxime__icone' %}{%- endif -%}
+            {{ section.settings.surtitre }}
+          </p>
+        {%- endif -%}
+        <blockquote class="maxime__texte">
+          {%- if section.settings.numero != blank -%}<span class="maxime__numero">{{ section.settings.numero }}</span>{%- endif -%}
+          <p class="maxime__regle">{{ section.settings.regle }}</p>
+          <p class="maxime__chute chute">{{ section.settings.chute }}</p>
+        </blockquote>
+        {%- if section.settings.chapo != blank -%}<p class="maxime__chapo">{{ section.settings.chapo }}</p>{%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="maxime__etapes">
+          {%- if section.settings.titre_etapes != blank -%}<h2 class="maxime__titre-etapes">{{ section.settings.titre_etapes }}</h2>{%- endif -%}
+          <ol role="list">
+            {%- for bloc in section.blocks -%}
+              <li {{ bloc.shopify_attributes }}>
+                <span class="maxime__etape-numero" aria-hidden="true">{{ forloop.index }}</span>
+                <strong>{{ bloc.settings.titre }}</strong>
+                <span>{{ bloc.settings.texte }}</span>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.lien != blank or section.settings.lien_connexion != blank -%}
+        <div class="maxime__actions">
+          {%- if section.settings.lien != blank -%}
+            {%- if section.settings.style_bouton -%}
+              <a class="bouton bouton--plein maxime__bouton" href="{{ section.settings.lien }}">{{ section.settings.texte_lien }}</a>
+            {%- else -%}
+              <a class="lien-fleche" href="{{ section.settings.lien }}">{{ section.settings.texte_lien }}</a>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if section.settings.lien_connexion != blank -%}
+            <a class="maxime__connexion" href="{{ routes.account_login_url }}?return_url={{ section.settings.lien | url_encode }}">{{ section.settings.lien_connexion }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
 </section>
+
+<style>
+  .maxime__corps { display: grid; gap: 2.5rem; }
+  .maxime__contenu { display: grid; gap: 2.5rem; align-content: start; justify-items: start; }
+  .maxime--visuel .maxime__regle, .maxime--visuel .maxime__chute { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 16ch; }
+  @media (min-width: 990px) { .maxime--visuel .maxime__corps { grid-template-columns: 0.9fr 1.1fr; gap: 5rem; align-items: start; } }
+  .maxime__surtitre { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .maxime__icone { width: 1.4rem; height: 1.4rem; color: #B09260; }
+  [data-state='nuit'] .maxime__icone { color: #C8AA78; }
+  .maxime__chapo { margin: 1.5rem 0 0; max-width: 34rem; font-size: 1.05rem; }
+  .maxime__etapes { width: 100%; }
+  .maxime__titre-etapes { margin: 0 0 1rem; font-family: var(--display); font-weight: 400; font-size: 1.5rem; }
+  .maxime__etapes ol { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+  .maxime__etapes li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.25rem 1rem; padding-top: 1.1rem; border-top: 1px solid var(--voile); }
+  [data-state='nuit'] .maxime__etapes li { border-top-color: rgb(246 241 228 / 0.14); }
+  .maxime__etape-numero { grid-row: span 2; font-family: var(--display); font-size: 1.6rem; line-height: 1; color: var(--signal); }
+  .maxime__etapes li > span:last-child { opacity: 0.8; font-size: 0.95rem; }
+  .maxime--visuel .maxime__chute { margin-top: 0.4em; }
+  .maxime__bouton { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .maxime__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  [data-state='nuit'] .maxime__bouton { background: var(--phosphore); border-color: var(--phosphore); color: var(--bleu); }
+  [data-state='nuit'] .maxime__bouton:hover { background: transparent; color: var(--phosphore); }
+</style>
 
 {% schema %}
 {
   "name": "Une maxime",
   "settings": [
-    { "type": "text", "id": "numero", "label": "Numéro", "default": "XI" },
+    { "type": "text", "id": "surtitre", "label": "Surtitre (facultatif)" },
+    { "type": "select", "id": "icone", "label": "Icône du surtitre", "default": "", "options": [
+      { "value": "", "label": "Aucune" },
+      { "value": "la-trend", "label": "La trend" },
+      { "value": "la-base", "label": "La Base" },
+      { "value": "la-vertu", "label": "La Vertu" },
+      { "value": "l-insolence", "label": "L'Insolence" },
+      { "value": "le-vice", "label": "Le Vice" }
+    ] },
+    { "type": "text", "id": "numero", "label": "Numéro (vide = aucun)" },
     { "type": "text", "id": "regle", "label": "La règle", "default": "On ne juge personne." },
     { "type": "text", "id": "chute", "label": "La chute (la nuit)", "default": "On attend d’être dans le taxi." },
+    { "type": "textarea", "id": "chapo", "label": "Texte sous la maxime (facultatif)" },
+    { "type": "text", "id": "asset_jour", "label": "Visuel jour (fichier du thème, facultatif)", "info": "Ex. maxime-vice-porte-jour.jpg, format 4:5" },
+    { "type": "text", "id": "alt_jour", "label": "Texte alternatif du visuel jour" },
+    { "type": "text", "id": "asset_nuit", "label": "Visuel nuit (fichier du thème)" },
+    { "type": "text", "id": "alt_nuit", "label": "Texte alternatif du visuel nuit" },
+    { "type": "text", "id": "titre_etapes", "label": "Titre des étapes" },
     { "type": "url", "id": "lien", "label": "Lien" },
-    { "type": "text", "id": "texte_lien", "label": "Texte du lien", "default": "Lire le Manuel" }
+    { "type": "text", "id": "texte_lien", "label": "Texte du lien", "default": "Lire le Manuel" },
+    { "type": "checkbox", "id": "style_bouton", "label": "Lien en bouton plein", "default": false },
+    { "type": "text", "id": "lien_connexion", "label": "Lien de connexion (facultatif)", "info": "Ex. « Déjà membre ? Se connecter » ; renvoie vers le lien après connexion" }
+  ],
+  "blocks": [
+    {
+      "type": "etape",
+      "name": "Étape",
+      "settings": [
+        { "type": "text", "id": "titre", "label": "Titre", "default": "Vous demandez." },
+        { "type": "textarea", "id": "texte", "label": "Texte" }
+      ]
+    }
   ],
   "presets": [{ "name": "Une maxime" }]
 }
