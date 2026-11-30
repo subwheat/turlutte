@@ -17,6 +17,9 @@
     "une_piece_par_commande": false,
     "vice_tag_invite": "vice-invite",
     "vice_tag_produit": "vice",
+    "aura_actif": true,
+    "aura_api": "https://turlutte-aura.subwheat.workers.dev",
+    "aura_seuil": 50,
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",
