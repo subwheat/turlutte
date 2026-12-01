@@ -6,9 +6,10 @@
       "type": "footer",
       "blocks": {
         "aide": { "type": "menu", "settings": { "titre": "Aide", "menu": "footer" } },
+        "legal": { "type": "legal", "settings": { "titre": "Légal" } },
         "newsletter": { "type": "newsletter", "settings": { "titre": "Ceux qui savent sont prévenus en premier." } }
       },
-      "block_order": ["aide", "newsletter"],
+      "block_order": ["aide", "legal", "newsletter"],
       "settings": { "promesse": "Fait pour les gens qui savent." }
     }
   },
