@@ -40,6 +40,13 @@
       bouton.innerHTML = 'Continuer avec FranceConnect <em>(on rigole)</em>';
       apple.after(bouton);
     }
+    document.addEventListener('click', function (e) {
+      var google = e.target.closest && e.target.closest('#otp-nca-account-modal .otp-btn--google');
+      if (!google) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = '{{ routes.root_url | remove_last: '/' }}/customer_authentication/login?return_to=' + encodeURIComponent(window.location.pathname + window.location.search);
+    }, true);
     new MutationObserver(function () {
       habiller(document.getElementById('otp-nca-account-modal'));
     }).observe(document.documentElement, { childList: true, subtree: true });
