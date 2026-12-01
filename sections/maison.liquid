@@ -63,6 +63,29 @@
           {%- endif -%}
           {%- if bloc.settings.legende != blank -%}<figcaption class="maison__legende">{{ bloc.settings.legende }}</figcaption>{%- endif -%}
         </figure>
+      {%- when 'boutique' -%}
+        <div class="maison__chapitre maison__boutique" {{ bloc.shopify_attributes }}>
+          {%- if bloc.settings.titre != blank -%}<h2 class="maison__h2">{{ bloc.settings.titre }}</h2>{%- endif -%}
+          {%- if bloc.settings.texte != blank -%}<p class="maison__vers">{{ bloc.settings.texte | escape | newline_to_br }}</p>{%- endif -%}
+          {%- if bloc.settings.devanture_jour != blank -%}
+          <figure class="maison__vue maison__vue--devanture">
+            <img class="seul-jour-image" src="{{ bloc.settings.devanture_jour | asset_url }}" alt="{{ bloc.settings.alt_devanture_jour | escape }}" loading="lazy" width="1672" height="941">
+            <img class="seule-nuit-image" src="{{ bloc.settings.devanture_nuit | default: bloc.settings.devanture_jour | asset_url }}" alt="{{ bloc.settings.alt_devanture_nuit | escape }}" loading="lazy" width="1672" height="941">
+          </figure>
+          {%- endif -%}
+          {%- if bloc.settings.interieur_jour != blank -%}
+          <figure class="maison__vue">
+            <img class="seul-jour-image" src="{{ bloc.settings.interieur_jour | asset_url }}" alt="{{ bloc.settings.alt_interieur_jour | escape }}" loading="lazy" width="1672" height="941">
+            <img class="seule-nuit-image" src="{{ bloc.settings.interieur_nuit | default: bloc.settings.interieur_jour | asset_url }}" alt="{{ bloc.settings.alt_interieur_nuit | escape }}" loading="lazy" width="1672" height="941">
+          </figure>
+          {%- endif -%}
+          {%- if bloc.settings.avant_chute != blank or bloc.settings.chute != blank -%}
+            <p class="maison__legende">
+              {%- if bloc.settings.avant_chute != blank -%}{{ bloc.settings.avant_chute }}{%- if bloc.settings.chute != blank -%}<br>{%- endif -%}{%- endif -%}
+              {%- if bloc.settings.chute != blank -%}<em class="chute">{{ bloc.settings.chute }}</em>{%- endif -%}
+            </p>
+          {%- endif -%}
+        </div>
       {%- when 'fin' -%}
         <div class="maison__fin" {{ bloc.shopify_attributes }}>
           <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
@@ -93,6 +116,9 @@
   .maison__lieu { display: block; margin-top: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8125rem; }
   .maison__jaune { color: var(--phosphore); }
   .maison__legende { margin-top: 1rem; font-style: italic; font-size: clamp(1rem, 1.6vw, 1.1875rem); }
+  .maison__vue { margin: 1.5rem 0 0; }
+  .maison__vue img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .maison__vue + .maison__vue { margin-top: clamp(0.5rem, 2vw, 1.5rem); }
   .maison__fin .rayures { margin: clamp(3rem, 8vh, 5rem) 0; }
   .maison__chute-fin { margin: 0 0 1.5rem; font-family: var(--display); font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.1; }
   .maison__chute-fin em { font-family: var(--texte); }
@@ -149,6 +175,24 @@
         { "type": "text", "id": "noms_nuit", "label": "Noms sous la photo de nuit (vide = mêmes noms que le jour)" },
         { "type": "text", "id": "noms_nuit_jaune", "label": "Suite de la légende de nuit, en jaune phosphore" },
         { "type": "text", "id": "legende", "label": "Légende" }
+      ]
+    },
+    {
+      "type": "boutique",
+      "name": "La boutique",
+      "settings": [
+        { "type": "text", "id": "titre", "label": "Titre" },
+        { "type": "textarea", "id": "texte", "label": "Texte" },
+        { "type": "text", "id": "devanture_jour", "label": "Devanture, jour (fichier du thème)", "default": "newsletter-devanture-jour.jpg" },
+        { "type": "text", "id": "devanture_nuit", "label": "Devanture, nuit (fichier du thème)", "default": "newsletter-devanture-nuit.jpg" },
+        { "type": "text", "id": "alt_devanture_jour", "label": "Texte alternatif devanture jour" },
+        { "type": "text", "id": "alt_devanture_nuit", "label": "Texte alternatif devanture nuit" },
+        { "type": "text", "id": "interieur_jour", "label": "Intérieur, jour (fichier du thème)" },
+        { "type": "text", "id": "interieur_nuit", "label": "Intérieur, nuit (fichier du thème)" },
+        { "type": "text", "id": "alt_interieur_jour", "label": "Texte alternatif intérieur jour" },
+        { "type": "text", "id": "alt_interieur_nuit", "label": "Texte alternatif intérieur nuit" },
+        { "type": "text", "id": "avant_chute", "label": "Légende du jour" },
+        { "type": "text", "id": "chute", "label": "Chute (la nuit)" }
       ]
     },
     {

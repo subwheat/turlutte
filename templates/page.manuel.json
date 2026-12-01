@@ -242,6 +242,23 @@
         "chapo": ""
       },
       "blocks": {
+        "adresse": {
+          "type": "boutique",
+          "settings": {
+            "titre": "L’adresse",
+            "texte": "Une devanture qui se tient.\nUn intérieur qui se tient moins bien.",
+            "devanture_jour": "newsletter-devanture-jour.jpg",
+            "devanture_nuit": "newsletter-devanture-nuit.jpg",
+            "alt_devanture_jour": "Devanture marine de la Maison Turlutte, enseigne dorée et hameçon en fer forgé, vitrine impeccable au matin.",
+            "alt_devanture_nuit": "La même devanture à 3 h du matin : rideau baissé couvert de tags, confettis et bouteille vide sur le trottoir.",
+            "interieur_jour": "maison-boutique-interieur-jour.jpg",
+            "interieur_nuit": "maison-boutique-interieur-nuit.jpg",
+            "alt_interieur_jour": "L’intérieur de la Maison Turlutte au matin : boiseries marine, parquet en point de Hongrie, polos et sweats pliés au cordeau sur une table en chêne, portant en laiton et tableaux aux murs.",
+            "alt_interieur_nuit": "La boutique à 2 h, après le vernissage : ballons dorés au plafond, guirlandes, coupes de champagne et confettis sur la table, sweats en vrac, escarpins au pied du fauteuil club.",
+            "avant_chute": "Le matin, tout est plié.",
+            "chute": "Le soir du vernissage, plus rien ne l’est."
+          }
+        },
         "chute": {
           "type": "fin",
           "settings": {
@@ -253,6 +270,7 @@
         }
       },
       "block_order": [
+        "adresse",
         "chute"
       ]
     }
