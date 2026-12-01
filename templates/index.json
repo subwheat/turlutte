@@ -148,7 +148,11 @@
       "type": "newsletter",
       "settings": {
         "titre": "Ceux qui savent sont prévenus en premier.",
-        "bouton": "Être prévenu"
+        "bouton": "Être prévenu",
+        "asset_jour": "newsletter-filet-liege-jour.jpg",
+        "asset_nuit": "newsletter-filet-liege-nuit.jpg",
+        "alt_jour": "Filet de pêche crème et flotteurs en liège sur le parapet d'un petit port, au soleil du matin.",
+        "alt_nuit": "Le même filet à 2 h du matin, au flash : bouchons de champagne pris dans les mailles, coupe renversée."
       }
     },
     "reassurance": {

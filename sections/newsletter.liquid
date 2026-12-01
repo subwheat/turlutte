@@ -1,6 +1,13 @@
 <section class="section newsletter" aria-labelledby="newsletter-{{ section.id }}">
   <div class="newsletter__image">
+    {%- if section.settings.image == blank and section.settings.asset_jour != blank -%}
+      <div class="seul-jour-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.asset_jour | asset_url }}" alt="{{ section.settings.alt_jour | escape }}" width="1672" height="941" loading="lazy"></figure></div>
+      {%- if section.settings.asset_nuit != blank -%}
+      <div class="seule-nuit-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.asset_nuit | asset_url }}" alt="{{ section.settings.alt_nuit | escape }}" width="1672" height="941" loading="lazy"></figure></div>
+      {%- endif -%}
+    {%- else -%}
     {% render 'visuel', image: section.settings.image, nom: 'Fond éditorial : filet et liège', ratio: '16/9', tailles: '100vw' %}
+    {%- endif -%}
   </div>
   <div class="newsletter__texte">
     <h2 id="newsletter-{{ section.id }}" class="section__titre">{{ section.settings.titre }}</h2>
@@ -20,7 +27,11 @@
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Ceux qui savent sont prévenus en premier." },
     { "type": "text", "id": "bouton", "label": "Bouton", "default": "Être prévenu" },
-    { "type": "image_picker", "id": "image", "label": "Image" }
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset_jour", "label": "Visuel jour (fichier du thème)", "info": "Pris si aucune image choisie. Ex. newsletter-filet-liege-jour.jpg" },
+    { "type": "text", "id": "asset_nuit", "label": "Visuel nuit (fichier du thème)" },
+    { "type": "text", "id": "alt_jour", "label": "Texte alternatif jour" },
+    { "type": "text", "id": "alt_nuit", "label": "Texte alternatif nuit" }
   ],
   "presets": [{ "name": "Newsletter" }]
 }

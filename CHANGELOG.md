@@ -5,6 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 
 ## [Non publié]
 
+### Ajouté
+- Accueil, bloc newsletter (Julien, 01/12) : le visuel 16:9 « Fond éditorial : filet et liège » remplace la case vide. Jour : filet crème et flotteurs en liège sur le parapet d'un petit port, soleil du matin. Nuit : le même filet à 2 h au flash, bouchons de champagne pris dans les mailles et coupe vide renversée. Assets `newsletter-filet-liege-jour.jpg` et `-nuit.jpg` (ChatGPT), nouveaux réglages `asset_jour`, `asset_nuit`, `alt_jour`, `alt_nuit` de la section Newsletter (pris si aucune image n'est choisie dans l'éditeur).
+
 ### Corrigé
 - Boutique et vestiaires, menu de tri (Julien, 01/12) : « Notre sélection » n’ouvre plus le menu du système (bleu macOS) mais un menu maison aux couleurs du site : Caslon, panneau crème le jour et marine la nuit, choix en cours en italique avec un point (phosphore la nuit), clavier (flèches, Entrée, Échap). Sans JavaScript, l’ancien menu natif reste. « Meilleures ventes » a maintenant un nom français fixe.
 - Boutique et vestiaires, barre des filtres collante (Julien, 01/12) : elle se colle pile sous l’en-tête (hauteur de l’en-tête mesurée en direct, `--hauteur-entete`) au lieu d’un écart fixe de 3,75rem qui laissait voir les photos entre les deux. Sur ordinateur, elle laisse à droite la place du fil, qui ne passe plus sur le tri.
