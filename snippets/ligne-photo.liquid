@@ -1,0 +1,42 @@
+{%- comment -%}
+  Photo d'une ligne du panier, qui suit la coupe et la couleur choisies.
+  - Casual : asset casual-<handle>-<couleur>.jpg (comme la fiche, snippet photos-coupe)
+  - autre coupe sans photo propre : photo d'une variante de même couleur
+  - sinon : item.image
+  Paramètres : item, tailles.
+{%- endcomment -%}
+{%- liquid
+  assign produit = item.product
+  assign ic = -1
+  assign icl = -1
+  for o in produit.options_with_values
+    if o.name == 'Coupe'
+      assign ic = forloop.index0
+    elsif o.name == 'Couleur'
+      assign icl = forloop.index0
+    endif
+  endfor
+  assign photo = item.image
+  assign fichier = ''
+  if ic >= 0 and icl >= 0
+    assign coul = item.variant.options[icl]
+    if item.variant.options[ic] == 'Casual'
+      assign slug = coul | downcase | replace: 'é', 'e' | replace: 'É', 'e' | handleize
+      assign fichier = 'casual-' | append: produit.handle | append: '-' | append: slug | append: '.jpg'
+    elsif item.variant.featured_image == blank
+      for y in produit.variants
+        if y.featured_image and y.options[icl] == coul
+          assign photo = y.featured_image
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+{%- if fichier != '' -%}
+  <figure class="visuel" style="--ratio: 4/5;">
+    <img src="{{ fichier | asset_url }}" alt="{{ item.product.title | escape }}, {{ item.variant.title | escape }}" loading="lazy" width="1200" height="1500" sizes="{{ tailles }}">
+  </figure>
+{%- else -%}
+  {% render 'visuel', image: photo, nom: 'Packshot', ratio: '4/5', tailles: tailles %}
+{%- endif -%}

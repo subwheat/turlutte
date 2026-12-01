@@ -5,7 +5,7 @@
       <ul class="lignes" role="list">
         {%- for item in cart.items -%}
           <li class="ligne">
-            <a class="ligne__image" href="{{ item.url }}">{% render 'visuel', image: item.image, nom: 'Packshot', ratio: '4/5', tailles: '120px' %}</a>
+            <a class="ligne__image" href="{{ item.url }}">{% render 'ligne-photo', item: item, tailles: '120px' %}</a>
             <div class="ligne__infos">
               <a class="ligne__nom" href="{{ item.url }}">{{ item.product.title | escape }}</a>
               {%- unless item.product.has_only_default_variant -%}<p class="ligne__variante">{{ item.variant.title | escape }}</p>{%- endunless -%}
