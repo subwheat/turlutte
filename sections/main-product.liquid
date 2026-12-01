@@ -213,7 +213,15 @@
                         endif
                       endfor
                       assign detail = ''
-                      if valeur contains 'Casual' or valeur contains 'Creator'
+                      if product.type == 'Sweat' or product.type == 'Hoodie'
+                        if valeur contains 'Casual'
+                          assign detail = 'Coton bio 350 g/m², coupe droite'
+                        elsif valeur contains 'Heavy'
+                          assign detail = 'Coton bio épais 400 g/m², coupe oversize'
+                        elsif valeur contains 'Washed'
+                          assign detail = 'Coton bio délavé 380 g/m², coupe oversize'
+                        endif
+                      elsif valeur contains 'Casual' or valeur contains 'Creator'
                         assign detail = 'Coton bio 180 g/m², coupe droite'
                       elsif valeur contains 'Comfort' or valeur contains 'Freestyler'
                         assign detail = 'Coton bio épais 240 g/m², coupe ample'
