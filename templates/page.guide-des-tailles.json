@@ -85,7 +85,19 @@
           "type": "rubrique",
           "settings": {
             "titre": "Sweats et hoodies",
-            "intro": "Coupes oversize, et c’est voulu. Prenez votre taille habituelle pour l’allure prévue, une taille en dessous si vous tenez à ce qu’on voie encore vos épaules."
+            "intro": "Chaque sweat et chaque hoodie à accroche existe en deux coupes : Casual, droite, à partir de 99 € ; Heavy ou Washed, oversize, et c’est voulu. Pour l’oversize, prenez votre taille habituelle, une taille en dessous si vous tenez à ce qu’on voie encore vos épaules."
+          }
+        },
+        "m_casual_sweat": {
+          "type": "modele",
+          "settings": {
+            "nom": "Casual",
+            "reference": "Sweats et hoodies · 350 g/m²",
+            "pieces": "Tous les sweats et hoodies à accroche, coupe Casual.",
+            "note": "Coupe droite, un peu de place sans flotter : votre taille habituelle.",
+            "tailles": "XS,S,M,L,XL,XXL",
+            "largeur": "53,55,59,62,65,69",
+            "longueur": "67,71,74,76,78,80"
           }
         },
         "m_ledger": {
@@ -93,7 +105,7 @@
           "settings": {
             "nom": "Heavy",
             "reference": "Les sweats · 400 g/m²",
-            "pieces": "Le Sweat, Héritier de mes efforts, Turlutte de Noël, Égalité, fraternité, résidence secondaire.",
+            "pieces": "Le Sweat, et les sweats à accroche en coupe Heavy : Héritier de mes efforts, 6, 7, Turlutte de Noël, Égalité, fraternité, résidence secondaire.",
             "tailles": "XS,S,M,L,XL,XXL",
             "largeur": "59,61.5,64,67,70,73",
             "longueur": "63,68,72,74,76,78"
@@ -104,7 +116,7 @@
           "settings": {
             "nom": "Washed",
             "reference": "Les hoodies · 380 g/m²",
-            "pieces": "Le Hoodie délavé, Alcoolique reconnu, Rentre sans moi, Papa a un chalet à Megève, C’est papa qui paie.",
+            "pieces": "Le Hoodie délavé, et les hoodies à accroche en coupe Washed : Alcoolique reconnu, Rentre sans moi, Papa a un chalet à Megève, C’est papa qui paie.",
             "tailles": "XS,S,M,L,XL,XXL",
             "largeur": "61.5,63.5,67.5,70.5,73.5,77.5",
             "longueur": "63,68,72,74,76,78",
@@ -170,6 +182,7 @@
         "m_souple",
         "m_ajuste",
         "r_sweats",
+        "m_casual_sweat",
         "m_ledger",
         "m_slammer",
         "r_polos",
