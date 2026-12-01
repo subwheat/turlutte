@@ -23,8 +23,19 @@
             <nav class="pied__nav" aria-label="{{ bloc.settings.titre | escape }}" {{ bloc.shopify_attributes }}>
               <p class="pied__titre">{{ bloc.settings.titre }}</p>
               <ul>
+                {%- comment -%} Noms maison : les titres Shopify (« Conditions d'utilisation », « Politique de remboursement »…) ne parlent pas aux clients. {%- endcomment -%}
                 {%- for politique in shop.policies -%}
-                  <li><a href="{{ politique.url }}">{{ politique.title | escape }}</a></li>
+                  {%- assign cle = politique.url | split: '/' | last -%}
+                  {%- case cle -%}
+                    {%- when 'legal-notice' -%}{%- assign nom = 'Mentions légales' -%}
+                    {%- when 'terms-of-service' -%}{%- assign nom = 'CGV et CGU' -%}
+                    {%- when 'privacy-policy' -%}{%- assign nom = 'Confidentialité et cookies' -%}
+                    {%- when 'refund-policy' -%}{%- assign nom = 'Rétractation et retours' -%}
+                    {%- when 'shipping-policy' -%}{%- assign nom = 'Livraison' -%}
+                    {%- when 'contact-information' -%}{%- assign nom = 'Nous contacter' -%}
+                    {%- else -%}{%- assign nom = politique.title -%}
+                  {%- endcase -%}
+                  <li><a href="{{ politique.url }}">{{ nom | escape }}</a></li>
                 {%- endfor -%}
               </ul>
             </nav>
