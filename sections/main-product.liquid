@@ -67,7 +67,7 @@
           assign url = fichier | asset_url
         else
           for y in product.variants
-            if y.featured_image and y.options[idx_couleur] == coul_x
+            if y.featured_image and y.options[idx_couleur] == coul_x and y.options[idx_coupe] != 'Casual'
               assign url = y.featured_image | image_url: width: 1400
               break
             endif
@@ -129,6 +129,10 @@
           else
             assign media = product.media[i]
           endif
+          # Visuels Casual ajoutés aux médias pour la vignette du paiement : jamais dans la galerie.
+          if media.preview_image.src contains '/casual-'
+            assign media = vide_sans_valeur
+          endif
         -%}
         <li class="galerie__item">
           {%- if i == 2 and porte_asset != blank and media == blank -%}
@@ -164,6 +168,7 @@
       -%}
       {%- for media in product.media -%}
         {%- if forloop.index0 == gp_index -%}{%- continue -%}{%- endif -%}
+        {%- if media.preview_image.src contains '/casual-' -%}{%- continue -%}{%- endif -%}
         {%- if rang >= deja -%}
           <li class="galerie__item">{% render 'visuel', image: media.preview_image, ratio: '4/5', tailles: '(min-width: 990px) 50vw, 100vw' %}</li>
         {%- endif -%}
