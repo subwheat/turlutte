@@ -26,7 +26,13 @@
   {%- else -%}
     <div class="vice__porte">
       <div class="vice__image">
-        {% render 'visuel', image: section.settings.image, nom: 'Le Vice : photo au flash, velours de banquette', ratio: '3/4', tailles: '(min-width: 990px) 50vw, 100vw', prioritaire: true %}
+        {%- if section.settings.image == blank and section.settings.asset_nuit != blank -%}
+          {%- assign vice_jour = section.settings.asset_jour | default: section.settings.asset_nuit -%}
+          <figure class="visuel seul-jour-image" style="--ratio: 3/4;"><img src="{{ vice_jour | asset_url }}" alt="{{ section.settings.alt_jour | escape }}" width="1086" height="1448" fetchpriority="high"></figure>
+          <figure class="visuel seule-nuit-image" style="--ratio: 3/4;"><img src="{{ section.settings.asset_nuit | asset_url }}" alt="{{ section.settings.alt_nuit | escape }}" width="1086" height="1448" fetchpriority="high"></figure>
+        {%- else -%}
+          {% render 'visuel', image: section.settings.image, nom: 'Le Vice : photo au flash, velours de banquette', ratio: '3/4', tailles: '(min-width: 990px) 50vw, 100vw', prioritaire: true %}
+        {%- endif -%}
       </div>
       <div class="vice__texte">
         <p class="vice__surtitre">Le Vice</p>
@@ -63,6 +69,10 @@
   "name": "Le Vice",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo au flash" },
+    { "type": "text", "id": "asset_jour", "label": "Visuel jour (fichier du thème)", "info": "Pris si aucune photo n'est choisie. Format 3:4" },
+    { "type": "text", "id": "asset_nuit", "label": "Visuel nuit (fichier du thème)", "info": "Pris si aucune photo n'est choisie. Format 3:4" },
+    { "type": "text", "id": "alt_jour", "label": "Texte alternatif jour" },
+    { "type": "text", "id": "alt_nuit", "label": "Texte alternatif nuit" },
     { "type": "text", "id": "accroche", "label": "Accroche", "default": "Vous n’êtes pas arrivé ici par hasard." },
     { "type": "textarea", "id": "chapo", "label": "Texte", "default": "Le Vice n’est pas en vente libre. On y entre par invitation, et on attend son tour sur une liste." },
     { "type": "text", "id": "merci", "label": "Message après envoi", "default": "Vous êtes sur la liste. On vous fera signe." },

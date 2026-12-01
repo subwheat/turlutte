@@ -1,1 +1,1 @@
-{"sections":{"main":{"type":"vice-porte","settings":{"collection":"le-vice"}}},"order":["main"]}
+{"sections": {"main": {"type": "vice-porte", "settings": {"collection": "le-vice", "asset_jour": "vice-page-jour.jpg", "asset_nuit": "vice-page-nuit.jpg", "alt_jour": "Le matin, une usine en béton vide, un portant de tees et sweats au milieu, l'accroche du premier tee pixellisée", "alt_nuit": "La nuit, la même usine en club sous lumière rouge, des danseurs flous autour du portant, l'accroche du premier tee pixellisée"}}}, "order": ["main"]}
