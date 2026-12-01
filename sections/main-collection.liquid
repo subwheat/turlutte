@@ -85,24 +85,56 @@
         {%- endif -%}
       {%- endfor -%}
 
-      <label class="tri">
-        <span class="visuellement-cache">Trier</span>
-        <select name="sort_by" data-tri>
-          {%- for option in collection.sort_options -%}
-            {%- if option.value == 'created-descending' or option.value == 'price-ascending' or option.value == 'price-descending' or option.value == 'manual' or option.value == 'best-selling' -%}
-              <option value="{{ option.value }}"{% if option.value == tri %} selected{% endif %}>
-                {%- case option.value -%}
-                  {%- when 'created-descending' -%}Nouveautés
-                  {%- when 'price-ascending' -%}Prix croissant
-                  {%- when 'price-descending' -%}Prix décroissant
-                  {%- when 'manual' -%}Notre sélection
-                  {%- else -%}{{ option.name }}
-                {%- endcase -%}
-              </option>
-            {%- endif -%}
-          {%- endfor -%}
-        </select>
-      </label>
+      {%- comment -%}
+        Tri : menu maison (bouton + liste) aux couleurs du site, jour et nuit.
+        Sans JavaScript, le select natif reste là (html.no-js) et le menu maison est caché.
+      {%- endcomment -%}
+      {%- capture libelle_tri -%}Notre sélection{%- endcapture -%}
+      {%- capture options_tri -%}
+        {%- for option in collection.sort_options -%}
+          {%- if option.value == 'created-descending' or option.value == 'price-ascending' or option.value == 'price-descending' or option.value == 'manual' or option.value == 'best-selling' -%}
+            {%- capture nom -%}
+              {%- case option.value -%}
+                {%- when 'created-descending' -%}Nouveautés
+                {%- when 'price-ascending' -%}Prix croissant
+                {%- when 'price-descending' -%}Prix décroissant
+                {%- when 'manual' -%}Notre sélection
+                {%- when 'best-selling' -%}Meilleures ventes
+                {%- else -%}{{ option.name }}
+              {%- endcase -%}
+            {%- endcapture -%}
+            {%- if option.value == tri -%}{%- assign libelle_tri = nom -%}{%- endif -%}
+            <li class="tri__option" role="option" id="tri-{{ option.value }}" data-valeur="{{ option.value }}" aria-selected="{% if option.value == tri %}true{% else %}false{% endif %}">{{ nom }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      <div class="tri" data-tri>
+        <label class="tri__natif">
+          <span class="visuellement-cache">Trier</span>
+          <select name="sort_by" data-tri-natif>
+            {%- for option in collection.sort_options -%}
+              {%- if option.value == 'created-descending' or option.value == 'price-ascending' or option.value == 'price-descending' or option.value == 'manual' or option.value == 'best-selling' -%}
+                <option value="{{ option.value }}"{% if option.value == tri %} selected{% endif %}>
+                  {%- case option.value -%}
+                    {%- when 'created-descending' -%}Nouveautés
+                    {%- when 'price-ascending' -%}Prix croissant
+                    {%- when 'price-descending' -%}Prix décroissant
+                    {%- when 'manual' -%}Notre sélection
+                    {%- when 'best-selling' -%}Meilleures ventes
+                    {%- else -%}{{ option.name }}
+                  {%- endcase -%}
+                </option>
+              {%- endif -%}
+            {%- endfor -%}
+          </select>
+        </label>
+        <button class="tri__bouton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="tri-liste" data-tri-bouton>
+          <span class="visuellement-cache">Trier : </span><span data-tri-libelle>{{ libelle_tri }}</span>
+        </button>
+        <ul class="tri__liste" id="tri-liste" role="listbox" aria-label="Trier" tabindex="-1" hidden data-tri-liste>
+          {{- options_tri -}}
+        </ul>
+      </div>
       <noscript><button type="submit">Appliquer</button></noscript>
 
       {%- assign actifs = 0 -%}

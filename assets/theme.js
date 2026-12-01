@@ -69,6 +69,75 @@
     bouton.setAttribute('aria-expanded', String(ouvert));
   });
 
+  /* ---------- Barre des filtres collée à l'en-tête ---------- */
+  const entete = document.querySelector('.section-entete');
+  if (entete) {
+    const mesurer = () => racine.style.setProperty('--hauteur-entete', `${Math.floor(entete.getBoundingClientRect().height)}px`);
+    mesurer();
+    if ('ResizeObserver' in window) new ResizeObserver(mesurer).observe(entete);
+    window.addEventListener('resize', mesurer);
+  }
+
+  /* ---------- Tri : menu maison ---------- */
+  document.querySelectorAll('[data-tri]').forEach((tri) => {
+    const natif = tri.querySelector('[data-tri-natif]');
+    const bouton = tri.querySelector('[data-tri-bouton]');
+    const liste = tri.querySelector('[data-tri-liste]');
+    const libelle = tri.querySelector('[data-tri-libelle]');
+    if (!natif || !bouton || !liste) return;
+    const options = [...liste.querySelectorAll('[role="option"]')];
+    let actif = Math.max(0, options.findIndex((o) => o.getAttribute('aria-selected') === 'true'));
+
+    const marquer = (i) => {
+      actif = (i + options.length) % options.length;
+      options.forEach((o, n) => o.classList.toggle('tri__option--actif', n === actif));
+      liste.setAttribute('aria-activedescendant', options[actif].id);
+      options[actif].scrollIntoView({ block: 'nearest' });
+    };
+    const ouvrir = () => {
+      liste.hidden = false;
+      bouton.setAttribute('aria-expanded', 'true');
+      marquer(Math.max(0, options.findIndex((o) => o.getAttribute('aria-selected') === 'true')));
+      liste.focus();
+    };
+    const fermer = (rendreFocus) => {
+      liste.hidden = true;
+      bouton.setAttribute('aria-expanded', 'false');
+      if (rendreFocus) bouton.focus();
+    };
+    const choisir = (i) => {
+      const o = options[i];
+      fermer(true);
+      if (o.getAttribute('aria-selected') === 'true') return;
+      options.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
+      if (libelle) libelle.textContent = o.textContent.trim();
+      natif.value = o.dataset.valeur;
+      natif.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    bouton.addEventListener('click', () => (liste.hidden ? ouvrir() : fermer(true)));
+    bouton.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); ouvrir(); }
+    });
+    liste.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); marquer(actif + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); marquer(actif - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); marquer(0); }
+      else if (e.key === 'End') { e.preventDefault(); marquer(options.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(actif); }
+      else if (e.key === 'Escape' || e.key === 'Tab') { fermer(e.key === 'Escape'); }
+    });
+    liste.addEventListener('click', (e) => {
+      const o = e.target.closest('[role="option"]');
+      if (o) choisir(options.indexOf(o));
+    });
+    liste.addEventListener('mousemove', (e) => {
+      const o = e.target.closest('[role="option"]');
+      if (o && options.indexOf(o) !== actif) marquer(options.indexOf(o));
+    });
+    document.addEventListener('click', (e) => { if (!liste.hidden && !tri.contains(e.target)) fermer(false); });
+  });
+
   /* ---------- Filtres et tri ---------- */
   document.querySelectorAll('[data-filtres]').forEach((form) => {
     form.addEventListener('change', () => {
