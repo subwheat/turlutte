@@ -12,7 +12,7 @@
         {%- for item in cart.items -%}
           <li class="ligne">
             <a class="ligne__image" href="{{ item.url }}">
-              {% render 'visuel', image: item.image, nom: 'Packshot', ratio: '4/5', tailles: '96px' %}
+              {% render 'ligne-photo', item: item, tailles: '96px' %}
             </a>
             <div class="ligne__infos">
               <a class="ligne__nom" href="{{ item.url }}">{{ item.product.title | escape }}</a>
