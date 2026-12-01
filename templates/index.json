@@ -149,10 +149,10 @@
       "settings": {
         "titre": "Ceux qui savent sont prévenus en premier.",
         "bouton": "Être prévenu",
-        "asset_jour": "newsletter-filet-liege-jour.jpg",
-        "asset_nuit": "newsletter-filet-liege-nuit.jpg",
-        "alt_jour": "Filet de pêche crème et flotteurs en liège sur le parapet d'un petit port, au soleil du matin.",
-        "alt_nuit": "Le même filet à 2 h du matin, au flash : bouchons de champagne pris dans les mailles, coupe renversée."
+        "asset_jour": "newsletter-devanture-jour.jpg",
+        "asset_nuit": "newsletter-devanture-nuit.jpg",
+        "alt_jour": "Devanture marine de la Maison Turlutte, enseigne dorée et hameçon en fer forgé, vitrine impeccable au matin.",
+        "alt_nuit": "La même devanture à 3 h du matin : rideau baissé couvert de tags, confettis et bouteille vide sur le trottoir."
       }
     },
     "reassurance": {
