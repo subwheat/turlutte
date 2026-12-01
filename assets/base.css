@@ -357,6 +357,15 @@ html.no-js .tri__bouton, html.no-js .tri__liste { display: none; }
 .pied__bas p { margin: 0; }
 .pied__signature { letter-spacing: 0.2em; text-transform: uppercase; }
 
+/* ---------- Pages légales (/policies/…, rendues par Shopify) ---------- */
+.shopify-policy__container { max-width: 46rem; margin: 0 auto; padding: clamp(2.5rem, 8vw, 5rem) var(--marge); }
+.shopify-policy__title h1 { margin: 0 0 2rem; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.05; text-align: left; }
+.shopify-policy__body h2 { margin: 2.5rem 0 0.75rem; font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+.shopify-policy__body h3 { margin: 1.5rem 0 0.5rem; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.shopify-policy__body table { width: 100%; margin: 1rem 0; border-collapse: collapse; font-size: 0.875rem; display: block; overflow-x: auto; }
+.shopify-policy__body th, .shopify-policy__body td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--voile); text-align: left; vertical-align: top; }
+.shopify-policy__body a { color: inherit; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
