@@ -205,7 +205,7 @@ html.no-js .seule-nuit-image { display: none; }
 .rayon__tete { padding: clamp(1.5rem, 5vw, 3rem) var(--marge) 1rem; }
 .rayon__nom { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1; }
 .rayon__accroche { margin: 0.75rem 0 0; font-style: italic; font-size: clamp(1.125rem, 2.5vw, 1.5rem); }
-.filtres { position: sticky; top: 3.75rem; z-index: 5; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.75rem var(--marge); background: var(--fond); border-bottom: 1px solid var(--voile); margin-bottom: 1.5rem; }
+.filtres { position: sticky; top: var(--hauteur-entete, 3.75rem); z-index: 5; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.75rem var(--marge); background: var(--fond); border-bottom: 1px solid var(--voile); margin-bottom: 1.5rem; }
 .filtre { position: relative; }
 .filtre summary { cursor: pointer; list-style: none; padding: 0.25rem 0; border-bottom: 1px solid currentColor; }
 .filtre summary::-webkit-details-marker { display: none; }
@@ -213,8 +213,24 @@ html.no-js .seule-nuit-image { display: none; }
 .filtre__valeurs, .filtre__prix { position: absolute; z-index: 6; top: 2.25rem; left: 0; min-width: 12rem; margin: 0; padding: 1rem; list-style: none; display: grid; gap: 0.5rem; background: var(--fond); border: 1px solid var(--voile); box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.08); }
 .filtre__prix input { width: 5rem; }
 .filtre__vide { opacity: 0.4; }
-.tri { margin-left: auto; }
-.tri select { border: 0; border-bottom: 1px solid currentColor; background: transparent; padding: 0.25rem 0; }
+/* La barre colle pile sous l'en-tête : --hauteur-entete est mesurée par theme.js. Sur ordinateur, on laisse la place du fil à droite. */
+@media (min-width: 990px) and (hover: hover) { .filtres { padding-right: calc(var(--marge) + var(--place-du-fil)); } }
+/* Tri : menu maison, mêmes codes que les filtres (soulignement, ▾, panneau crème ou marine). */
+.tri { position: relative; margin-left: auto; }
+.tri select { border: 0; border-bottom: 1px solid currentColor; background: transparent; color: inherit; font: inherit; padding: 0.25rem 0; }
+html.js .tri__natif { display: none; }
+html.no-js .tri__bouton, html.no-js .tri__liste { display: none; }
+.tri__bouton { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; padding: 0.25rem 0; cursor: pointer; }
+.tri__bouton::after { content: '▾'; margin-left: 0.3em; font-size: 0.75em; display: inline-block; transition: transform 160ms ease; }
+.tri__bouton[aria-expanded='true']::after { transform: rotate(180deg); }
+.tri__liste { position: absolute; z-index: 6; top: 2.25rem; right: 0; min-width: 13rem; margin: 0; padding: 0.5rem 0; list-style: none; background: var(--fond); color: var(--encre); border: 1px solid var(--voile); box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.08); }
+[data-state='nuit'] .tri__liste, [data-state='nuit'] .filtre__valeurs, [data-state='nuit'] .filtre__prix { border-color: rgb(246 241 228 / 0.18); box-shadow: 0 1rem 2rem rgb(0 0 0 / 0.35); }
+.tri__liste[hidden] { display: none; }
+.tri__liste:focus { outline: none; }
+.tri__option { position: relative; padding: 0.45rem 1.25rem 0.45rem 2rem; cursor: pointer; white-space: nowrap; }
+.tri__option[aria-selected='true'] { font-style: italic; }
+.tri__option[aria-selected='true']::before { content: ''; position: absolute; left: 1rem; top: 50%; width: 0.4rem; height: 0.4rem; margin-top: -0.2rem; border-radius: 50%; background: var(--signal); }
+.tri__option:hover, .tri__option.tri__option--actif { text-decoration: underline; text-underline-offset: 0.2em; background: var(--voile); }
 .rayon .grille { padding: 0 var(--marge) 3rem; }
 .pagination { display: flex; justify-content: center; gap: 1.5rem; padding: 0 var(--marge) 3rem; }
 
