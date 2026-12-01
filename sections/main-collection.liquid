@@ -49,7 +49,15 @@
     {%- else -%}
       <h1 class="rayon__nom">{{ collection.title | escape }}</h1>
     {%- endif -%}
-    {%- if accroche != blank -%}
+    {%- if collection.handle == 'la-vertu' and section.settings.vertu_accroche_nuit != blank -%}
+      {%- comment -%} La Vertu : l'accroche de la fiche collection reste le jour, la nuit a la sienne (réglage du thème). {%- endcomment -%}
+      {%- if accroche != blank -%}
+        <p class="rayon__accroche seul-jour">{{ accroche }}</p>
+      {%- elsif collection.description != blank -%}
+        <div class="rayon__accroche seul-jour">{{ collection.description }}</div>
+      {%- endif -%}
+      <p class="rayon__accroche seule-nuit">{{ section.settings.vertu_accroche_nuit | escape }}</p>
+    {%- elsif accroche != blank -%}
       <p class="rayon__accroche">{{ accroche }}</p>
     {%- elsif collection.description != blank -%}
       <div class="rayon__accroche">{{ collection.description }}</div>
@@ -148,6 +156,7 @@
     { "type": "text", "id": "vertu_alt_jour", "label": "La Vertu : texte alternatif jour" },
     { "type": "text", "id": "vertu_nuit", "label": "La Vertu : bandeau nuit (fichier du thème)" },
     { "type": "text", "id": "vertu_alt_nuit", "label": "La Vertu : texte alternatif nuit" },
+    { "type": "text", "id": "vertu_accroche_nuit", "label": "La Vertu : accroche de nuit" },
     { "type": "text", "id": "insolence_jour", "label": "L'Insolence : bandeau jour (fichier du thème)" },
     { "type": "text", "id": "insolence_nuit", "label": "L'Insolence : bandeau nuit (fichier du thème)" },
     { "type": "text", "id": "insolence_alt_jour", "label": "L'Insolence : texte alternatif jour" },
