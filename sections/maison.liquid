@@ -63,6 +63,31 @@
           {%- endif -%}
           {%- if bloc.settings.legende != blank -%}<figcaption class="maison__legende">{{ bloc.settings.legende }}</figcaption>{%- endif -%}
         </figure>
+      {%- when 'boutique' -%}
+        <figure class="maison__boutique" data-carrousel {{ bloc.shopify_attributes }}>
+          <ul class="maison__piste" data-piste tabindex="0" aria-label="La boutique">
+            {%- if bloc.settings.devanture_jour != blank -%}
+            <li class="maison__diapo">
+              <img class="seul-jour-image" src="{{ bloc.settings.devanture_jour | asset_url }}" alt="{{ bloc.settings.alt_devanture_jour | escape }}" width="1672" height="941">
+              <img class="seule-nuit-image" src="{{ bloc.settings.devanture_nuit | default: bloc.settings.devanture_jour | asset_url }}" alt="{{ bloc.settings.alt_devanture_nuit | escape }}" width="1672" height="941">
+            </li>
+            {%- endif -%}
+            {%- if bloc.settings.interieur_jour != blank -%}
+            <li class="maison__diapo">
+              <img class="seul-jour-image" src="{{ bloc.settings.interieur_jour | asset_url }}" alt="{{ bloc.settings.alt_interieur_jour | escape }}" loading="lazy" width="1672" height="941">
+              <img class="seule-nuit-image" src="{{ bloc.settings.interieur_nuit | default: bloc.settings.interieur_jour | asset_url }}" alt="{{ bloc.settings.alt_interieur_nuit | escape }}" loading="lazy" width="1672" height="941">
+            </li>
+            {%- endif -%}
+          </ul>
+          <div class="maison__boutique-pied">
+            {%- if bloc.settings.legende != blank -%}<figcaption class="maison__legende">{{ bloc.settings.legende }}</figcaption>{%- endif -%}
+            <div class="maison__boutique-nav">
+              <button type="button" class="carrousel__fleche" data-precedent aria-label="Photo précédente">←</button>
+              <span class="carrousel__points" aria-hidden="true"><span class="carrousel__point"></span><span class="carrousel__point"></span></span>
+              <button type="button" class="carrousel__fleche" data-suivant aria-label="Photo suivante">→</button>
+            </div>
+          </div>
+        </figure>
       {%- when 'fin' -%}
         <div class="maison__fin" {{ bloc.shopify_attributes }}>
           <div class="rayures" aria-hidden="true"><span></span><span class="rayures__partie"></span><span></span></div>
@@ -93,6 +118,16 @@
   .maison__lieu { display: block; margin-top: 0.5rem; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8125rem; }
   .maison__jaune { color: var(--phosphore); }
   .maison__legende { margin-top: 1rem; font-style: italic; font-size: clamp(1rem, 1.6vw, 1.1875rem); }
+  .maison__boutique { margin: clamp(1.5rem, 4vh, 2.5rem) 0 0; }
+  .maison__piste { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .maison__piste::-webkit-scrollbar { display: none; }
+  .maison__diapo { flex: 0 0 100%; scroll-snap-align: start; }
+  .maison__diapo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .maison__boutique-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 0.75rem; }
+  .maison__boutique-pied .maison__legende { margin: 0; }
+  .maison__boutique-nav { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
+  .maison__boutique-nav .carrousel__points { margin: 0; }
+  .maison__boutique-nav .carrousel__fleche { width: 2.5rem; height: 2.5rem; color: var(--encre); }
   .maison__fin .rayures { margin: clamp(3rem, 8vh, 5rem) 0; }
   .maison__chute-fin { margin: 0 0 1.5rem; font-family: var(--display); font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.1; }
   .maison__chute-fin em { font-family: var(--texte); }
@@ -148,6 +183,21 @@
         { "type": "text", "id": "noms", "label": "Noms sous la photo unique (jour, ou les deux si nuit vide)" },
         { "type": "text", "id": "noms_nuit", "label": "Noms sous la photo de nuit (vide = mêmes noms que le jour)" },
         { "type": "text", "id": "noms_nuit_jaune", "label": "Suite de la légende de nuit, en jaune phosphore" },
+        { "type": "text", "id": "legende", "label": "Légende" }
+      ]
+    },
+    {
+      "type": "boutique",
+      "name": "La boutique (slider)",
+      "settings": [
+        { "type": "text", "id": "devanture_jour", "label": "Devanture, jour (fichier du thème)", "default": "newsletter-devanture-jour.jpg" },
+        { "type": "text", "id": "devanture_nuit", "label": "Devanture, nuit (fichier du thème)", "default": "newsletter-devanture-nuit.jpg" },
+        { "type": "text", "id": "alt_devanture_jour", "label": "Texte alternatif devanture jour" },
+        { "type": "text", "id": "alt_devanture_nuit", "label": "Texte alternatif devanture nuit" },
+        { "type": "text", "id": "interieur_jour", "label": "Intérieur, jour (fichier du thème)" },
+        { "type": "text", "id": "interieur_nuit", "label": "Intérieur, nuit (fichier du thème)" },
+        { "type": "text", "id": "alt_interieur_jour", "label": "Texte alternatif intérieur jour" },
+        { "type": "text", "id": "alt_interieur_nuit", "label": "Texte alternatif intérieur nuit" },
         { "type": "text", "id": "legende", "label": "Légende" }
       ]
     },
