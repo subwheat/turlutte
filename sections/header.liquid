@@ -25,14 +25,14 @@
           {%- elsif lien.url == routes.collections_url -%}
             {%- render 'menu-vestiaires', titre: lien.title, actif: lien.current -%}
           {%- else -%}
-            <a href="{{ lien.url }}"{% if lien.current %} aria-current="page"{% endif %}{% if lien.handle contains 'vice' %} class="nav__vice"{% endif %}>{{ lien.title | escape }}</a>
+            <a href="{{ lien.url }}"{% if lien.current %} aria-current="page"{% endif %}{% if lien.handle contains 'vice' %} class="nav__vice"{% endif %}>{{ lien.title | escape }}{% if lien.handle contains 'vice' %} <span class="nav__majeur">(18+)</span>{% endif %}</a>
           {%- endif -%}
         </li>
       {%- else -%}
         <li><a href="{{ routes.all_products_collection_url }}">Boutique</a></li>
         <li class="nav__item nav__item--parent">{%- render 'menu-vestiaires', titre: 'Les vestiaires' -%}</li>
         <li><a href="/pages/la-maison">La Maison</a></li>
-        <li><a class="nav__vice" href="/pages/le-vice">Le Vice</a></li>
+        <li><a class="nav__vice" href="/pages/le-vice">Le Vice <span class="nav__majeur">(18+)</span></a></li>
       {%- endfor -%}
     </ul>
   </nav>
@@ -58,6 +58,9 @@
   .nav__vestiaires summary { list-style: none; }
   .nav__vestiaires summary::-webkit-details-marker { display: none; }
   .nav__vestiaires summary::after { content: ' ▾'; font-size: 0.7em; }
+  /* (18+) à côté du Vice, menu principal seulement (pas le menu déroulant). Rouge en jour, corail en nuit (se détache du nom en phosphore). */
+  .nav__majeur { font-style: normal; font-size: 0.72em; letter-spacing: 0.04em; color: #B3261E; white-space: nowrap; }
+  [data-state='nuit'] .nav__majeur { color: #FF6F61; }
   @media (min-width: 990px) { .nav__vestiaires .nav__sous-liste { gap: 0.875rem; padding: 1.25rem 1.5rem; z-index: 20; } }
 </style>
 
