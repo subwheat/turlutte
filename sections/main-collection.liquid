@@ -20,7 +20,7 @@
       {%- else -%}
       {%- if collection.handle == 'la-vertu' and image_jour == blank and section.settings.vertu_jour != blank -%}
         {%- comment -%} La Vertu : bandeau de jour en fichier du thème tant que la fiche collection n'a pas d'image. {%- endcomment -%}
-        <div class="seul-jour-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.vertu_jour | asset_url }}" alt="{{ section.settings.vertu_alt_jour | escape }}" width="1672" height="941" fetchpriority="high" style="object-position: 50% 55%;"></figure></div>
+        <div class="seul-jour-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.vertu_jour | asset_url }}" alt="{{ section.settings.vertu_alt_jour | escape }}" width="1672" height="941" fetchpriority="high" style="object-position: 50% 10%;"></figure></div>
       {%- else -%}
       <div class="seul-jour-image">{% render 'visuel', image: image_jour, nom: 'Bandeau du vestiaire, jour', ratio: '16/9', tailles: '100vw', prioritaire: true %}</div>
       {%- endif -%}
