@@ -19,9 +19,9 @@
         <div class="seule-nuit-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.boutique_nuit | default: section.settings.boutique_jour | asset_url }}" alt="{{ section.settings.boutique_alt_nuit | escape }}" width="1672" height="941" loading="lazy" style="object-position: 50% 85%;"></figure></div>
       {%- elsif collection.handle == 'l-insolence' and image_jour == blank and section.settings.insolence_jour != blank -%}
         {%- comment -%} L'Insolence : bandeaux jour et nuit en fichiers du thème tant que la fiche collection n'a pas d'image. {%- endcomment -%}
-        <div class="seul-jour-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.insolence_jour | asset_url }}" alt="{{ section.settings.insolence_alt_jour | escape }}" width="1672" height="941" fetchpriority="high" style="object-position: 50% 30%;"></figure></div>
+        <div class="seul-jour-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.insolence_jour | asset_url }}" alt="{{ section.settings.insolence_alt_jour | escape }}" width="1672" height="941" fetchpriority="high" style="object-position: 50% 15%;"></figure></div>
         {%- if section.settings.insolence_nuit != blank -%}
-        <div class="seule-nuit-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.insolence_nuit | asset_url }}" alt="{{ section.settings.insolence_alt_nuit | escape }}" width="1672" height="941" loading="lazy" style="object-position: 50% 45%;"></figure></div>
+        <div class="seule-nuit-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.insolence_nuit | asset_url }}" alt="{{ section.settings.insolence_alt_nuit | escape }}" width="1672" height="941" loading="lazy" style="object-position: 50% 30%;"></figure></div>
         {%- else -%}
         <div class="seule-nuit-image">{% render 'visuel', image: image_nuit, nom: 'Bandeau du vestiaire, nuit', ratio: '16/9', tailles: '100vw' %}</div>
         {%- endif -%}
