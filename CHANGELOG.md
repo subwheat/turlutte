@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Fuseau Europe
 ## [Non publié]
 
 ### Modifié
+- Accueil, défileuse (Julien, 01/12) : nouvelles étiquettes en surimpression sur les photos. Trend « C'est un complot ! » (au lieu de « Le père Noël n’existe pas. »), La Base « Beau gosse ! » (au lieu de « Le polo écru »), La Vertu « Encore un ! » (au lieu de « Héritier de mes efforts »), L'Insolence « ça fait combien en grammes ? » (au lieu de « Alcoolique reconnu »). Réglage `etiquette` des diapos dans `templates/index.json` ; les notes sous les diapos, les textes alternatifs et les fiches produits ne changent pas.
 - Accueil (Julien, 01/12) : moins de vide entre les rubriques (vestiaires, Les pièces, La fabrication, maxime, newsletter). Marge haute et basse de chaque section ramenée de 6rem à 3rem sur ordinateur (environ 96 px entre deux rubriques au lieu de 192), et de 2,5rem à 1,5rem sur téléphone. Les autres pages ne changent pas.
 
 ### Ajouté
