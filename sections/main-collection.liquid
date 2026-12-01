@@ -18,7 +18,12 @@
         <div class="seul-jour-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.boutique_jour | asset_url }}" alt="{{ section.settings.boutique_alt_jour | escape }}" width="1672" height="941" fetchpriority="high" style="object-position: 50% 55%;"></figure></div>
         <div class="seule-nuit-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.boutique_nuit | default: section.settings.boutique_jour | asset_url }}" alt="{{ section.settings.boutique_alt_nuit | escape }}" width="1672" height="941" loading="lazy" style="object-position: 50% 85%;"></figure></div>
       {%- else -%}
+      {%- if collection.handle == 'la-vertu' and image_jour == blank and section.settings.vertu_jour != blank -%}
+        {%- comment -%} La Vertu : bandeau de jour en fichier du thème tant que la fiche collection n'a pas d'image. {%- endcomment -%}
+        <div class="seul-jour-image"><figure class="visuel" style="--ratio: 16/9;"><img src="{{ section.settings.vertu_jour | asset_url }}" alt="{{ section.settings.vertu_alt_jour | escape }}" width="1672" height="941" fetchpriority="high" style="object-position: 50% 55%;"></figure></div>
+      {%- else -%}
       <div class="seul-jour-image">{% render 'visuel', image: image_jour, nom: 'Bandeau du vestiaire, jour', ratio: '16/9', tailles: '100vw', prioritaire: true %}</div>
+      {%- endif -%}
       <div class="seule-nuit-image">{% render 'visuel', image: image_nuit, nom: 'Bandeau du vestiaire, nuit', ratio: '16/9', tailles: '100vw' %}</div>
       {%- endif -%}
     </div>
@@ -126,6 +131,8 @@
     { "type": "text", "id": "boutique_nuit", "label": "Page Boutique : bandeau nuit (fichier du thème)" },
     { "type": "text", "id": "boutique_alt_jour", "label": "Page Boutique : texte alternatif jour" },
     { "type": "text", "id": "boutique_alt_nuit", "label": "Page Boutique : texte alternatif nuit" },
+    { "type": "text", "id": "vertu_jour", "label": "La Vertu : bandeau jour (fichier du thème, si la collection n'a pas d'image)" },
+    { "type": "text", "id": "vertu_alt_jour", "label": "La Vertu : texte alternatif jour" },
     { "type": "text", "id": "boutique_titre", "label": "Page Boutique : titre (remplace « Produits »)" },
     { "type": "checkbox", "id": "tete", "label": "Titre et accroche du vestiaire", "default": true },
     { "type": "range", "id": "par_page", "label": "Pièces par page", "min": 12, "max": 48, "step": 4, "default": 24 }
