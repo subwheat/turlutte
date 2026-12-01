@@ -26,7 +26,7 @@
         assign url = fichier | asset_url
       else
         for y in produit.variants
-          if y.featured_image and y.options[icl] == coul_x
+          if y.featured_image and y.options[icl] == coul_x and y.options[ic] != 'Casual'
             assign url = y.featured_image | image_url: width: 1200
             break
           endif

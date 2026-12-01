@@ -25,7 +25,7 @@
       assign fichier = 'casual-' | append: produit.handle | append: '-' | append: slug | append: '.jpg'
     elsif item.variant.featured_image == blank
       for y in produit.variants
-        if y.featured_image and y.options[icl] == coul
+        if y.featured_image and y.options[icl] == coul and y.options[ic] != 'Casual'
           assign photo = y.featured_image
           break
         endif
